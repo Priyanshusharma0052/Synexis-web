@@ -1,0 +1,53 @@
+# Synexis Technologies website
+
+Static, multi-page, animated website. No packages or frameworks. Needs Python 3 to build.
+
+## Run
+    python3 tools/fetch_logo.py        # once: saves your original logo locally
+    python3 build.py                   # creates dist/
+    python3 -m http.server -d dist 8000   # open http://localhost:8000
+
+## Put it in your folder and push to GitHub
+Needs Git and Python 3. Unzip this codebase somewhere outside your website folder, open a
+terminal in the unzipped synexis-web folder and run:
+
+    python tools/publish.py "C:/path/to/synexis website"
+
+(On Mac use python3 and your own path.) It lists the folder, asks you to type REPLACE,
+saves a backup next to it, replaces the contents, saves your original logo from synexis.in into
+src/img/logo.webp and pushes. If the folder is not yet linked
+to GitHub it asks for the repository address, so create the repository on github.com first.
+
+## Deploy on Render
+1. Push this folder to a GitHub repository (render.yaml must be at the top level).
+2. In the Render dashboard choose New > Blueprint, connect the repository and apply.
+3. Render runs the build and publishes dist/. Later pushes redeploy automatically.
+
+If you create a Static Site by hand instead, use build command
+`python3 tools/fetch_logo.py && python3 build.py` and publish directory `dist`.
+The redirects and headers in render.yaml then need adding in the dashboard.
+
+## Structure
+    content.py       all text, services, FAQs, blog list, contacts
+    build.py         page templates and layout
+    src/css/         base.css (core look), site.css (pages and motion)
+    src/js/hero.js   WebGL 3D shapes with simple physics
+    src/js/morph.js  particle words: WEB, SEO, ADS, APP
+    src/js/art.js    animated service artwork and flowing lines
+    src/js/motion.js loader, transitions, reveals, scrolling, cursor, form
+    dist/            built site (generated; do not edit by hand)
+
+The morph captions are in morph.js. The home headline and intro text are in build.py.
+
+## Before going live
+- Logo: until fetched, pages load it from the live synexis.in URL. If you replace
+  WordPress, that URL may stop working, so fetch it first and rebuild.
+- Blog links open the posts on synexis.in. Removing WordPress would break them.
+  Move or keep the posts first.
+- Page addresses match your current main pages. Four footer links on the old site
+  (SEO, social media, ecommerce, PPC) did not open when checked; set redirects
+  to /our-services/ if those addresses are in use.
+- The form opens an email draft. Connect a form service or server for direct sending.
+- Copy over analytics/tracking codes, sitemap and robots.txt.
+- Text was rewritten and expanded from your site. Check that every claim is accurate.
+- dist/ uses relative links, so it can sit in a subfolder for testing.

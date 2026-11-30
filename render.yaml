@@ -1,0 +1,50 @@
+services:
+  - type: web
+    name: synexis-website
+    runtime: static
+    buildCommand: python3 tools/fetch_logo.py && python3 build.py
+    staticPublishPath: ./dist
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+    routes:
+      - type: redirect
+        source: /service/seo-services
+        destination: /our-services/
+      - type: redirect
+        source: /service/seo-services/
+        destination: /our-services/
+      - type: redirect
+        source: /service/social-media-marketing
+        destination: /our-services/
+      - type: redirect
+        source: /service/social-media-marketing/
+        destination: /our-services/
+      - type: redirect
+        source: /service/ecommerce-development
+        destination: /our-services/
+      - type: redirect
+        source: /service/ecommerce-development/
+        destination: /our-services/
+      - type: redirect
+        source: /service/ppc-advertising
+        destination: /our-services/
+      - type: redirect
+        source: /service/ppc-advertising/
+        destination: /our-services/
+      - type: redirect
+        source: /service/web-development
+        destination: /service/web-development-services/
+      - type: redirect
+        source: /service/web-development/
+        destination: /service/web-development-services/
+      - type: redirect
+        source: /service/digital-marketing
+        destination: /service/digital-marketing-services/
+      - type: redirect
+        source: /service/digital-marketing/
+        destination: /service/digital-marketing-services/
