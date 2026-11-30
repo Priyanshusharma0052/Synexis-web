@@ -55,16 +55,18 @@ print('New website copied.')
 
 # Save the original Synexis logo into the code, so it is committed with the site.
 logo = target/'src/img/logo.webp'
+# Reuse a copy already saved in the old folder.
+if not logo.exists() and (backup/'src/img/logo.webp').exists():
+    shutil.copy2(backup/'src/img/logo.webp', logo)
 if not logo.exists():
     subprocess.run([sys.executable, str(target/'tools/fetch_logo.py')])
 if not logo.exists():
     print('\nWARNING: the original logo is not saved yet.')
-    print(f'Save your logo file as: {logo}')
     if input('Type CONTINUE to push without it, or press Enter to stop: ').strip() != 'CONTINUE':
         sys.exit(f'Stopped before pushing. Put logo.webp in {SRC / "src/img"} and run this again. Backup: {backup}')
-shutil.rmtree(target/'tools/__pycache__', ignore_errors=True)
-for cache in target.glob('__pycache__'):
-    shutil.rmtree(cache)
+for cache in [*target.glob('__pycache__'), *target.glob('tools/__pycache__')]:
+    shutil.rmtree(cache, ignore_errors=True)
+
 
 if not (target/'.git').exists():
     git('init')

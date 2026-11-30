@@ -1,1 +1,1 @@
-Place your logo here as logo.webp (or run: python3 tools/fetch_logo.py)
+Your logo is saved here as logo.webp (tools/publish.py or tools/fetch_logo.py).

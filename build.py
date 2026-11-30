@@ -4,6 +4,7 @@ import shutil, pathlib
 from html import escape as e
 from urllib.parse import quote
 from content import *
+from home_sections import home_hero, ticker, concepts, compare, playground, healthcheck, bento, JOURNEY
 ROOT=pathlib.Path(__file__).parent; OUT=ROOT/'dist'
 NAV=[("About","about-us/"),("Services","our-services/"),("Web","service/web-development-services/"),("Marketing","service/digital-marketing-services/"),("Blogs","blogs/"),("Contact","contact-us/")]
 
@@ -29,14 +30,14 @@ def cta(r): return f'<div class="flow"><canvas data-flow aria-hidden="true"></ca
 def hero(title,intro): return f'<div class="wrap page-hero"><h1 class="split">{e(title)}</h1><p class="rv">{e(intro)}</p></div>'
 
 def home(r):
-    words=' '.join(f'<span><b style="--i:{i}">{w}</b></span>' for i,w in enumerate('Driving business success through our web &amp; digital solutions'.split()))
-    tiles=''.join(tile(r,*s) for s in SERVICES)
-    return f'''<div class="hero wrap"><h1 id="title">{words}</h1><div class="stage" id="stage"><canvas id="gl" role="img" aria-label="Floating 3D shapes that move away from your pointer"></canvas><div class="ui"><p>A web development and digital marketing agency in Dehradun. Move through the shapes, or click to scatter them.</p><button class="btn mag" id="shuffle" type="button">Change colours</button></div></div></div>'''+\
+    return home_hero(r)+ticker()+\
     say('We help startups, local businesses and enterprises grow online with data-driven strategy, transparent reporting and results you can measure.')+\
+    concepts(r)+\
+    f'<div class="hz"><div class="pin2"><div class="wrap">{h2("What we do")}</div><div class="rail">'+''.join(tile(r,*x) for x in SERVICES)+'</div></div></div>'+\
     '<div class="morph" id="morph"><div class="pin"><canvas id="dotsc" aria-hidden="true"></canvas><div class="cap"><div><h3 id="mh">Build it</h3><p id="mp">Custom, responsive websites made for performance, user experience and scale.</p></div><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div></div></div>'+\
-    f'<div class="hz"><div class="pin2"><div class="wrap">{h2("What we do")}</div><div class="rail">{tiles}</div></div></div>'+\
-    sec('At a glance','<div class="stats">'+''.join(f'<div><b data-n="{n}">{n}</b>{t}</div>' for n,t in [(len(SERVICES),'services'),(len(INDUSTRIES),'industries served'),(len(TOOLS),'tools featured'),(len(POSTS),'articles listed')])+'</div>')+\
-    sec('Why Synexis',stack())+marquee()+orbit()+industries()+sec('Latest thinking',posts(POSTS[:3]))+sec('Questions',faqs(FAQ))+cta(r)
+    compare(r)+sec('From idea to growth',steps(JOURNEY),'How a project can move from first conversation to ongoing marketing.')+\
+    playground()+healthcheck(r)+sec('What you get',bento())+sec('Why Synexis',stack())+marquee()+orbit()+\
+    sec('Latest thinking',posts(POSTS[:3]))+sec('Questions',faqs(FAQ))+cta(r)
 
 def about(r):
     return hero('About Synexis','A digital marketing and web development agency based in Dehradun, serving businesses across Uttarakhand and India.')+\
@@ -68,7 +69,7 @@ def contact(r):
 <form id="form"><label for="fn">Your name<input id="fn" required autocomplete="name"></label><label for="fe">Email<input id="fe" type="email" required autocomplete="email"></label><label for="fp">Phone<input id="fp" type="tel" autocomplete="tel"></label><label for="fs">Service<select id="fs">{opts}</select></label><label for="fm">How can we help?<textarea id="fm" rows="3" required></textarea></label><div class="row"><button class="btn" type="submit">Open email draft</button><button class="btn ghost" type="button" id="copy">Copy message</button></div><p id="status" role="status"></p></form></div></div></section>'''
 
 PAGES={ # path: (builder, title, description, extra scripts)
-'':(home,'Synexis Technologies - Digital Marketing Company in Dehradun','Web development and digital marketing agency in Dehradun: SEO, Google Ads, social media, websites and ecommerce.',['hero','morph']),
+'':(home,'Synexis Technologies - Digital Marketing Company in Dehradun','Web development and digital marketing agency in Dehradun: SEO, Google Ads, social media, websites and ecommerce.',['hero','morph','studio']),
 'about-us/':(about,'About Us | Synexis Technologies','About Synexis Technologies, a web and digital marketing agency in Dehradun.',[]),
 'our-services/':(services,'Our Services | Synexis Technologies','Web development, digital marketing, SEO, social media, design, apps and lead generation.',[]),
 'service/web-development-services/':(webdev,'Web Development Services in Dehradun | Synexis','Business websites, ecommerce, WordPress, web applications, UI/UX and support.',[]),
@@ -92,6 +93,7 @@ def layout(path,r,body,title,desc,extra):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="{r}assets/css/base.css">
 <link rel="stylesheet" href="{r}assets/css/site.css">
+<link rel="stylesheet" href="{r}assets/css/home.css">
 <style>img{{max-width:100%}}[hidden]{{display:none!important}}</style>
 </head>
 <body>

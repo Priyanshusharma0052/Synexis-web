@@ -7,7 +7,7 @@ const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 /* open pages straight from disk too */
 if(location.protocol==='file:')$$('a[href]').forEach(a=>{const h=a.getAttribute('href');if(!/^(https?:|mailto:|tel:|#)/.test(h))a.setAttribute('href',h.replace(/(^|\/)(?=(#.*)?$)/,'$1index.html'))});
 
-/* logo: local copy, then the live site, then text */
+/* logo: saved copy, then the live site, then text */
 $$('.brand img').forEach(img=>{const next=()=>{if(img.dataset.remote){img.src=img.dataset.remote;delete img.dataset.remote}else img.replaceWith('Synexis')};img.onerror=next;if(img.complete&&!img.naturalWidth)next()});
 
 /* loader, first visit only */

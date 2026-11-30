@@ -5,7 +5,6 @@ header.bar:focus-within{transform:none}
 header.bar .btn{background:#fff;color:var(--ink)}header.bar .btn:hover{background:var(--coral)}
 header.bar nav a:hover,header.bar nav a[aria-current]{color:#8ea0ff}
 .brand{display:flex;align-items:center;min-height:42px;font:700 22px var(--d)}
-.brand img{height:42px;width:auto;max-width:190px;object-fit:contain;display:block}
 .menu{display:none;background:none;border:1px solid #fff6;color:#fff;border-radius:99px;padding:10px 16px;font:600 14px var(--b)}
 @media(max-width:860px){.menu{display:block;margin-left:auto}header.bar>.btn{display:none}header.bar nav.top{display:none;position:absolute;left:0;right:0;top:calc(100% + 8px);background:#0b0d16;border-radius:22px;padding:22px;flex-direction:column;gap:16px}header.bar nav.top.open{display:flex}}
 .progress{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:3px;width:100%;background:linear-gradient(90deg,var(--blue),var(--coral));transform-origin:left;transform:scaleX(0);z-index:30}
@@ -79,3 +78,4 @@ button,a,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulati
 }
 @media(max-height:560px){.stack .card{position:relative;top:0}.stage{height:420px}}
 @media(max-width:360px){.hero h1{font-size:34px}}
+.brand img{height:42px;width:auto;max-width:190px;object-fit:contain;display:block}
