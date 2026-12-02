@@ -47,3 +47,17 @@ function score(){const yes=checks.filter(c=>c.checked).length,missing=checks.fin
  cta.setAttribute('href',yes&&missing?base+(base.includes('?')?'&':'?')+'service='+encodeURIComponent(missing.dataset.s):base)}
 checks.forEach(c=>c.addEventListener('change',score));score();
 })();
+
+/* phone story: scroll drives the screens, phone turn and bubbles */
+(()=>{
+const ps=document.querySelector('#ps');if(!ps)return;
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const scr=[...ps.querySelectorAll('.scr')],cap=[...ps.querySelectorAll('.cap2')],dots=[...ps.querySelectorAll('.psdots i')],bub=[...ps.querySelectorAll('.bub')],ph=ps.querySelector('#handset');
+let vis=false,cur=-1;
+new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(ps);
+function upd(){const r=ps.getBoundingClientRect(),k=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight||1))),i=Math.min(scr.length-1,Math.floor(k*scr.length));
+ if(i!==cur){cur=i;[scr,cap,bub].forEach(a=>a.forEach((x,j)=>x.classList.toggle('on',j===i)));dots.forEach((d,j)=>d.classList.toggle('on',j<=i))}
+ ph.style.setProperty('--ry',(-16+k*32)+'deg');ph.style.setProperty('--rx',(6-Math.sin(k*Math.PI)*8)+'deg');ph.style.setProperty('--rz',(Math.sin(k*Math.PI*2)*3)+'deg')}
+if(calm){scr[0].classList.add('on');cap[0].classList.add('on')}
+else{upd();(function f(){if(vis)upd();requestAnimationFrame(f)})()}
+})();

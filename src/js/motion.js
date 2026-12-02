@@ -10,11 +10,10 @@ if(location.protocol==='file:')$$('a[href]').forEach(a=>{const h=a.getAttribute(
 /* logo: saved copy, then the live site, then text */
 $$('.brand img').forEach(img=>{const next=()=>{if(img.dataset.remote){img.src=img.dataset.remote;delete img.dataset.remote}else img.replaceWith('Synexis')};img.onerror=next;if(img.complete&&!img.naturalWidth)next()});
 
-/* loader, first visit per tab: words cycle, counter climbs, panels split open */
+/* loader, on every load: words cycle, counter climbs, panels split open */
 const L=$('.loader');
 const ready=()=>document.body.classList.remove('wait-load');
-if(L){let seen=false;try{seen=sessionStorage.getItem('sx')}catch(e){}
- if(seen||calm){L.remove();ready()}
+if(L){if(calm){L.remove();ready()}
  else{
   const words=$$('.loader .words'),ns=$$('.loader .n'),bars=$$('.loader .line i');
   const set=i=>words.forEach(w=>{const b=[...w.children];b.forEach((x,k)=>{x.classList.toggle('out',k<i);x.classList.toggle('in',k===i)})});
@@ -24,7 +23,7 @@ if(L){let seen=false;try{seen=sessionStorage.getItem('sx')}catch(e){}
    ns.forEach(x=>x.textContent=n);bars.forEach(x=>x.style.transform=`scaleX(${e})`);
    const w=Math.min(4,Math.floor(k*5.2));if(w!==shown){shown=w;set(w)}
    if(k<1)requestAnimationFrame(f);
-   else setTimeout(()=>{L.classList.add('done');try{sessionStorage.setItem('sx',1)}catch(e){}setTimeout(ready,450);setTimeout(()=>L.remove(),1200)},350)})(t0)}}
+   else setTimeout(()=>{L.classList.add('done');setTimeout(ready,450);setTimeout(()=>L.remove(),1200)},350)})(t0)}}
 
 /* page transition */
 const cur_=$('.curtain');

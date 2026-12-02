@@ -4,7 +4,7 @@ import shutil, pathlib
 from html import escape as e
 from urllib.parse import quote
 from content import *
-from home_sections import home_hero, ticker, concepts, compare, playground, healthcheck, bento, JOURNEY
+from home_sections import home_hero, ticker, concepts, compare, playground, healthcheck, bento, JOURNEY, phone_story, toolbelt
 ROOT=pathlib.Path(__file__).parent; OUT=ROOT/'dist'
 NAV=[("About","about-us/"),("Services","our-services/"),("Web","service/web-development-services/"),("Marketing","service/digital-marketing-services/"),("Blogs","blogs/"),("Contact","contact-us/")]
 
@@ -32,11 +32,11 @@ def hero(title,intro): return f'<div class="wrap page-hero"><h1 class="split">{e
 def home(r):
     return home_hero(r)+ticker()+\
     say('We help startups, local businesses and enterprises grow online with data-driven strategy, transparent reporting and results you can measure.')+\
-    concepts(r)+\
+    concepts(r)+phone_story(r)+\
     f'<div class="hz"><div class="pin2"><div class="wrap">{h2("What we do")}</div><div class="rail">'+''.join(tile(r,*x) for x in SERVICES)+'</div></div></div>'+\
     '<div class="morph" id="morph"><div class="pin"><canvas id="dotsc" aria-hidden="true"></canvas><div class="cap"><div><h3 id="mh">Build it</h3><p id="mp">Custom, responsive websites made for performance, user experience and scale.</p></div><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div></div></div>'+\
     compare(r)+sec('From idea to growth',steps(JOURNEY),'How a project can move from first conversation to ongoing marketing.')+\
-    playground()+healthcheck(r)+sec('What you get',bento())+sec('Why Synexis',stack())+marquee()+orbit()+\
+    playground()+healthcheck(r)+sec('What you get',bento())+sec('Why Synexis',stack())+marquee()+toolbelt(r)+\
     sec('Latest thinking',posts(POSTS[:3]))+sec('Questions',faqs(FAQ))+cta(r)
 
 def about(r):

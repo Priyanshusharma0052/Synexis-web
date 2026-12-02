@@ -89,3 +89,34 @@ def healthcheck(r):
 def bento():
     items=[('You own your website','Its content, design and code are your property once delivered.','wide tone1'),('Mobile friendly','Layouts that adapt to phones, tablets and desktops.',''),('Search ready','Clean code, proper meta tags and speed optimisation.',''),('Secure','SSL certificates and secure coding practices.','tone2'),('Clear reporting','Traffic, rankings, leads, conversions and ROI for marketing work.','wide'),('Hosting available','Ask us about hosting plans.',''),('Maintenance option','Look after it yourself or have us do it.','wide tone3')]
     return '<div class="bento">'+''.join(f'<article class="box rv {c}"><h3>{a}</h3><p>{b}</p></article>' for a,b,c in items)+'</div>'
+
+PHONE=[('Looks right on every phone','Layouts adapt to small screens, so visitors read and tap easily.'),
+('Easy to browse','Clear service pages and short paths to what people came for.'),
+('Easy to find','Search-friendly pages, with a Google Business Profile for local visibility.'),
+('Easy to contact','A visible call, email or enquiry option on every page.')]
+
+def phone_story(r):
+    caps=''.join(f'<div class="cap2"><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a,b in PHONE)
+    dots=''.join('<i></i>' for _ in PHONE)
+    return f'''<div class="ps" id="ps"><div class="pspin"><div class="wrap psgrid">
+<div class="pstext"><p class="kick2">Mobile first</p><h2 class="split">Made for the phone in their hand</h2><div class="caps">{caps}</div><div class="psdots">{dots}</div></div>
+<div class="psstage" role="img" aria-label="Animated phone showing a home screen, services, search and contact screens"><div class="psglow"></div>
+<div class="handset" id="handset"><div class="notch"></div>
+ <div class="scr s0"><div class="hb"></div><strong>Your business,<br>beautifully online</strong><small></small><small></small><em>Get a quote</em><div class="two"><u></u><u></u></div></div>
+ <div class="scr s1"><b class="ttl">Services</b><div class="li"><u></u><span></span></div><div class="li"><u></u><span></span></div><div class="li"><u></u><span></span></div><div class="li"><u></u><span></span></div></div>
+ <div class="scr s2"><div class="sq">near me</div><div class="rs you2"><b>Your business</b><small></small></div><div class="rs"><b></b><small></small></div><div class="rs"><b></b><small></small></div><div class="pin3">📍</div></div>
+ <div class="scr s3"><b class="ttl">Contact</b><div class="fld"></div><div class="fld"></div><div class="fld tall"></div><em>Send enquiry</em></div>
+</div>
+<div class="bub b0">Fast</div><div class="bub b1">Clear</div><div class="bub b2">Found</div><div class="bub b3">Call us</div></div>
+</div></div></div>'''
+
+from content import TOOLS
+TOOL_ICON={'HTML':('&lt;/&gt;','#ff6b3d','#0b0d16'),'WordPress':('W','#2b4cff','#fff'),'Google Ads':('▲','#ffc247','#0b0d16'),'Shopify':('S','#7fb13a','#0b0d16'),'Meta':('∞','#2b7bff','#fff'),'Photoshop':('Ps','#31a8ff','#0b0d16'),'Ahrefs':('a','#ff8a3d','#0b0d16'),'Python':('Py','#3b6fa8','#fff')}
+
+def toolbelt(r):
+    tile=lambda t:f'<div class="tl"><b style="background:{TOOL_ICON[t][1]};color:{TOOL_ICON[t][2]}">{TOOL_ICON[t][0]}</b><small>{e(t)}</small></div>'
+    row=lambda xs,d:f'<div class="trow" aria-hidden="true"><div class="track" data-dir="{d}">'+''.join(tile(t) for t in xs)+'</div></div>'
+    half=len(TOOLS)//2
+    return f'''<section class="wrap"><div class="belt rv" aria-label="Tools we work with: {", ".join(TOOLS)}"><div class="bglow"></div>
+<div class="bcopy"><h2 class="split">Built with the tools you know</h2><p>Websites, ads, search and design, handled with the platforms your business already uses.</p><a class="btn mag" href="{r}our-services/">Explore our services <span aria-hidden="true">›</span></a></div>
+<div class="rows">{row(TOOLS[:half]+TOOLS[:half],-1)}{row(TOOLS[half:]+TOOLS[half:],1)}</div></div></section>'''
