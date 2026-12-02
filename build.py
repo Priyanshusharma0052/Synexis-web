@@ -78,6 +78,8 @@ PAGES={ # path: (builder, title, description, extra scripts)
 'contact-us/':(contact,'Contact Us | Synexis Technologies','Call, email or visit Synexis Technologies at Doon IT Park, Dehradun.',[]),
 }
 
+LOADER='<div class="loader" aria-hidden="true">'+''.join(f'<div class="half {c}"><div class="inner"><div class="lab"><i></i>Synexis Technologies</div><div class="words"><b>WEB</b><b>SEO</b><b>ADS</b><b>APP</b><b>SYNEXIS</b></div><p class="tag">Web development and digital marketing, Dehradun.</p><div class="count"><span class="n">0</span><small>%</small></div><div class="line"><i></i></div></div></div>' for c in ('top','bot'))+'</div>'
+
 def layout(path,r,body,title,desc,extra):
     nav=''.join(f'<a href="{r}{h}"{" aria-current=page" if h==path else ""}>{t}</a>' for t,h in NAV)
     soc=''.join(f'<a href="{u}" target="_blank" rel="noopener">{t}</a>' for t,u in SOCIAL)
@@ -96,8 +98,8 @@ def layout(path,r,body,title,desc,extra):
 <link rel="stylesheet" href="{r}assets/css/home.css">
 <style>img{{max-width:100%}}[hidden]{{display:none!important}}</style>
 </head>
-<body>
-{'<div class="loader" aria-hidden="true">0</div>' if path=='' else ''}<div class="curtain" aria-hidden="true"></div><div class="progress" aria-hidden="true"></div><div class="cur" aria-hidden="true"></div>
+<body{' class="wait-load"' if path=="" else ""}>
+{LOADER if path=='' else ''}<div class="curtain" aria-hidden="true"></div><div class="progress" aria-hidden="true"></div><div class="cur" aria-hidden="true"></div>
 <header class="bar"><a class="brand" href="{r or './'}" aria-label="Synexis Technologies home"><img src="{r}assets/img/logo.webp" data-remote="{LOGO}" alt="Synexis Technologies"></a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="top">{nav}</nav><a class="btn mag" href="{r}contact-us/">Let's connect</a></header>
 <main>
 {body}
