@@ -123,7 +123,7 @@ def toolbelt(r):
 
 def showreel(r):
     return f'''<div class="lt" id="lt"><div class="ltpin">
-<video id="ltv" src="{r}assets/video/reel.mp4" poster="{r}assets/video/poster.jpg" muted loop playsinline preload="metadata" aria-label="Synexis Technologies logo reveal animation"></video>
+<video id="ltv" src="{r}assets/video/reel.mp4" poster="{r}assets/video/poster.jpg" muted autoplay loop playsinline preload="metadata" aria-label="Synexis Technologies logo reveal animation"></video>
 <div class="ltmask" id="ltmask" aria-hidden="true"><span id="ltS">S</span></div>
 <p class="lthint" id="lthint">Scroll to open <i aria-hidden="true"></i></p>
 <div class="ltcap" id="ltcap"><p class="kick2">Synexis in motion</p><h2>Websites, search, social and ads. One team.</h2><p>Original motion piece, not client footage.</p></div>
