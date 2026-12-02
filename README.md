@@ -39,6 +39,7 @@ The redirects and headers in render.yaml then need adding in the dashboard.
     src/js/art.js    animated service artwork and flowing lines
     src/js/scroll.js smooth scroll, parallax, stacked section reveals
     src/video/       Synexis logo reveal video + matching poster
+    tools/reel3d/    source and capture helper for the earlier WebGL reel
     src/js/motion.js loader, transitions, reveals, scrolling, cursor, form
     dist/            built site (generated; do not edit by hand)
 
