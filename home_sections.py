@@ -120,3 +120,11 @@ def toolbelt(r):
     return f'''<section class="wrap"><div class="belt rv" aria-label="Tools we work with: {", ".join(TOOLS)}"><div class="bglow"></div>
 <div class="bcopy"><h2 class="split">Built with the tools you know</h2><p>Websites, ads, search and design, handled with the platforms your business already uses.</p><a class="btn mag" href="{r}our-services/">Explore our services <span aria-hidden="true">›</span></a></div>
 <div class="rows">{row(TOOLS[:half]+TOOLS[:half],-1)}{row(TOOLS[half:]+TOOLS[half:],1)}</div></div></section>'''
+
+def showreel(r):
+    return f'''<div class="lt" id="lt"><div class="ltpin">
+<video id="ltv" src="{r}assets/video/reel.mp4" poster="{r}assets/video/poster.jpg" muted loop playsinline preload="metadata" aria-label="Synexis Technologies logo reveal animation"></video>
+<div class="ltmask" id="ltmask" aria-hidden="true"><span id="ltS">S</span></div>
+<p class="lthint" id="lthint">Scroll to open <i aria-hidden="true"></i></p>
+<div class="ltcap" id="ltcap"><p class="kick2">Synexis in motion</p><h2>Websites, search, social and ads. One team.</h2><p>Original motion piece, not client footage.</p></div>
+</div></div>'''

@@ -4,7 +4,7 @@ import shutil, pathlib
 from html import escape as e
 from urllib.parse import quote
 from content import *
-from home_sections import home_hero, ticker, concepts, compare, playground, healthcheck, bento, JOURNEY, phone_story, toolbelt
+from home_sections import home_hero, ticker, concepts, compare, playground, healthcheck, bento, JOURNEY, phone_story, toolbelt, showreel
 ROOT=pathlib.Path(__file__).parent; OUT=ROOT/'dist'
 NAV=[("About","about-us/"),("Services","our-services/"),("Web","service/web-development-services/"),("Marketing","service/digital-marketing-services/"),("Blogs","blogs/"),("Contact","contact-us/")]
 
@@ -32,7 +32,7 @@ def hero(title,intro): return f'<div class="wrap page-hero"><h1 class="split">{e
 def home(r):
     return home_hero(r)+ticker()+\
     say('We help startups, local businesses and enterprises grow online with data-driven strategy, transparent reporting and results you can measure.')+\
-    concepts(r)+phone_story(r)+\
+    showreel(r)+concepts(r)+phone_story(r)+\
     f'<div class="hz"><div class="pin2"><div class="wrap">{h2("What we do")}</div><div class="rail">'+''.join(tile(r,*x) for x in SERVICES)+'</div></div></div>'+\
     '<div class="morph" id="morph"><div class="pin"><canvas id="dotsc" aria-hidden="true"></canvas><div class="cap"><div><h3 id="mh">Build it</h3><p id="mp">Custom, responsive websites made for performance, user experience and scale.</p></div><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div></div></div>'+\
     compare(r)+sec('From idea to growth',steps(JOURNEY),'How a project can move from first conversation to ongoing marketing.')+\
@@ -83,7 +83,7 @@ LOADER='<div class="loader" aria-hidden="true">'+''.join(f'<div class="half {c}"
 def layout(path,r,body,title,desc,extra):
     nav=''.join(f'<a href="{r}{h}"{" aria-current=page" if h==path else ""}>{t}</a>' for t,h in NAV)
     soc=''.join(f'<a href="{u}" target="_blank" rel="noopener">{t}</a>' for t,u in SOCIAL)
-    js=''.join(f'<script src="{r}assets/js/{s}.js"></script>\n' for s in extra+['art','motion'])
+    js=''.join(f'<script src="{r}assets/js/{s}.js"></script>\n' for s in extra+['art','motion','scroll'])
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -112,7 +112,7 @@ def layout(path,r,body,title,desc,extra):
 
 if __name__=='__main__':
     shutil.rmtree(OUT,ignore_errors=True)
-    for d in ('css','js','img'): shutil.copytree(ROOT/'src'/d,OUT/'assets'/d)
+    for d in ('css','js','img','video'): shutil.copytree(ROOT/'src'/d,OUT/'assets'/d)
     for path,(fn,title,desc,extra) in PAGES.items():
         r='../'*path.count('/')
         (OUT/path).mkdir(parents=True,exist_ok=True)

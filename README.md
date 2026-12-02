@@ -37,6 +37,8 @@ The redirects and headers in render.yaml then need adding in the dashboard.
     src/js/hero.js   3D shapes section ("Everything connects")
     src/js/morph.js  particle words: WEB, SEO, ADS, APP
     src/js/art.js    animated service artwork and flowing lines
+    src/js/scroll.js smooth scroll, parallax, stacked section reveals
+    src/video/       Synexis logo reveal video + matching poster
     src/js/motion.js loader, transitions, reveals, scrolling, cursor, form
     dist/            built site (generated; do not edit by hand)
 
