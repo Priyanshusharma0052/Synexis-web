@@ -65,7 +65,7 @@ else{upd();(function f(){if(vis)upd();requestAnimationFrame(f)})()}
 /* letter reveal driven by scroll */
 (()=>{const lt=document.querySelector('#lt');if(!lt)return;
 const v=document.querySelector('#ltv'),m=document.querySelector('#ltmask'),S=document.querySelector('#ltS'),cap=document.querySelector('#ltcap'),hint=document.querySelector('#lthint');
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(calm){v.pause();return}
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(calm)return;
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=t=>1-Math.pow(1-clamp(t),3);
 let vis=false;new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis){const p=v.play();p&&p.catch(()=>{})}else v.pause()},{threshold:.01}).observe(lt);
 const MAX=Math.log(34);

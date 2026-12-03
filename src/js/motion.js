@@ -13,11 +13,13 @@ $$('.brand img').forEach(img=>{const next=()=>{if(img.dataset.remote){img.src=im
 /* loader, on every load: words cycle, counter climbs, panels split open */
 const L=$('.loader');
 const ready=()=>document.body.classList.remove('wait-load');
-if(L){if(calm){L.remove();ready()}
+const seen=document.documentElement.classList.contains('seen');
+if(L){if(calm||seen){L.remove();ready()}
  else{
   const words=$$('.loader .words'),ns=$$('.loader .n'),bars=$$('.loader .line i');
   const set=i=>words.forEach(w=>{const b=[...w.children];b.forEach((x,k)=>{x.classList.toggle('out',k<i);x.classList.toggle('in',k===i)})});
   const D=2600,t0=performance.now();let shown=-1;
+  try{sessionStorage.setItem('syn-intro','1')}catch(e){}
   setTimeout(ready,6500);
   (function f(t){const k=clamp((t-t0)/D),e=1-Math.pow(1-k,2.2),n=Math.round(e*100);
    ns.forEach(x=>x.textContent=n);bars.forEach(x=>x.style.transform=`scaleX(${e})`);

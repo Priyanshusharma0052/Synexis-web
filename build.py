@@ -97,6 +97,7 @@ def layout(path,r,body,title,desc,extra):
 <link rel="stylesheet" href="{r}assets/css/site.css">
 <link rel="stylesheet" href="{r}assets/css/home.css">
 <style>img{{max-width:100%}}[hidden]{{display:none!important}}</style>
+<script>try{{sessionStorage.getItem('syn-intro')&&document.documentElement.classList.add('seen')}}catch(e){{}}</script>
 </head>
 <body{' class="wait-load"' if path=="" else ""}>
 {LOADER if path=='' else ''}<div class="curtain" aria-hidden="true"></div><div class="progress" aria-hidden="true"></div><div class="cur" aria-hidden="true"></div>

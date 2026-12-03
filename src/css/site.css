@@ -29,6 +29,7 @@ header.bar nav a:hover,header.bar nav a[aria-current]{color:#8ea0ff}
 .loader .line i{display:block;height:100%;width:100%;background:var(--coral);transform-origin:left;transform:scaleX(0)}
 .loader .tag{position:absolute;left:var(--pad);bottom:calc(env(safe-area-inset-bottom,0px) + 44px);max-width:26ch;color:#8f96b8;font-size:14px;line-height:1.4}
 @keyframes bye{to{visibility:hidden}}
+html.seen .loader{display:none}
 /* hero reveals after the loader opens */
 body.wait-load .xhero .kick,body.wait-load .xhero h1,body.wait-load .xhero .sub,body.wait-load .xhero .row,body.wait-load .xhero .scene,body.wait-load .xhero .tabs{opacity:0;transform:translateY(40px)}
 .xhero .kick,.xhero h1,.xhero .sub,.xhero .row,.xhero .scene,.xhero .tabs{transition:opacity .9s,transform 1s cubic-bezier(.2,.8,.15,1)}
