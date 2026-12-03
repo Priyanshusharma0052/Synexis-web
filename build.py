@@ -4,7 +4,9 @@ import shutil, pathlib
 from html import escape as e
 from urllib.parse import quote
 from content import *
-from home_sections import home_hero, ticker, concepts, compare, playground, healthcheck, bento, JOURNEY, phone_story, toolbelt, showreel
+from home_sections import home_hero, concepts, compare, playground, healthcheck, bento, BENTO, JOURNEY, phone_story, toolbelt, showreel, about_tpl
+from details import D
+import json, re
 ROOT=pathlib.Path(__file__).parent; OUT=ROOT/'dist'
 NAV=[("About","about-us/"),("Services","our-services/"),("Web","service/web-development-services/"),("Marketing","service/digital-marketing-services/"),("Blogs","blogs/"),("Contact","contact-us/")]
 
@@ -12,14 +14,16 @@ def h2(t): return f'<h2 class="split">{e(t)}</h2>'
 def sec(title,body,note='',id=''):
     n=f'<p>{e(note)}</p>' if note else ''
     return f'<section class="wrap"{f" id={chr(34)}{id}{chr(34)}" if id else ""}><div class="head">{h2(title)}{n}</div>{body}</section>'
-def boxes(items): return '<div class="grid">'+''.join(f'<article class="box rv"><h3>{e(a)}</h3><p>{e(b)}</p></article>' for a,b in items)+'</div>'
-def tile(r,k,n,d): return f'<a class="tile" href="{r}contact-us/?service={quote(n)}"><canvas class="art" data-art="{k}" aria-hidden="true"></canvas><div><h3>{e(n)}</h3><p>{e(d)}</p></div></a>'
+MORE='<span class="more" aria-hidden="true">Learn more <i>+</i></span>'
+def dd(key): return f' data-detail="{key}" role="button" tabindex="0" aria-haspopup="dialog"'
+def boxes(items,pref=''): return '<div class="grid">'+''.join(f'<article class="box rv"{dd(f"{pref}-{i}") if pref else ""}><h3>{e(a)}</h3><p>{e(b)}</p>{MORE if pref else ""}</article>' for i,(a,b) in enumerate(items))+'</div>'
+def tile(r,k,n,d): return f'<a class="tile" href="{r}contact-us/?service={quote(n)}" data-detail="svc-{k}" aria-haspopup="dialog"><img class="ph" src="{r}assets/img/services/{k}.webp" alt="" width="960" height="640" loading="lazy" decoding="async"><div><h3>{e(n)}</h3><p>{e(d)}</p>{MORE}</div></a>'
 def say(t): return f'<section class="wrap"><p class="say">{e(t)}</p></section>'
-def steps(items): return '<ol class="steps">'+''.join(f'<li class="rv"><h3>{e(a)}</h3><p>{e(b)}</p></li>' for a,b in items)+'</ol>'
+def steps(items,pref=''): return '<ol class="steps">'+''.join(f'<li class="rv"{dd(f"{pref}-{i}") if pref else ""}><h3>{e(a)}</h3><p>{e(b)}</p>{MORE if pref else ""}</li>' for i,(a,b) in enumerate(items))+'</ol>'
 def faqs(items): return ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in items)
 def stack():
     cols=[('#fff','#0b0d16'),('#ff6b3d','#0b0d16'),('#2b4cff','#fff'),('#0b0d16','#fff')]
-    return '<div class="stack">'+''.join(f'<article class="card" style="--n:{i};--bg:{cols[i][0]};--fg:{cols[i][1]}"><h3>{e(a)}</h3><p>{e(b)}</p></article>' for i,(a,b) in enumerate(WHY))+'</div>'
+    return '<div class="stack">'+''.join(f'<article class="card" style="--n:{i};--bg:{cols[i][0]};--fg:{cols[i][1]}"{dd(f"why-{i}")}><h3>{e(a)}</h3><p>{e(b)}</p>{MORE}</article>' for i,(a,b) in enumerate(WHY))+'</div>'
 def marquee():
     row=lambda xs,d,c='': f'<div class="marq {c}" aria-hidden="true"><div class="track" data-dir="{d}">'+''.join(f'<span>{e(x)}</span>' for x in xs)+'</div></div>'
     return f'<div aria-label="Tools: {", ".join(TOOLS)}">'+row(TOOLS[:4],-1)+row(TOOLS[4:],1,'alt')+'</div>'
@@ -30,33 +34,33 @@ def cta(r): return f'<div class="flow"><canvas data-flow aria-hidden="true"></ca
 def hero(title,intro): return f'<div class="wrap page-hero"><h1 class="split">{e(title)}</h1><p class="rv">{e(intro)}</p></div>'
 
 def home(r):
-    return home_hero(r)+ticker()+\
+    return home_hero(r)+\
     say('We help startups, local businesses and enterprises grow online with data-driven strategy, transparent reporting and results you can measure.')+\
     showreel(r)+concepts(r)+phone_story(r)+\
     f'<div class="hz"><div class="pin2"><div class="wrap">{h2("What we do")}</div><div class="rail">'+''.join(tile(r,*x) for x in SERVICES)+'</div></div></div>'+\
     '<div class="morph" id="morph"><div class="pin"><canvas id="dotsc" aria-hidden="true"></canvas><div class="cap"><div><h3 id="mh">Build it</h3><p id="mp">Custom, responsive websites made for performance, user experience and scale.</p></div><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div></div></div>'+\
-    compare(r)+sec('From idea to growth',steps(JOURNEY),'How a project can move from first conversation to ongoing marketing.')+\
+    compare(r)+sec('From idea to growth',steps(JOURNEY,'jr'),'How a project can move from first conversation to ongoing marketing.')+\
     playground()+healthcheck(r)+sec('What you get',bento())+sec('Why Synexis',stack())+marquee()+toolbelt(r)+\
     sec('Latest thinking',posts(POSTS[:3]))+sec('Questions',faqs(FAQ))+cta(r)
 
 def about(r):
     return hero('About Synexis','A digital marketing and web development agency based in Dehradun, serving businesses across Uttarakhand and India.')+\
     say('We provide expert, cost-effective web development and digital marketing built to improve business performance, with a real commitment to customer service.')+\
-    sec('Where we are headed',boxes([('Our vision',VISION),('Our mission',MISSION)]))+sec('Our strengths',boxes(STRENGTHS))+sec('How we work with you',stack())+orbit()+industries()+cta(r)
+    sec('Where we are headed',boxes([('Our vision',VISION),('Our mission',MISSION)],'vm'))+sec('Our strengths',boxes(STRENGTHS,'str'))+sec('How we work with you',stack())+orbit()+industries()+cta(r)
 
 def services(r):
-    return hero('Our services','From your first website to ongoing campaigns. Choose a card to start an enquiry.')+\
+    return hero('Our services','From your first website to ongoing campaigns. Choose a card to see what is included.')+\
     '<section class="wrap"><div class="grid">'+''.join(tile(r,*s) for s in SERVICES)+'</div></section>'+marquee()+industries()+cta(r)
 
 def webdev(r):
     return hero('Web development','End-to-end work in Dehradun, from UI and UX design through development to support after launch.')+\
     '<div class="wrap"><canvas class="art rv" data-art="web" style="height:380px;border-radius:28px" aria-hidden="true"></canvas></div>'+\
-    sec('What we build',boxes(WEB_OFFER))+sec('What goes into it',steps(WEB_STEPS))+sec('Questions',faqs([FAQ[1],FAQ[2],FAQ[8],FAQ[9]]))+cta(r)
+    sec('What we build',boxes(WEB_OFFER,'webo'))+sec('What goes into it',steps(WEB_STEPS,'ws'))+sec('Questions',faqs([FAQ[1],FAQ[2],FAQ[8],FAQ[9]]))+cta(r)
 
 def dm(r):
     return hero('Digital marketing','Packages for startups, small businesses and established enterprises, shaped around your goals and budget.')+\
     '<div class="wrap"><canvas class="art rv" data-art="marketing" style="height:380px;border-radius:28px" aria-hidden="true"></canvas></div>'+\
-    sec('What is included',boxes(DM_OFFER))+say('You see how the work is performing, with transparent processes, tracking and regular reports.')+\
+    sec('What is included',boxes(DM_OFFER,'dmo'))+say('You see how the work is performing, with transparent processes, tracking and regular reports.')+\
     sec('Questions',faqs([FAQ[0],FAQ[3],FAQ[4],FAQ[5],FAQ[7]]))+cta(r)
 
 def blogs(r):
@@ -80,10 +84,25 @@ PAGES={ # path: (builder, title, description, extra scripts)
 
 LOADER='<div class="loader" aria-hidden="true">'+''.join(f'<div class="half {c}"><div class="inner"><div class="lab"><i></i>Synexis Technologies</div><div class="words"><b>WEB</b><b>SEO</b><b>ADS</b><b>APP</b><b>SYNEXIS</b></div><p class="tag">Web development and digital marketing, Dehradun.</p><div class="count"><span class="n">0</span><small>%</small></div><div class="line"><i></i></div></div></div>' for c in ('top','bot'))+'</div>'
 
+KICK={'svc':'What we do','why':'Why Synexis','str':'Our strengths','bento':'What you get','webo':'Web development','dmo':'Digital marketing','jr':'From idea to growth','ws':'Web development','vm':'About Synexis'}
+def meta(r):
+    m={}
+    for k,n,d in SERVICES: m[f'svc-{k}']=(n,d,f'{r}assets/img/services/{k}.webp')
+    for pref,items in (('why',WHY),('str',STRENGTHS),('bento',[(a,b) for a,b,_ in BENTO]),('webo',WEB_OFFER),('dmo',DM_OFFER),('jr',JOURNEY),('ws',WEB_STEPS),('vm',[('Our vision',VISION),('Our mission',MISSION)])):
+        for i,(a,b) in enumerate(items): m[f'{pref}-{i}']=(a,b,'')
+    return m
+def detail_json(r,body):
+    keys=sorted(set(re.findall(r'data-detail="([^"]+)"',body))-{'about'}); m=meta(r); out={}
+    for k in keys:
+        t,short,img=m[k]; lead,pts,fit,when,svc=D[k]
+        out[k]={'k':KICK[k.split('-')[0]],'t':t,'d':short,'l':lead,'p':pts,'f':fit,'m':when,'s':svc,'i':img}
+    return json.dumps({'items':out,'tel':PHONES[0][0],'telt':PHONES[0][1],'contact':f'{r}contact-us/','cta':'Start an enquiry'},ensure_ascii=False).replace('</','<\\/')
+
 def layout(path,r,body,title,desc,extra):
     nav=''.join(f'<a href="{r}{h}"{" aria-current=page" if h==path else ""}>{t}</a>' for t,h in NAV)
     soc=''.join(f'<a href="{u}" target="_blank" rel="noopener">{t}</a>' for t,u in SOCIAL)
-    js=''.join(f'<script src="{r}assets/js/{s}.js"></script>\n' for s in extra+['art','motion','scroll'])
+    js=''.join(f'<script src="{r}assets/js/{s}.js"></script>\n' for s in extra+['art','motion','scroll','details'])
+    dj=detail_json(r,body); tpl=about_tpl(r) if path=='' else ''
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -105,6 +124,7 @@ def layout(path,r,body,title,desc,extra):
 <main>
 {body}
 </main>
+{tpl}<script type="application/json" id="details">{dj}</script>
 <div class="giant" aria-hidden="true">{''.join(f'<span>{c}</span>' for c in 'SYNEXIS')}</div>
 <footer><div class="wrap"><span>© 2026 Synexis Technologies. All rights reserved.<br>{ADDRESS}<br>{PHONES[0][1]} · {PHONES[1][1]} · {EMAIL}</span><nav>{soc}</nav></div></footer>
 {js}</body>

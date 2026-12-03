@@ -29,8 +29,10 @@ The redirects and headers in render.yaml then need adding in the dashboard.
 
 ## Structure
     content.py       services, FAQs, blog list, contacts and shared text
+    details.py       the pop-up text behind every card (edit here to change what opens)
     home_sections.py homepage hero, industry concepts, comparison, self-check
     src/js/studio.js  new hero and homepage interactions
+    src/js/details.js card pop-ups and the "Know about Synexis" overview
     src/css/home.css  new hero and homepage section styles
     build.py         page templates and layout
     src/css/         base.css (core look), site.css (pages and motion)
@@ -38,9 +40,20 @@ The redirects and headers in render.yaml then need adding in the dashboard.
     src/js/morph.js  particle words: WEB, SEO, ADS, APP
     src/js/art.js    animated service artwork and flowing lines
     src/js/scroll.js smooth scroll, parallax, stacked section reveals
-    src/video/       reel.mp4 + poster (original 3D motion piece, source in tools/reel3d)
+    src/video/       reel.mp4 + poster: the Synexis brand film shown in the scroll reveal
+    src/img/services/ one image per "What we do" card (see below)
     src/js/motion.js loader, transitions, reveals, scrolling, cursor, form
     dist/            built site (generated; do not edit by hand)
+
+## Cards, pop-ups and images
+- Every card (What we do, Why Synexis, What you get, strengths, offers, journey steps) opens a
+  pop-up. Its text is in details.py, keyed like svc-web, why-0, bento-2.
+- The hero button "Know about Synexis" opens an overview (template in home_sections.py,
+  about_tpl) with every service listed.
+- Card images are illustrations drawn by tools/make_service_images.py. To use a real photo,
+  save it over src/img/services/<key>.webp (web, marketing, social, seo, paid, shop, design,
+  app, leads; 960x640 works best) and run build.py again.
+- To change the video, replace src/video/reel.mp4 and src/video/poster.jpg.
 
 The morph captions are in morph.js. The home headline and intro text are in build.py.
 

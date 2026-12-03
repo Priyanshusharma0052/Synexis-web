@@ -15,7 +15,7 @@ if(matchMedia('(pointer:fine)').matches){
  const tick=()=>{cur+=(target-cur)*.1;if(Math.abs(target-cur)<.5){cur=target;running=false}scrollTo(0,cur);if(running)requestAnimationFrame(tick)};
  const go=()=>{if(!running){running=true;cur=scrollY;requestAnimationFrame(tick)}};
  addEventListener('wheel',e=>{
-  if(e.ctrlKey||e.defaultPrevented||e.target.closest('textarea,select,input[type=range],nav.top.open'))return;
+  if(e.ctrlKey||e.defaultPrevented||root.classList.contains('modal-open')||e.target.closest('textarea,select,input[type=range],nav.top.open'))return;
   e.preventDefault();
   if(!running)target=scrollY;
   target=clamp(target+e.deltaY*(e.deltaMode===1?16:1),0,max());go()},{passive:false});
