@@ -64,10 +64,15 @@ else{upd();(function f(){if(vis)upd();requestAnimationFrame(f)})()}
 
 /* letter reveal driven by scroll */
 (()=>{const lt=document.querySelector('#lt');if(!lt)return;
-const v=document.querySelector('#ltv'),m=document.querySelector('#ltmask'),S=document.querySelector('#ltS'),cap=document.querySelector('#ltcap'),hint=document.querySelector('#lthint');
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(calm)return;
+const v=document.querySelector('#ltv'),m=document.querySelector('#ltmask'),S=document.querySelector('#ltS'),cap=document.querySelector('#ltcap'),hint=document.querySelector('#lthint'),play=document.querySelector('#ltplay');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const manual=()=>{v.controls=true;play.hidden=false};
+play.addEventListener('click',()=>v.play().catch(manual));
+v.addEventListener('playing',()=>{play.hidden=true});
+v.addEventListener('error',()=>{play.textContent='Brand film unavailable';play.disabled=true;play.hidden=false});
+if(calm){v.controls=true;return}
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=t=>1-Math.pow(1-clamp(t),3);
-let vis=false;new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis){const p=v.play();p&&p.catch(()=>{})}else v.pause()},{threshold:.01}).observe(lt);
+let vis=false;new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis){v.play().catch(manual)}else v.pause()},{threshold:.01}).observe(lt);
 const MAX=Math.log(34);
 function frame(){if(vis){const r=lt.getBoundingClientRect(),k=clamp(-r.top/(r.height-innerHeight||1));
  const g=clamp(k/.56);S.style.transform=`scale(${Math.exp(MAX*g*g*(3-2*g)*1)})`;
