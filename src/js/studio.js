@@ -72,7 +72,7 @@ v.addEventListener('playing',()=>{play.hidden=true});
 v.addEventListener('error',()=>{play.textContent='Brand film unavailable';play.disabled=true;play.hidden=false});
 if(calm){v.controls=true;return}
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=t=>1-Math.pow(1-clamp(t),3);
-let vis=false;new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis){v.play().catch(manual)}else v.pause()},{threshold:.01}).observe(lt);
+let vis=false;new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)v.play().catch(manual)},{threshold:.01}).observe(lt);
 const MAX=Math.log(34);
 function frame(){if(vis){const r=lt.getBoundingClientRect(),k=clamp(-r.top/(r.height-innerHeight||1));
  const g=clamp(k/.56);S.style.transform=`scale(${Math.exp(MAX*g*g*(3-2*g)*1)})`;
