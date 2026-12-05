@@ -6,6 +6,7 @@ from urllib.parse import quote
 from content import *
 from details import DETAILS, ABOUT, dc, MISSING
 from new_sections import hero_strip,stats,features,showcase,service_grid,audiences,why_grid,final_cta
+from lean_sections import services5, reels_section, footer as lean_footer
 from home_sections import home_hero, concepts, compare, playground, healthcheck, bento, JOURNEY, phone_story, toolbelt, showreel
 ROOT=pathlib.Path(__file__).parent; OUT=ROOT/'dist'
 def svc_img(k):
@@ -13,7 +14,7 @@ def svc_img(k):
     for ext in ('jpg','jpeg','png','avif','webp'):
         if (ROOT/'src'/'img'/'services'/f'{k}.{ext}').exists(): return f'{k}.{ext}'
     return f'{k}.webp'
-NAV=[("About","about-us/"),("Services","our-services/"),("Web","service/web-development-services/"),("Marketing","service/digital-marketing-services/"),("Blogs","blogs/"),("Contact","contact-us/")]
+NAV=[("Services","#services"),("Reels","#work"),("About","about-us/"),("Blogs","blogs/"),("Contact","contact-us/")]
 
 def h2(t): return f'<h2 class="split">{e(t)}</h2>'
 def sec(title,body,note='',id=''):
@@ -37,10 +38,7 @@ def cta(r): return f'<div class="flow"><div>{h2("Have a project in mind?")}<a cl
 def hero(title,intro): return f'<div class="wrap page-hero"><h1 class="split">{e(title)}</h1><p class="rv">{e(intro)}</p></div>'
 
 def home(r):
-    hero=home_hero(r);hero=hero[:hero.rindex('</div>')]+hero_strip(r)+'</div>'
-    return hero+stats()+showreel(r)+features(r)+showcase(r)+service_grid(r)+phone_story(r)+audiences(r)+\
-    sec('From idea to growth',steps(JOURNEY),'How a project can move from first conversation to ongoing marketing.')+\
-    why_grid()+toolbelt(r)+sec('Latest thinking',posts(POSTS[:3]))+sec('Questions',faqs(FAQ))+final_cta(r)
+    return home_hero(r)+services5(r)+reels_section(r)
 
 def about(r):
     return hero('About Synexis','A digital marketing and web development agency based in Dehradun, serving businesses across Uttarakhand and India.')+\
@@ -72,7 +70,7 @@ def contact(r):
 <form id="form"><label for="fn">Your name<input id="fn" required autocomplete="name"></label><label for="fe">Email<input id="fe" type="email" required autocomplete="email"></label><label for="fp">Phone<input id="fp" type="tel" autocomplete="tel"></label><label for="fs">Service<select id="fs">{opts}</select></label><label for="fm">How can we help?<textarea id="fm" rows="3" required></textarea></label><div class="row"><button class="btn" type="submit">Open email draft</button><button class="btn ghost" type="button" id="copy">Copy message</button></div><p id="status" role="status"></p></form></div></div></section>'''
 
 PAGES={ # path: (builder, title, description, extra scripts)
-'':(home,'Synexis Technologies - Digital Marketing Company in Dehradun','Web development and digital marketing agency in Dehradun: SEO, Google Ads, social media, websites and ecommerce.',['hero','studio','showcase']),
+'':(home,'Synexis Technologies - Digital Marketing Company in Dehradun','Web development and digital marketing agency in Dehradun: SEO, Google Ads, social media, websites and ecommerce.',['studio','showcase']),
 'about-us/':(about,'About Us | Synexis Technologies','About Synexis Technologies, a web and digital marketing agency in Dehradun.',[]),
 'our-services/':(services,'Our Services | Synexis Technologies','Web development, digital marketing, SEO, social media, design, apps and lead generation.',[]),
 'service/web-development-services/':(webdev,'Web Development Services in Dehradun | Synexis','Business websites, ecommerce, WordPress, web applications, UI/UX and support.',[]),
@@ -100,17 +98,17 @@ def layout(path,r,body,title,desc,extra):
 <link rel="stylesheet" href="{r}assets/css/site.css">
 <link rel="stylesheet" href="{r}assets/css/home.css">
 <link rel="stylesheet" href="{r}assets/css/theme.css">
+<link rel="stylesheet" href="{r}assets/css/lean.css">
 <style>img{{max-width:100%}}[hidden]{{display:none!important}}</style>
 <script>try{{sessionStorage.getItem('syn-intro')&&document.documentElement.classList.add('seen')}}catch(e){{}}</script>
 </head>
-<body data-r="{r}"{' class="wait-load"' if path=="" else ""}>
-{LOADER if path=='' else ''}<div class="curtain" aria-hidden="true"></div><div class="progress" aria-hidden="true"></div>
+<body data-r="{r}">
+<div class="curtain" aria-hidden="true"></div><div class="progress" aria-hidden="true"></div>
 <header class="bar"><a class="brand" href="{r or './'}" aria-label="Synexis Technologies home"><img src="{r}assets/img/logo.webp" data-remote="{LOGO}" alt="Synexis Technologies"></a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="top">{nav}</nav><a class="btn mag" href="{r}contact-us/">Let's connect</a></header>
 <main>
 {body}
 </main>
-<div class="giant" aria-hidden="true">{''.join(f'<span>{c}</span>' for c in 'SYNEXIS')}</div>
-<footer><div class="wrap"><span>© 2026 Synexis Technologies. All rights reserved.<br>{ADDRESS}<br>{PHONES[0][1]} · {PHONES[1][1]} · {EMAIL}</span><nav>{soc}</nav></div></footer>
+{lean_footer(r)}
 {js}</body>
 </html>
 '''
