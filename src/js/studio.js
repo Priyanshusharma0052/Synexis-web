@@ -23,12 +23,13 @@ const cv=$('#net'),g=cv.getContext('2d');let w=0,h=0,m=[-999,-999],pts=[];
 function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);w=r.width;h=r.height;cv.width=w*d;cv.height=h*d;g.setTransform(d,0,0,d,0,0);const n=Math.min(80,Math.round(w*h/12000));pts=Array.from({length:n},(_,i)=>[(i*137.5)%w,(i*91.7)%h,Math.sin(i*7)*.25,Math.cos(i*3)*.25])}
 function net(){g.clearRect(0,0,w,h);pts.forEach((p,i)=>{p[0]=(p[0]+p[2]+w)%w;p[1]=(p[1]+p[3]+h)%h;g.fillStyle='#aab6ff66';g.fillRect(p[0],p[1],2,2);
  for(let j=i+1;j<pts.length;j++){const q=pts[j],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(d<105){g.strokeStyle=`rgba(140,160,255,${(1-d/105)*.22})`;g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.stroke()}}
- const d=Math.hypot(p[0]-m[0],p[1]-m[1]);if(d<170){g.strokeStyle=`rgba(255,107,61,${1-d/170})`;g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(...m);g.stroke()}})}
+ const d=Math.hypot(p[0]-m[0],p[1]-m[1]);if(d<170){g.strokeStyle=`rgba(110,170,255,${1-d/170})`;g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(...m);g.stroke()}})}
 hero.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();m=[e.clientX-r.left,e.clientY-r.top]});hero.addEventListener('pointerleave',()=>m=[-999,-999]);
 new ResizeObserver(()=>{size();net()}).observe(hero);
 if(!calm)(function loop(now){const d=Math.min(now-last,100);last=now;if(seen){net();if(!hold){t+=d/5500;tabs[cur].style.setProperty('--t',Math.min(t,1));if(t>=1)show((cur+1)%views.length)}}requestAnimationFrame(loop)})(last);
 else tabs[0].style.setProperty('--t',1);
 
+if($('#ideas')&&$('.check')){
 /* industry concepts */
 const ideas=JSON.parse($('#ideas').textContent),box=$('#concept');
 $$('.pick button').forEach(b=>b.onclick=()=>{const k=b.dataset.ind,d=ideas[k];$$('.pick button').forEach(x=>x.setAttribute('aria-pressed',x===b));
@@ -46,6 +47,7 @@ function score(){const yes=checks.filter(c=>c.checked).length,missing=checks.fin
  $('#advice').textContent=!yes?'Tick the items that apply to see where to start.':!missing?'You have ticked every item. Ask us about your next growth step.':`A place to start: “${missing.parentNode.textContent.trim()}” is not ticked yet. Related service: ${missing.dataset.s}.`;
  cta.setAttribute('href',yes&&missing?base+(base.includes('?')?'&':'?')+'service='+encodeURIComponent(missing.dataset.s):base)}
 checks.forEach(c=>c.addEventListener('change',score));score();
+}
 })();
 
 /* phone story: scroll drives the screens, phone turn and bubbles */
@@ -64,15 +66,10 @@ else{upd();(function f(){if(vis)upd();requestAnimationFrame(f)})()}
 
 /* letter reveal driven by scroll */
 (()=>{const lt=document.querySelector('#lt');if(!lt)return;
-const v=document.querySelector('#ltv'),m=document.querySelector('#ltmask'),S=document.querySelector('#ltS'),cap=document.querySelector('#ltcap'),hint=document.querySelector('#lthint'),play=document.querySelector('#ltplay');
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const manual=()=>{v.controls=true;play.hidden=false};
-play.addEventListener('click',()=>v.play().catch(manual));
-v.addEventListener('playing',()=>{play.hidden=true});
-v.addEventListener('error',()=>{play.textContent='Brand film unavailable';play.disabled=true;play.hidden=false});
-if(calm){v.controls=true;return}
+const v=document.querySelector('#ltv'),m=document.querySelector('#ltmask'),S=document.querySelector('#ltS'),cap=document.querySelector('#ltcap'),hint=document.querySelector('#lthint');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(calm)return;
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=t=>1-Math.pow(1-clamp(t),3);
-let vis=false;new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)v.play().catch(manual)},{threshold:.01}).observe(lt);
+let vis=false;new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis){const p=v.play();p&&p.catch(()=>{})}else v.pause()},{threshold:.01}).observe(lt);
 const MAX=Math.log(34);
 function frame(){if(vis){const r=lt.getBoundingClientRect(),k=clamp(-r.top/(r.height-innerHeight||1));
  const g=clamp(k/.56);S.style.transform=`scale(${Math.exp(MAX*g*g*(3-2*g)*1)})`;

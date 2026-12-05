@@ -15,7 +15,7 @@ if(matchMedia('(pointer:fine)').matches){
  const tick=()=>{cur+=(target-cur)*.1;if(Math.abs(target-cur)<.5){cur=target;running=false}scrollTo(0,cur);if(running)requestAnimationFrame(tick)};
  const go=()=>{if(!running){running=true;cur=scrollY;requestAnimationFrame(tick)}};
  addEventListener('wheel',e=>{
-  if(e.ctrlKey||e.defaultPrevented||root.classList.contains('modal-open')||e.target.closest('textarea,select,input[type=range],nav.top.open'))return;
+  if(e.ctrlKey||e.defaultPrevented||e.target.closest('textarea,select,input[type=range],nav.top.open,dialog'))return;
   e.preventDefault();
   if(!running)target=scrollY;
   target=clamp(target+e.deltaY*(e.deltaMode===1?16:1),0,max());go()},{passive:false});
@@ -24,9 +24,8 @@ if(matchMedia('(pointer:fine)').matches){
 }
 
 /* 2. layers */
-const par=[['.xhero .scene',.07],['.page-hero h1',.1],['.bcopy',.05],['.flow>div',.08],['.concept .plan',-.04],['.mock',.03]]
- .flatMap(([s,k])=>$$(s).map(el=>({el,k})));
-const grow=$$('.belt,.flow,.ba,.stage,.concept,.check,.orbit');
+const par=[]; /* parallax removed */
+const grow=[]; /* grow-on-scroll removed */
 const xh=$('.xhero'),xin=$('.xin');
 const hz=$('.hz');
 
@@ -50,7 +49,7 @@ function frame(){
  const vh=innerHeight,y=scrollY;
  par.forEach(({el,k})=>{const r=el.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)return;el.style.translate=`0 ${((r.top+r.height/2)-vh/2)*-k}px`});
  grow.forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom<-100||r.top>vh+100)return;const k=clamp((vh-r.top)/(vh*.55));el.style.scale=.9+.1*k;el.style.transformOrigin='50% 100%'});
- if(xh){const k=clamp(y/(vh*.9));xh.style.scale=1-k*.07;xh.style.transformOrigin='50% 0';xh.style.borderRadius=(32+k*40)+'px';xin.style.opacity=1-k*.85}
+ if(xh){const k=clamp(y/(vh*.9));}
  ticking=false}
 const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}};
 addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();

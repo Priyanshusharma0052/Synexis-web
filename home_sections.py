@@ -1,20 +1,23 @@
 """Homepage sections. All mockups are illustrations, not client work."""
 from html import escape as e
-from content import *
+from content import INDUSTRIES
+from details import dc
 
 WORDS=['get chosen']
 TABS=['Websites','SEO','Social media','Paid ads']
 
 def home_hero(r):
     tabs=''.join(f'<button type="button" aria-pressed="{str(i==0).lower()}"><span>{t}</span><i></i></button>' for i,t in enumerate(TABS))
-    return f'''<div class="xhero" id="xhero"><canvas id="net" aria-hidden="true"></canvas>
+    return f'''<div class="xhero" id="xhero">
 <div class="xin">
  <div class="xcopy">
-  <p class="kick">Web development &amp; digital marketing agency in Dehradun</p>
+  <p class="kick"><b aria-hidden="true">✦</b> Web development &amp; digital marketing agency in Dehradun</p>
   <h1 aria-label="We help your business get chosen, get found, get shared and win leads"><span aria-hidden="true">We help your business<span class="roll"><b id="roll">{WORDS[0]}.</b></span></span></h1>
   <p class="sub">Driving business success through our web and digital solutions.</p>
-  <div class="row"><a class="btn mag solid" href="{r}contact-us/">Start your project <span aria-hidden="true">→</span></a><a class="btn mag line" href="#concepts">Explore ideas</a></div>
+  <div class="row"><a class="btn mag solid" href="{r}contact-us/">Start your project <span aria-hidden="true">→</span></a><a class="btn mag line" href="#work">Explore ideas</a></div>
+<ul class="xtrust"><li>Mobile-friendly websites</li><li>SEO and Google Ads</li><li>Clear reporting</li></ul>
  </div>
+ <div class="xstage"><canvas id="net" aria-hidden="true"></canvas>
  <div class="scene" id="scene" role="img" aria-label="Animated illustration of a website, search results, a social media post and an ad campaign">
   <div class="world" id="world">
    <div class="glow"></div>
@@ -31,13 +34,7 @@ def home_hero(r):
      <div class="chip fl k1">Google Ads</div><div class="chip fl k2">Conversion tracking</div></div>
   </div>
  </div>
-</div>
-<div class="tabs" id="tabs" aria-label="Choose an illustration">{tabs}</div>
-<div class="xknow"><button type="button" class="know mag" data-detail="about" aria-haspopup="dialog"><span class="kdot" aria-hidden="true"></span>Know about Synexis<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button></div></div>'''
-
-def ticker():
-    items=['Websites','Ecommerce','SEO','Social media','Google Ads','Graphic design','Apps','Lead generation']
-    return '<div class="marq tick" aria-hidden="true"><div class="track" data-dir="-1">'+''.join(f'<span>{x}</span>' for x in items)+'</div></div>'
+<div class="xbar"><div class="tabs" id="tabs" aria-label="Choose an illustration">{tabs}</div><a class="know" href="{r}about-us/" data-know aria-haspopup="dialog"><i aria-hidden="true"></i>Know about Synexis<span aria-hidden="true">↗</span></a></div></div></div></div>'''
 
 # industry: (colour, concept headline, button, website ideas, marketing ideas)
 IDEAS={
@@ -87,11 +84,9 @@ def healthcheck(r):
 <div class="check"><fieldset><legend>My website or business…</legend>{boxes}</fieldset>
 <div class="score"><div class="ring" id="ring"><b id="num">0</b><small>of {len(CHECKS)}</small></div><p id="advice" role="status">Tick the items that apply to see where to start.</p><a class="btn mag" id="hcta" href="{r}contact-us/">Ask us about it</a></div></div></section>'''
 
-BENTO=[('You own your website','Its content, design and code are your property once delivered.','wide tone1'),('Mobile friendly','Layouts that adapt to phones, tablets and desktops.',''),('Search ready','Clean code, proper meta tags and speed optimisation.',''),('Secure','SSL certificates and secure coding practices.','tone2'),('Clear reporting','Traffic, rankings, leads, conversions and ROI for marketing work.','wide'),('Hosting available','Ask us about hosting plans.',''),('Maintenance option','Look after it yourself or have us do it.','wide tone3')]
-
 def bento():
-    more='<span class="more" aria-hidden="true">Learn more <i>+</i></span>'
-    return '<div class="bento">'+''.join(f'<article class="box rv {c}" data-detail="bento-{i}" role="button" tabindex="0" aria-haspopup="dialog"><h3>{a}</h3><p>{b}</p>{more}</article>' for i,(a,b,c) in enumerate(BENTO))+'</div>'
+    items=[('You own your website','Its content, design and code are your property once delivered.','wide tone1'),('Mobile friendly','Layouts that adapt to phones, tablets and desktops.',''),('Search ready','Clean code, proper meta tags and speed optimisation.',''),('Secure','SSL certificates and secure coding practices.','tone2'),('Clear reporting','Traffic, rankings, leads, conversions and ROI for marketing work.','wide'),('Hosting available','Ask us about hosting plans.',''),('Maintenance option','Look after it yourself or have us do it.','wide tone3')]
+    return '<div class="bento">'+''.join(f'<article class="box rv {c}"{dc(a)}><h3>{a}</h3><p>{b}</p></article>' for a,b,c in items)+'</div>'
 
 PHONE=[('Looks right on every phone','Layouts adapt to small screens, so visitors read and tap easily.'),
 ('Easy to browse','Clear service pages and short paths to what people came for.'),
@@ -126,28 +121,8 @@ def toolbelt(r):
 
 def showreel(r):
     return f'''<div class="lt" id="lt"><div class="ltpin">
-<video id="ltv" src="{r}assets/video/reel.mp4" poster="{r}assets/video/poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Synexis Technology brand film: glowing circuit lines burst outward and form the Synexis Technology wordmark, Innovation beyond limits"></video>
-<button class="ltplay" id="ltplay" type="button" hidden>Play brand film</button>
+<video id="ltv" src="{r}assets/video/reel.mp4" poster="{r}assets/video/poster.jpg" muted loop playsinline preload="metadata" aria-label="Synexis Technology logo reveal: glowing particles and circuit lines form the Synexis logo"></video>
 <div class="ltmask" id="ltmask" aria-hidden="true"><span id="ltS">S</span></div>
 <p class="lthint" id="lthint">Scroll to open <i aria-hidden="true"></i></p>
-<div class="ltcap" id="ltcap"><p class="kick2">Synexis in motion</p><h2>Websites, search, social and ads. One team.</h2><p>Our brand film, not client footage.</p></div>
+<div class="ltcap" id="ltcap"><p class="kick2">Synexis in motion</p><h2>Websites, search, social and ads. One team.</h2><p>Synexis Technology. Innovation beyond limits.</p></div>
 </div></div>'''
-
-
-def about_tpl(r):
-    """Content of the 'Know about Synexis' pop-up (cloned by details.js)."""
-    svc=''.join(f'<button type="button" class="svb" data-detail="svc-{k}"><img src="{r}assets/img/services/{k}.webp" alt="" width="96" height="64" loading="lazy"><span><b>{e(n)}</b><small>{e(d)}</small></span><i aria-hidden="true">→</i></button>' for k,n,d in SERVICES)
-    chips=lambda xs:''.join(f'<li>{e(x)}</li>' for x in xs)
-    return f'''<template id="tpl-about"><div class="ab">
-<p class="dk">About Synexis</p><h2 id="dlg-t" class="dt">Synexis Technologies</h2>
-<p class="dl">A digital marketing and web development agency based in Dehradun, serving businesses across Uttarakhand and India.</p>
-<p>We provide expert, cost-effective web development and digital marketing built to improve business performance, with a real commitment to customer service. Whether you are a startup, a local business or an established enterprise, we plan the work around your goals and your budget, and show you how it performs.</p>
-<div class="vm"><div><h4>Our vision</h4><p>{e(VISION)}</p></div><div><h4>Our mission</h4><p>{e(MISSION)}</p></div></div>
-<h3 class="dh">What we do</h3><p class="dn">Choose a service to see what is included.</p>
-<div class="svlist">{svc}</div>
-<h3 class="dh">What sets us apart</h3><ul class="pills">{chips(a for a,_ in WHY)}</ul>
-<h3 class="dh">Our strengths</h3><ul class="pills alt">{chips(a for a,_ in STRENGTHS)}</ul>
-<h3 class="dh">Industries we serve</h3><ul class="pills alt">{chips(INDUSTRIES)}</ul>
-<div class="dcta"><a class="btn solid" href="{r}contact-us/">Start your project <span aria-hidden="true">→</span></a><a class="btn ghost" href="{r}about-us/">More about us</a><a class="btn ghost" href="{r}our-services/">All services</a></div>
-<p class="dn">{e(ADDRESS)}<br><a href="tel:{PHONES[0][0]}">{PHONES[0][1]}</a> · <a href="tel:{PHONES[1][0]}">{PHONES[1][1]}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
-</div></template>'''

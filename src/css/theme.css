@@ -1,0 +1,99 @@
+/* ===== Light theme: clean white pages, light-blue tints, blue-gradient buttons =====
+   Loaded after home.css so it wins. Change colours here (or the variables below). */
+:root{
+ --paper:#f4f7ff;--mute:#5a6285;--line:#e1e7fb;--coral:#4aa3ff;          /* --coral is now the light accent blue */
+ --grad:linear-gradient(135deg,#2b4cff 0%,#3f6bff 55%,#4aa3ff 100%);
+ --grad-h:linear-gradient(135deg,#1f3be0 0%,#2b57ff 55%,#3c93ff 100%);
+ --stage:radial-gradient(80% 90% at 50% 0%,#2a3fae,#0b1030 72%);          /* deep-blue frame for animated visuals */
+ --card-line:#e3e9fc;
+}
+body{background:#fff}
+
+/* ---- type scale: calmer headings ---- */
+h1,h2,h3{letter-spacing:-.03em}
+h2{font-size:clamp(32px,4.6vw,62px);line-height:1.06;font-weight:700}
+section{padding-block:clamp(56px,7.5vw,112px)}
+.head{margin-bottom:clamp(30px,4vw,52px)}.head p{font-size:18px}
+.say{font-size:clamp(26px,3.7vw,54px);max-width:26ch}
+.card h3{font-size:clamp(28px,3.8vw,52px)}
+.steps h3{font-size:clamp(26px,3vw,40px)}
+.track span{font-size:clamp(30px,4.5vw,64px)}
+.stats b{font-size:clamp(56px,8vw,110px);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---- header ---- */
+header.bar{background:#ffffffeb;color:var(--ink);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);box-shadow:0 0 0 1px var(--card-line),0 14px 40px #2b4cff14}
+header.bar nav a:hover,header.bar nav a[aria-current]{color:var(--blue)}
+.menu{border-color:#c9d4ff;color:var(--ink)}
+@media(max-width:860px){header.bar nav.top{background:#fff;box-shadow:0 20px 50px #2b4cff22,0 0 0 1px var(--card-line)}}
+.progress{background:linear-gradient(90deg,#2b4cff,#4aa3ff)}
+.curtain{background:var(--grad)}
+
+/* ---- sections and cards ---- */
+.cover{background:#fff;border-top:1px solid #e8edfc;box-shadow:0 -20px 60px #2b4cff14}
+.cover.alt{background:var(--paper)}
+.tile,.box,.plan,.mock,.card{border:1px solid var(--card-line);box-shadow:0 1px 2px #2b4cff0a,0 16px 40px #2b4cff10}
+.card[style*="gradient"],.bento .tone1,.bento .tone3{border-color:transparent}
+.bento .tone1{background:var(--grad);color:#fff}
+.bento .tone2{background:#e6eeff}
+.bento .tone3{background:linear-gradient(160deg,#1c2a7a,#0b1030);color:#fff}
+.chips button:hover,.chips button[aria-pressed=true],.pick button[aria-pressed=true]{background:var(--grad);color:#fff;border-color:transparent}
+.check label:has(:checked){background:#e3ebff}
+
+/* ---- deep-blue frames for the animated / canvas visuals ---- */
+.stage,.belt,.flow,.orbit,.art,.after{background:var(--stage)}
+.belt{border:0}
+.morph,.ps{background:radial-gradient(90% 60% at 50% 40%,#1e2f8f,#0b1030 80%)}
+.score{background:var(--grad)}
+.score p{color:#eaf0ff}
+.ring{background:radial-gradient(#3b6bff 62%,transparent 63%),conic-gradient(#fff calc(var(--k)*1%),#ffffff44 0)}
+.a-main em{background:var(--grad);color:#fff}
+.flow{box-shadow:0 0 0 var(--pad) #fff}
+
+/* ---- footer ---- */
+footer{background:#fff;color:var(--ink);border-top:1px solid var(--card-line)}
+.giant{background:#fff;color:transparent}
+.giant span{background:linear-gradient(180deg,#c9d8ff 0%,#eef3ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.giant span:hover{background:var(--grad);-webkit-background-clip:text;background-clip:text}
+
+/* ---- first-visit loader ---- */
+.loader{color:var(--ink)}
+.loader .half{background:#fff}
+.loader .lab,.loader .tag{color:#6b7498}
+.loader .words b:last-child{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.loader .count small{color:#9aa3c7}
+.loader .line{background:var(--card-line)}.loader .line i{background:var(--grad)}
+
+/* ---- inner page headers ---- */
+.page-hero{position:relative;isolation:isolate;text-align:center;padding-block:clamp(56px,8vw,110px) 28px}
+.page-hero::before,.page-hero::after{content:'';position:absolute;inset:-30px 0 0;z-index:-1;pointer-events:none}
+.page-hero::before{background:radial-gradient(50% 75% at 50% 0%,#dbe5ff,transparent 72%)}
+.page-hero::after{background-image:radial-gradient(#2b4cff22 1.3px,transparent 1.6px);background-size:26px 26px;-webkit-mask-image:radial-gradient(60% 70% at 50% 15%,#000,transparent 85%);mask-image:radial-gradient(60% 70% at 50% 15%,#000,transparent 85%)}
+.page-hero h1{font-size:clamp(38px,6.2vw,88px);line-height:1.02;max-width:16ch;margin-inline:auto}
+.page-hero p{margin-inline:auto;font-size:clamp(17px,1.6vw,21px);max-width:54ch}
+
+/* ---- contact page ---- */
+.contact{background:linear-gradient(180deg,var(--paper),#fff);color:var(--ink)}
+.contact h1{font-size:clamp(44px,8vw,112px)!important;line-height:1}
+.info small,label{color:var(--mute)}
+#form{background:#fff;border:1px solid var(--card-line);border-radius:24px;padding:clamp(22px,3vw,36px);box-shadow:0 20px 60px #2b4cff14}
+#form input,#form select,#form textarea{background:#f7f9ff;border:1px solid #dbe3fb;border-radius:12px;padding:12px 14px;color:var(--ink);font-size:16px;transition:border-color .2s,box-shadow .2s}
+#form input:focus,#form select:focus,#form textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px #2b4cff1f}
+#form .btn.ghost{color:var(--blue);box-shadow:inset 0 0 0 1.5px #b9c6ff;background:#fff}
+#form .btn.ghost:hover{background:#eef2ff;color:var(--blue)}
+
+/* gradient text clips to its box, so give the rotating word room for descenders */
+.roll b{padding-bottom:.14em;line-height:1.06}
+.roll{padding-bottom:0;margin-bottom:-.08em}
+
+/* "+" marker on the stacked cards: readable on white, tinted and gradient cards */
+.card[data-card]::after{background:var(--fg);color:#4a63ee}
+
+/* room under the split-letter page titles */
+.page-hero h1{padding-bottom:.2em}
+.page-hero p{margin-top:.4em}
+
+/* ===== calmer motion ===== */
+.cur{display:none!important}
+.split{opacity:1;transform:none;transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.15,1)}
+.split.wait{opacity:0;transform:translateY(22px)}
+.tile,.box{transform:none!important}

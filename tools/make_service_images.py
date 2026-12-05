@@ -1,164 +1,232 @@
 #!/usr/bin/env python3
-"""Renders the 'What we do' card images into src/img/services/<key>.webp.
-
-Needs Python 3, Pillow and Playwright with Chromium (only to regenerate them).
-To use your own photo for a card instead, save it over src/img/services/<key>.webp
-(keys: web, marketing, social, seo, paid, shop, design, app, leads). 960x640 works best.
-"""
-import io, pathlib
-from PIL import Image
+"""Renders the nine "What we do" images into src/img/services/<key>.webp.
+They are original illustrations in the site's colours (not stock photos).
+To use a real photo instead, save it as src/img/services/<key>.jpg (or .png/.webp)
+and run build.py: the build picks the first file it finds for each key.
+Needs: pip install playwright pillow && playwright install chromium"""
+import pathlib, io, sys
 from playwright.sync_api import sync_playwright
+from PIL import Image
 
-OUT = pathlib.Path(__file__).resolve().parent.parent / 'src' / 'img' / 'services'
-OUT.mkdir(parents=True, exist_ok=True)
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+OUT = ROOT / 'src' / 'img' / 'services'
+W, H = 1200, 660
 
-CSS = '''
+GRAIN = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")"
+
+CSS = """
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:960px;height:640px;overflow:hidden;font-family:"DM Sans","Inter",sans-serif;color:#0b0d16;position:relative;background:var(--bg)}
-.glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
-.grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(70% 70% at 50% 50%,#000,transparent)}
-.abs{position:absolute}
-.win{position:absolute;background:#f6f7fc;border-radius:20px;box-shadow:0 40px 80px #0009,0 0 0 1px #ffffff22;overflow:hidden}
-.bar{height:34px;background:#e3e6f2;display:flex;align-items:center;gap:7px;padding:0 14px}
-.bar i{width:10px;height:10px;border-radius:50%;background:#ff6b3d}.bar i+i{background:#ffc247}.bar i+i+i{background:#2bbf8a}
-.bar span{margin-left:10px;background:#fff;border-radius:99px;padding:3px 16px;font-size:12px;color:#5a6078}
-.phone{position:absolute;background:#fff;border:9px solid #06070d;border-radius:44px;box-shadow:0 40px 70px #000a,0 0 0 2px #ffffff1f;overflow:hidden}
-.phone:before{content:"";position:absolute;left:50%;top:8px;translate:-50% 0;width:70px;height:18px;background:#06070d;border-radius:20px;z-index:3}
-.chip{position:absolute;background:#fff;border-radius:99px;padding:12px 22px;font-weight:700;font-size:20px;box-shadow:0 18px 40px #0008;display:flex;align-items:center;gap:10px;white-space:nowrap}
-.chip b{width:14px;height:14px;border-radius:50%;background:#2bbf8a;display:block}
-.card{position:absolute;background:#fff;border-radius:18px;box-shadow:0 24px 50px #0007;padding:18px}
-.ln{height:10px;border-radius:9px;background:#d3d7e8;margin-top:10px}
-.blue{background:#2b4cff}.coral{background:#ff6b3d}.purple{background:#7c5cff}.yellow{background:#ffc247}.green{background:#2bbf8a}.ink{background:#0b0d16}
-h4{font:700 26px/1.05 "DM Sans";letter-spacing:-.03em}
-'''
+body{background:#000}
+.s{position:relative;width:1200px;height:660px;overflow:hidden;font-family:Inter,'Helvetica Neue',Arial,'DejaVu Sans',sans-serif;color:#0b0d16;background:var(--bg)}
+.s::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 95% at 50% 42%,transparent 58%,#0007)}
+.s::before{content:'';position:absolute;inset:0;z-index:50;pointer-events:none;background:GRAIN;opacity:.05;mix-blend-mode:soft-light}
+.a{position:absolute}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.55}
+.win{position:absolute;background:#f4f6ff;border-radius:20px;box-shadow:0 50px 90px #000b,0 0 0 1px #ffffff2a;overflow:hidden}
+.chrome{height:38px;background:#e1e5f6;display:flex;gap:8px;align-items:center;padding:0 16px}
+.chrome i{width:11px;height:11px;border-radius:50%;background:#ff6b3d}.chrome i:nth-child(2){background:#ffc247}.chrome i:nth-child(3){background:#33c48d}
+.chrome span{margin-left:14px;background:#fff;border-radius:99px;padding:5px 16px;font-size:13px;color:#6b7391}
+.ln{height:11px;border-radius:6px;background:#cdd3ec;margin:10px 0}
+.ln.d{background:#0b0d16}.ln.b{background:#2b4cff}.ln.o{background:#ff6b3d}
+.btn2{display:inline-block;background:#ff6b3d;color:#0b0d16;font-weight:800;border-radius:99px;padding:12px 24px;font-size:16px}
+.btn2.b{background:#2b4cff;color:#fff}.btn2.d{background:#0b0d16;color:#fff}
+.chip{position:absolute;background:#fff;color:#0b0d16;font-weight:800;font-size:19px;border-radius:99px;padding:13px 24px;box-shadow:0 20px 44px #0008;white-space:nowrap}
+.chip.o{background:#ff6b3d}.chip.b{background:#2b4cff;color:#fff}.chip.k{background:#0b0d16;color:#fff}
+.phone{position:absolute;border-radius:44px;background:#fff;border:10px solid #0f1220;box-shadow:0 50px 90px #000c,0 0 0 2px #ffffff22;overflow:hidden}
+.phone::before{content:'';position:absolute;left:50%;top:8px;width:84px;height:22px;margin-left:-42px;border-radius:99px;background:#0f1220;z-index:5}
+.glass{position:absolute;background:linear-gradient(135deg,#ffffff2e,#ffffff0f);border:1px solid #ffffff40;border-radius:24px;backdrop-filter:blur(16px);box-shadow:0 30px 70px #0007}
+.card{position:absolute;background:#fff;border-radius:22px;box-shadow:0 36px 70px #0009;padding:22px}
+.row{display:flex;gap:12px;align-items:center}
+.circle{border-radius:50%}
+.ico{display:grid;place-items:center;border-radius:50%;color:#fff;font-weight:800}
+.bars{display:flex;align-items:flex-end;gap:12px;height:100%}
+.bars i{flex:1;border-radius:8px 8px 3px 3px;background:#2b4cff}
+svg{display:block}
+"""
 
-def page(bg, glows, body):
-    g = ''.join(f'<div class="glow" style="left:{x}px;top:{y}px;width:{s}px;height:{s}px;background:{c}"></div>' for x, y, s, c in glows)
-    return f'<html><head><style>{CSS}</style></head><body style="--bg:{bg}">{g}<div class="grid"></div>{body}</body></html>'
+def icon(name, color='#fff', size=34):
+    p = {
+        'search': '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/>',
+        'chat': '<path d="M4 5h16v11H9l-5 4z"/>',
+        'cursor': '<path d="M5 3l14 7-6 2-2 6z"/>',
+        'mail': '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/>',
+        'chart': '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+        'heart': '<path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.6A4.5 4.5 0 0120 9c0 6-8 11-8 11z"/>',
+        'share': '<path d="M5 12v7h14v-7M12 15V3M7 8l5-5 5 5"/>',
+        'bag': '<path d="M5 8h14l-1 12H6zM9 8a3 3 0 016 0"/>',
+        'star': '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+        'check': '<path d="M4 12l5 5L20 6"/>',
+        'user': '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.6-7 8-7s8 2.5 8 7"/>',
+        'code': '<path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/>',
+        'pen': '<path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/>',
+        'bell': '<path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/>',
+    }[name]
+    return f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="{color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{p}</svg>'
 
-def polyline(vals, w, h, pad=10):
-    mx, mn = max(vals), min(vals)
-    pts = [(pad + i * (w - 2 * pad) / (len(vals) - 1), h - pad - (v - mn) / (mx - mn) * (h - 2 * pad)) for i, v in enumerate(vals)]
-    return ' '.join(f'{x:.0f},{y:.0f}' for x, y in pts), pts
+def lines(n, widths=None, cls=''):
+    widths = widths or [100, 82, 64, 90, 70]
+    return ''.join(f'<div class="ln {cls}" style="width:{widths[i % len(widths)]}%"></div>' for i in range(n))
 
 SCENES = {}
 
-# 1 web development
-SCENES['web'] = page('linear-gradient(135deg,#0b0d16,#14205c)', [(480, -80, 420, '#2b4cff'), (-60, 380, 300, '#7c5cff')], '''
-<div class="win" style="left:70px;top:90px;width:600px;height:420px"><div class="bar"><i></i><i></i><i></i><span>yourbusiness.com</span></div>
- <div style="padding:22px 28px;display:grid;grid-template-columns:1.2fr 1fr;gap:20px;height:386px">
-  <div><div style="display:flex;gap:10px;align-items:center;margin-bottom:34px"><div class="blue" style="width:80px;height:20px;border-radius:9px"></div><div class="ln" style="width:44px;margin:0"></div><div class="ln" style="width:44px;margin:0"></div><div class="ink" style="width:70px;height:26px;border-radius:14px;margin-left:auto"></div></div>
-   <h4 style="font-size:40px">Your business,<br>beautifully online</h4><div class="ln" style="width:90%;margin-top:22px"></div><div class="ln" style="width:70%"></div><div class="coral" style="width:130px;height:40px;border-radius:22px;margin-top:26px"></div></div>
-  <div style="border-radius:20px;background:linear-gradient(135deg,#2b4cff,#7c5cff);position:relative;overflow:hidden"><div class="abs coral" style="width:110px;height:110px;border-radius:50%;left:30px;top:50px"></div><div class="abs" style="width:60px;height:60px;border-radius:50%;background:#fff;right:34px;top:150px"></div><div class="abs yellow" style="width:36px;height:36px;border-radius:50%;right:70px;top:36px"></div></div>
- </div></div>
-<div class="phone" style="left:610px;top:200px;width:210px;height:380px;transform:rotate(4deg)"><div style="padding:38px 16px 16px"><div style="height:130px;border-radius:16px;background:linear-gradient(160deg,#ff6b3d,#7c5cff)"></div><h4 style="font-size:20px;margin-top:14px">Mobile ready</h4><div class="ln"></div><div class="ln" style="width:70%"></div><div class="blue" style="height:32px;border-radius:18px;margin-top:18px"></div></div></div>
-<div class="chip" style="left:520px;top:70px"><span style="font:700 20px monospace;color:#2b4cff">&lt;/&gt;</span>Clean code</div>
-<div class="chip" style="left:90px;top:530px;background:#ff6b3d"><b style="background:#0b0d16"></b>SSL secured</div>''')
+# 1 web ------------------------------------------------------------------
+SCENES['web'] = ('radial-gradient(90% 100% at 75% 15%,#2b4cff 0,#131a52 45%,#070914 100%)', f'''
+<div class="blob" style="left:700px;top:40px;width:420px;height:380px;background:#2b4cff"></div>
+<div class="blob" style="left:40px;top:400px;width:360px;height:260px;background:#ff6b3d;opacity:.32"></div>
+<div class="glass" style="left:48px;top:96px;width:330px;height:250px;transform:rotate(-7deg);padding:26px;font:600 15px/1.9 monospace;color:#cfe0ff">
+<span style="color:#ff9b7a">&lt;section</span> <span style="color:#8fb0ff">class</span>=<span style="color:#9bf0c8">"hero"</span><span style="color:#ff9b7a">&gt;</span><br>&nbsp;&nbsp;<span style="color:#ff9b7a">&lt;h1&gt;</span>Your business<br>&nbsp;&nbsp;<span style="color:#ff9b7a">&lt;a</span> <span style="color:#8fb0ff">href</span>=<span style="color:#9bf0c8">"/contact"</span><span style="color:#ff9b7a">&gt;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Get a quote<br><span style="color:#ff9b7a">&lt;/section&gt;</span></div>
+<div class="win" style="left:200px;top:120px;width:700px;height:440px;transform:rotate(-3deg)">
+ <div class="chrome"><i></i><i></i><i></i><span>yourbusiness.com</span></div>
+ <div style="padding:24px 36px"><div class="row" style="justify-content:space-between"><div class="ln b" style="width:110px;height:20px"></div><div class="row" style="gap:26px"><div class="ln" style="width:56px"></div><div class="ln" style="width:56px"></div><div class="ln" style="width:56px"></div></div><span class="btn2 d" style="padding:8px 20px;font-size:13px">Contact</span></div>
+ <div class="row" style="gap:36px;margin-top:34px;align-items:flex-start"><div style="flex:1.2"><div style="font:800 40px/1.08 Inter,Arial,sans-serif;letter-spacing:-1px">Your business,<br>beautifully online</div><div style="margin-top:18px">{lines(2,[92,70])}</div><div style="margin-top:18px"><span class="btn2">Get a quote</span></div></div>
+ <div style="flex:1;height:190px;border-radius:22px;background:linear-gradient(135deg,#2b4cff,#8b5cf6);position:relative"><div class="circle a" style="right:22px;top:22px;width:92px;height:92px;background:#ff6b3d"></div><div class="a" style="left:22px;bottom:-14px;width:120px;height:70px;border-radius:16px;background:#fff;box-shadow:0 12px 30px #0005"></div></div></div></div></div>
+<div class="phone" style="left:850px;top:170px;width:250px;height:460px;transform:rotate(6deg)">
+ <div style="padding:46px 22px 0"><div class="ln b" style="width:70px;height:14px"></div><div style="font:800 25px/1.12 Inter,Arial,sans-serif;margin-top:18px">Mobile<br>ready</div>{lines(2,[90,60])}
+ <div style="height:130px;border-radius:20px;background:linear-gradient(135deg,#ff6b3d,#8b5cf6);margin-top:12px"></div><div style="margin-top:14px"><span class="btn2 b" style="font-size:14px;padding:10px 20px">Call us</span></div></div></div>
+<div class="chip" style="left:150px;top:520px">&lt;/&gt; Clean code</div><div class="chip o" style="left:760px;top:70px">SSL secured</div>
+''')
 
-# 2 digital marketing
-vals = [20, 26, 24, 38, 44, 41, 58, 66, 62, 82, 94]
-pl, pts = polyline(vals, 440, 190)
-SCENES['marketing'] = page('linear-gradient(135deg,#0b0d16,#1d1550)', [(600, 300, 380, '#7c5cff'), (-60, -60, 300, '#2b4cff')], f'''
-<div class="win" style="left:80px;top:80px;width:620px;height:430px;background:#fff"><div class="bar"><i></i><i></i><i></i><span>analytics</span></div>
- <div style="padding:22px 26px">
-  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
-   <div style="background:#eef1ff;border-radius:14px;padding:14px"><small style="color:#5a6078;font-weight:600">Visitors</small><h4 style="font-size:32px;margin-top:4px">12.4k</h4></div>
-   <div style="background:#fff1ec;border-radius:14px;padding:14px"><small style="color:#5a6078;font-weight:600">Leads</small><h4 style="font-size:32px;margin-top:4px">386</h4></div>
-   <div style="background:#e9f9f2;border-radius:14px;padding:14px"><small style="color:#5a6078;font-weight:600">Conversion</small><h4 style="font-size:32px;margin-top:4px">3.1%</h4></div></div>
-  <svg width="568" height="220" viewBox="0 0 440 190" style="margin-top:16px"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b4cff" stop-opacity=".35"/><stop offset="1" stop-color="#2b4cff" stop-opacity="0"/></linearGradient></defs>
-   <polygon points="10,190 {pl} 430,190" fill="url(#g)"/><polyline points="{pl}" fill="none" stroke="#2b4cff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="{pts[-1][0]:.0f}" cy="{pts[-1][1]:.0f}" r="9" fill="#ff6b3d" stroke="#fff" stroke-width="4"/></svg></div></div>
-<div class="card" style="left:640px;top:150px;width:240px"><small style="color:#5a6078;font-weight:700">TRAFFIC SOURCES</small>
- <svg width="200" height="150" viewBox="0 0 200 150" style="margin-top:6px"><g transform="translate(100 75) rotate(-90)" fill="none" stroke-width="30"><circle r="48" stroke="#eef0f8"/><circle r="48" stroke="#2b4cff" stroke-dasharray="130 302"/><circle r="48" stroke="#ff6b3d" stroke-dasharray="80 302" stroke-dashoffset="-130"/><circle r="48" stroke="#ffc247" stroke-dasharray="50 302" stroke-dashoffset="-210"/></g></svg>
- <div style="display:flex;gap:8px;font-size:13px;font-weight:600"><span style="color:#2b4cff">● Search</span><span style="color:#ff6b3d">● Social</span><span style="color:#c88a00">● Ads</span></div></div>
-<div class="chip" style="left:690px;top:430px"><b></b>ROI, tracked</div>''')
+# 2 marketing ------------------------------------------------------------
+def node(x, y, name, bg):
+    return f'<div class="ico a" style="left:{x}px;top:{y}px;width:104px;height:104px;background:{bg};box-shadow:0 24px 50px #0009,inset 0 0 0 2px #ffffff44">{icon(name,"#fff",46)}</div>'
+SCENES['marketing'] = ('radial-gradient(90% 100% at 30% 20%,#5b2bff 0,#1a1060 42%,#06061a 100%)', f'''
+<div class="blob" style="left:330px;top:120px;width:480px;height:420px;background:#6d3fd1"></div>
+<div class="blob" style="left:900px;top:380px;width:300px;height:260px;background:#ff6b3d;opacity:.35"></div>
+<svg class="a" style="left:0;top:0" width="1200" height="660" fill="none" stroke="#ffffff55" stroke-width="2" stroke-dasharray="7 9"><path d="M470 330L220 150M470 330L240 500M470 330L700 120M470 330L720 520M470 330L470 330"/></svg>
+<div class="circle a" style="left:370px;top:230px;width:200px;height:200px;background:radial-gradient(circle at 35% 30%,#fff,#a9b8ff 45%,#2b4cff);box-shadow:0 0 120px #6d8dff,0 30px 70px #000a"></div>
+<div class="circle a" style="left:415px;top:275px;width:110px;height:110px;border:10px solid #0b0d16aa;background:transparent"></div>
+{node(170,100,'search','#33a07f')}{node(190,450,'chat','#e1306c')}{node(650,70,'cursor','#ff9f1c')}{node(680,470,'mail','#2b7bff')}
+<div class="card" style="left:830px;top:150px;width:300px;height:230px"><div style="font:700 15px Inter,Arial;color:#6b7391">Growth over time</div><div style="height:140px;margin-top:14px"><div class="bars"><i style="height:30%;background:#cdd3ec"></i><i style="height:42%;background:#aab6f5"></i><i style="height:55%;background:#7b8ff0"></i><i style="height:70%;background:#4a63ee"></i><i style="height:92%;background:#2b4cff"></i></div></div></div>
+<div class="chip o" style="left:860px;top:90px">+ new enquiries</div><div class="chip" style="left:60px;top:310px">One plan</div>
+''')
 
-# 3 social media
-SCENES['social'] = page('linear-gradient(135deg,#1a0f3a,#5a1d6e 55%,#ff6b3d)', [(60, 360, 340, '#ff6b3d'), (620, -60, 340, '#7c5cff')], '''
-<div class="phone" style="left:330px;top:34px;width:300px;height:580px;transform:rotate(-3deg)">
- <div style="padding:44px 0 0"><div style="display:flex;gap:10px;align-items:center;padding:0 16px 12px;font-weight:700"><div style="width:36px;height:36px;border-radius:50%;background:conic-gradient(#ff6b3d,#7c5cff,#2b4cff,#ff6b3d)"></div>yourbusiness</div>
- <div style="height:300px;background:#2b4cff;position:relative;overflow:hidden"><div class="abs coral" style="width:210px;height:210px;border-radius:50%;right:-50px;top:-40px"></div><div class="abs purple" style="width:230px;height:230px;border-radius:50%;left:-80px;bottom:-110px"></div><h4 style="position:absolute;left:24px;bottom:30px;color:#fff;font-size:36px">Something<br>worth sharing</h4></div>
- <div style="padding:14px 16px;font-size:26px">♥ &nbsp;💬 &nbsp;↗</div><div class="ln" style="margin:6px 16px;width:60%"></div><div class="ln" style="margin:10px 16px;width:40%"></div></div></div>
-<div class="chip" style="left:90px;top:130px"><span style="color:#ff3d7a;font-size:26px">♥</span>Likes and shares</div>
-<div class="chip" style="left:640px;top:230px;background:#ff6b3d"><span style="font-size:22px">💬</span>New comment</div>
-<div class="chip" style="left:130px;top:460px;background:#0b0d16;color:#fff"><b></b>Growing audience</div>
-<div class="abs" style="left:700px;top:90px;font-size:56px;color:#ff6b3d">♥</div><div class="abs" style="left:790px;top:360px;font-size:40px;color:#ff9ac1">♥</div><div class="abs" style="left:190px;top:330px;font-size:34px;color:#fff">♥</div>''')
+# 3 social ---------------------------------------------------------------
+SCENES['social'] = ('radial-gradient(90% 100% at 50% 10%,#ff4d8d 0,#5a0f4a 42%,#12041a 100%)', f'''
+<div class="blob" style="left:380px;top:60px;width:440px;height:420px;background:#ff6b3d"></div>
+<div class="blob" style="left:60px;top:300px;width:300px;height:300px;background:#8b5cf6;opacity:.5"></div>
+<div class="phone" style="left:420px;top:44px;width:360px;height:700px;transform:rotate(-3deg)">
+ <div style="padding:46px 20px 0"><div class="row"><div class="circle" style="width:46px;height:46px;background:linear-gradient(135deg,#ff6b3d,#e1306c)"></div><div><div class="ln d" style="width:110px;height:12px;margin:0 0 6px"></div><div class="ln" style="width:70px;height:9px;margin:0"></div></div></div>
+ <div style="margin-top:16px;height:300px;border-radius:24px;background:linear-gradient(135deg,#2b4cff,#e1306c 60%,#ff9f1c);position:relative;overflow:hidden"><div class="circle a" style="left:40px;top:50px;width:170px;height:170px;background:#ffffff33"></div><div class="a" style="left:140px;top:120px;width:150px;height:150px;border-radius:34px;background:#0b0d16aa;transform:rotate(14deg)"></div><div class="a" style="left:26px;bottom:22px;font:800 30px/1.1 Inter,Arial;color:#fff">Something<br>worth sharing</div></div>
+ <div class="row" style="margin-top:16px;gap:20px">{icon('heart','#e1306c',32)}{icon('chat','#0b0d16',32)}{icon('share','#0b0d16',32)}</div>{lines(2,[90,60])}</div></div>
+<div class="chip" style="left:170px;top:150px;transform:rotate(-6deg);display:flex;gap:10px;align-items:center">{icon('heart','#e1306c',26)} Loved by your audience</div>
+<div class="chip k" style="left:820px;top:260px;transform:rotate(5deg)">New comment</div>
+<div class="chip o" style="left:150px;top:470px;transform:rotate(4deg)">Content calendar</div>
+<div class="ico a" style="left:860px;top:420px;width:100px;height:100px;background:#e1306c;box-shadow:0 24px 50px #000a">{icon('heart','#fff',46)}</div>
+<div class="ico a" style="left:350px;top:360px;width:70px;height:70px;background:#ff6b3d;box-shadow:0 24px 50px #000a">{icon('heart','#fff',32)}</div>
+''')
 
-# 4 SEO
-SCENES['seo'] = page('linear-gradient(135deg,#06141f,#0b3a4a)', [(560, -60, 420, '#2bbf8a'), (-80, 400, 320, '#2b4cff')], '''
-<div class="win" style="left:90px;top:90px;width:700px;height:440px;background:#fff"><div class="bar"><i></i><i></i><i></i><span>search</span></div>
- <div style="padding:26px 34px"><div style="border-radius:40px;box-shadow:0 0 0 2px #dfe3f1,0 8px 24px #0b0d1614;padding:16px 28px;font-size:22px;color:#333">your service near me <span style="float:right;color:#2b4cff">&#9906;</span></div>
- <div style="margin-top:22px;background:#eef1ff;border-radius:18px;padding:18px 22px;box-shadow:0 0 0 3px #2b4cff;position:relative"><div class="abs blue" style="right:18px;top:-16px;color:#fff;font-weight:700;padding:5px 16px;border-radius:20px;font-size:15px">#1</div><div style="font:700 22px DM Sans;color:#1a3bd1">Your business | Dehradun</div><div style="color:#1f7a4d;font-size:14px;margin:3px 0">yourbusiness.com</div><div class="ln" style="width:92%"></div><div class="ln" style="width:70%"></div></div>
- <div style="margin-top:14px;padding:12px 22px"><div class="ln" style="width:42%;background:#b9bfd8"></div><div class="ln" style="width:90%"></div></div>
- <div style="padding:6px 22px"><div class="ln" style="width:38%;background:#b9bfd8"></div><div class="ln" style="width:84%"></div></div></div></div>
-<div class="card" style="left:640px;top:360px;width:250px"><small style="color:#5a6078;font-weight:700">KEYWORD RANKING</small><div style="display:flex;align-items:flex-end;gap:10px;height:120px;margin-top:12px"><div class="blue" style="width:30px;height:30%;border-radius:8px"></div><div class="blue" style="width:30px;height:46%;border-radius:8px"></div><div class="blue" style="width:30px;height:62%;border-radius:8px"></div><div class="blue" style="width:30px;height:80%;border-radius:8px"></div><div class="green" style="width:30px;height:100%;border-radius:8px"></div></div></div>
-<div class="chip" style="left:610px;top:60px"><b></b>Google Business Profile</div>''')
+# 4 seo ------------------------------------------------------------------
+SCENES['seo'] = ('radial-gradient(90% 100% at 25% 15%,#12b886 0,#0b3d4a 42%,#050f18 100%)', f'''
+<div class="blob" style="left:60px;top:80px;width:400px;height:360px;background:#12b886;opacity:.45"></div>
+<div class="blob" style="left:800px;top:300px;width:320px;height:300px;background:#2b4cff;opacity:.45"></div>
+<div class="win" style="left:150px;top:110px;width:760px;height:450px;transform:rotate(-2deg)">
+ <div class="chrome"><i></i><i></i><i></i><span>search</span></div>
+ <div style="padding:26px 34px"><div class="row" style="background:#fff;border-radius:99px;padding:14px 22px;box-shadow:0 10px 30px #0002;gap:14px">{icon('search','#2b4cff',26)}<span style="font:600 20px Inter,Arial">best service near me</span></div>
+ <div class="row" style="margin-top:26px;background:#e8fff6;border:2px solid #12b886;border-radius:18px;padding:18px 20px;gap:18px;box-shadow:0 16px 40px #12b88644"><div class="ico" style="width:54px;height:54px;background:#12b886;font-size:22px">#1</div><div style="flex:1"><div class="ln b" style="width:55%;height:14px;margin:0 0 10px"></div>{lines(2,[95,70])}</div>{icon('star','#ffb703',34)}</div>
+ <div class="row" style="margin-top:16px;padding:14px 20px;gap:18px;opacity:.75"><div class="ico" style="width:46px;height:46px;background:#cdd3ec;color:#6b7391;font-size:18px">2</div><div style="flex:1"><div class="ln" style="width:45%;height:13px;margin:0 0 9px"></div>{lines(1,[85])}</div></div>
+ <div class="row" style="padding:14px 20px;gap:18px;opacity:.55"><div class="ico" style="width:46px;height:46px;background:#cdd3ec;color:#6b7391;font-size:18px">3</div><div style="flex:1"><div class="ln" style="width:40%;height:13px;margin:0 0 9px"></div>{lines(1,[80])}</div></div></div></div>
+<div class="circle a" style="left:800px;top:70px;width:230px;height:230px;border:20px solid #fff;background:#ffffff1f;backdrop-filter:blur(3px);box-shadow:0 40px 80px #000a,inset 0 0 40px #ffffff44"></div>
+<div class="a" style="left:985px;top:250px;width:26px;height:150px;border-radius:14px;background:#fff;transform:rotate(-38deg);box-shadow:0 30px 60px #0008"></div>
+<div class="card" style="left:830px;top:410px;width:290px;height:170px;padding:18px 22px"><div style="font:700 14px Inter,Arial;color:#6b7391">Organic traffic</div><svg width="246" height="100" viewBox="0 0 246 100" fill="none" stroke="#12b886" stroke-width="5" stroke-linecap="round"><path d="M4 90C40 84 60 70 90 66S140 52 160 38 215 14 242 6"/></svg></div>
+<div class="chip o" style="left:80px;top:540px">Local SEO</div>
+''')
 
-# 5 paid marketing
-SCENES['paid'] = page('linear-gradient(135deg,#1c1203,#4a2a06 60%,#7a3a0c)', [(560, 280, 400, '#ffc247'), (-60, -80, 320, '#ff6b3d')], '''
-<div class="win" style="left:70px;top:90px;width:560px;height:340px;background:#fff"><div class="bar"><i></i><i></i><i></i><span>search results</span></div>
- <div style="padding:22px 30px"><div style="border-radius:40px;box-shadow:0 0 0 2px #dfe3f1;padding:12px 24px;font-size:19px;color:#333">best service in dehradun</div>
-  <div style="margin-top:18px;padding:14px 4px;border-bottom:1px solid #eee"><div style="font-size:14px;font-weight:700"><span style="border:1.5px solid #222;border-radius:4px;padding:0 5px;font-size:12px">Ad</span> &nbsp;yourbusiness.com</div><div style="font:700 22px DM Sans;color:#1a3bd1;margin:4px 0">Get a free quote today</div><div class="ln" style="width:90%"></div></div>
-  <div style="padding:14px 4px"><div class="ln" style="width:40%;background:#b9bfd8"></div><div class="ln" style="width:80%"></div></div></div></div>
-<div class="card" style="left:560px;top:330px;width:330px;padding:22px"><small style="color:#5a6078;font-weight:700">CAMPAIGN PERFORMANCE</small>
- <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px"><div style="background:#fff4e0;border-radius:12px;padding:12px"><small>Clicks</small><h4 style="font-size:30px">4,208</h4></div><div style="background:#e9f9f2;border-radius:12px;padding:12px"><small>CTR</small><h4 style="font-size:30px">5.6%</h4></div></div></div>
-<div class="abs" style="left:150px;top:420px;width:330px">
- <div class="blue" style="height:62px;border-radius:14px;color:#fff;font:700 21px DM Sans;display:grid;place-items:center">Right audience</div>
- <div class="purple" style="height:62px;border-radius:14px;color:#fff;font:700 21px DM Sans;display:grid;place-items:center;margin:10px 40px 0">Ad click</div>
- <div class="coral" style="height:62px;border-radius:14px;font:700 21px DM Sans;display:grid;place-items:center;margin:10px 80px 0">Enquiry</div></div>
-<div class="chip" style="left:600px;top:60px;background:#ffc247"><span style="font-size:22px">▲</span>Google Ads</div>''')
+# 5 paid -----------------------------------------------------------------
+SCENES['paid'] = ('radial-gradient(90% 100% at 70% 15%,#ff9f1c 0,#6b2a0a 40%,#140805 100%)', f'''
+<div class="blob" style="left:100px;top:100px;width:420px;height:380px;background:#ff6b3d;opacity:.5"></div>
+<div class="blob" style="left:820px;top:380px;width:320px;height:260px;background:#2b4cff;opacity:.4"></div>
+<div class="card" style="left:150px;top:90px;width:420px;height:480px;padding:0;overflow:hidden;transform:rotate(-4deg)">
+ <div style="padding:16px 22px" class="row"><div class="circle" style="width:36px;height:36px;background:#0b0d16"></div><div><div class="ln d" style="width:100px;height:11px;margin:0 0 5px"></div><div style="font:600 12px Inter,Arial;color:#6b7391">Sponsored</div></div></div>
+ <div style="height:250px;background:linear-gradient(135deg,#2b4cff,#8b5cf6 55%,#ff6b3d);position:relative"><div class="a circle" style="left:60px;top:50px;width:150px;height:150px;background:#ffffff30"></div><div class="a" style="left:190px;top:90px;width:150px;height:130px;border-radius:30px;background:#0b0d16b0;transform:rotate(-10deg)"></div><div class="a" style="left:26px;bottom:20px;font:800 32px/1.08 Inter,Arial;color:#fff">Your offer,<br>seen today</div></div>
+ <div class="row" style="justify-content:space-between;padding:20px 22px"><div style="flex:1">{lines(2,[85,55])}</div><span class="btn2">Learn more</span></div></div>
+<div class="circle a" style="left:470px;top:345px;width:120px;height:120px;border:4px solid #ffffffaa"></div><div class="circle a" style="left:440px;top:315px;width:180px;height:180px;border:3px solid #ffffff55"></div>
+<svg class="a" style="left:500px;top:370px;filter:drop-shadow(0 12px 20px #0008)" width="90" height="90" viewBox="0 0 24 24" fill="#fff" stroke="#0b0d16" stroke-width="1.2" stroke-linejoin="round"><path d="M5 3l14 7-6 2-2 6z"/></svg>
+<div class="card" style="left:700px;top:90px;width:410px;height:250px"><div style="font:700 15px Inter,Arial;color:#6b7391">Ad performance</div><svg width="366" height="150" viewBox="0 0 366 150" fill="none"><path d="M6 130C60 124 90 100 140 92S220 60 262 44 330 16 360 8" stroke="#ff6b3d" stroke-width="6" stroke-linecap="round"/><path d="M6 140C60 138 100 128 150 122S250 104 360 92" stroke="#cdd3ec" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/></svg></div>
+<svg class="a" style="left:760px;top:370px" width="330" height="230" viewBox="0 0 330 230"><path d="M0 0H330L270 70H60Z" fill="#ffffff33"/><path d="M60 80H270L225 140H105Z" fill="#ffffff55"/><path d="M105 150H225L195 210H135Z" fill="#ff6b3d"/></svg>
+<div class="chip" style="left:760px;top:400px;transform:rotate(-3deg)">Right audience</div><div class="chip k" style="left:900px;top:490px">Enquiry</div>
+''')
 
-# 6 ecommerce
-prod = lambda c, n, p: f'<div style="background:#fff;border-radius:16px;padding:12px;box-shadow:0 0 0 1px #0b0d1614"><div style="height:112px;border-radius:12px;background:{c}"></div><div style="font-weight:700;margin-top:10px;font-size:16px">{n}</div><div style="color:#2b4cff;font-weight:700">{p}</div></div>'
-SCENES['shop'] = page('linear-gradient(135deg,#1a0a05,#5a2108 60%,#c2410c)', [(580, 260, 400, '#ff6b3d'), (-60, -60, 300, '#ffc247')], f'''
-<div class="win" style="left:70px;top:80px;width:600px;height:440px"><div class="bar"><i></i><i></i><i></i><span>yourstore.com/shop</span></div>
- <div style="padding:20px 26px"><div style="display:flex;align-items:center;margin-bottom:18px"><h4 style="font-size:24px">Shop the collection</h4><div class="ink" style="margin-left:auto;color:#fff;padding:8px 18px;border-radius:20px;font-weight:700;font-size:15px">Cart (3)</div></div>
- <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">{prod('linear-gradient(135deg,#2b4cff,#7c5cff)','Classic bag','₹1,499')}{prod('linear-gradient(135deg,#ff6b3d,#ffc247)','Sneakers','₹2,299')}{prod('linear-gradient(135deg,#2bbf8a,#2b4cff)','Watch','₹3,999')}</div>
- <div class="blue" style="margin-top:16px;color:#fff;border-radius:26px;padding:13px;text-align:center;font-weight:700;font-size:17px">Checkout securely →</div></div></div>
-<div class="phone" style="left:660px;top:190px;width:210px;height:390px;transform:rotate(4deg)"><div style="padding:40px 14px 14px"><div style="height:150px;border-radius:14px;background:linear-gradient(135deg,#ff6b3d,#ffc247)"></div><h4 style="font-size:20px;margin-top:12px">Sneakers</h4><div style="color:#2b4cff;font-weight:700;margin-top:4px">₹2,299</div><div class="blue" style="height:36px;border-radius:20px;margin-top:16px"></div><div class="ln"></div></div></div>
-<div class="chip" style="left:560px;top:50px"><b></b>Easy checkout</div>''')
+# 6 shop -----------------------------------------------------------------
+def product(x, y, shape, c1, c2, name):
+    shapes = {
+        'sphere': f'<div class="circle a" style="left:46px;top:30px;width:118px;height:118px;background:radial-gradient(circle at 35% 30%,#fff,{c1} 40%,{c2});box-shadow:0 22px 30px #0004"></div>',
+        'cube': f'<div class="a" style="left:48px;top:34px;width:114px;height:114px;border-radius:26px;background:linear-gradient(135deg,{c1},{c2});transform:rotate(12deg);box-shadow:0 22px 30px #0004"></div>',
+        'cyl': f'<div class="a" style="left:66px;top:20px;width:80px;height:140px;border-radius:22px;background:linear-gradient(90deg,{c2},{c1} 45%,{c2});box-shadow:0 22px 30px #0004"></div>',
+    }[shape]
+    return f'<div class="card" style="left:{x}px;top:{y}px;width:210px;height:300px;padding:0;overflow:hidden"><div style="height:180px;background:#eef1ff;position:relative">{shapes}</div><div style="padding:14px 18px"><div style="font:700 16px Inter,Arial">{name}</div><div class="ln b" style="width:40%;margin:8px 0 12px"></div><span class="btn2 d" style="font-size:13px;padding:8px 16px">Add to cart</span></div></div>'
+SCENES['shop'] = ('radial-gradient(90% 100% at 20% 10%,#ff6b3d 0,#5b1d52 42%,#10051a 100%)', f'''
+<div class="blob" style="left:60px;top:60px;width:400px;height:380px;background:#ff6b3d;opacity:.5"></div>
+<div class="blob" style="left:760px;top:300px;width:360px;height:320px;background:#8b5cf6;opacity:.5"></div>
+{product(60,170,'sphere','#2b4cff','#0b1a6b','Product one')}{product(300,120,'cube','#ff6b3d','#a8300f','Product two')}{product(540,170,'cyl','#33c48d','#0b6b4a','Product three')}
+<div class="a" style="left:830px;top:140px;width:290px;height:360px;transform:rotate(6deg);filter:drop-shadow(0 40px 50px #000a)"><svg width="290" height="360" viewBox="0 0 290 360"><path d="M20 90H270L252 340H38Z" fill="#fff"/><path d="M90 90V70a55 55 0 01110 0v20" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/><path d="M20 90H270L262 150H28Z" fill="#ffffff55"/></svg><div class="a circle" style="left:90px;top:170px;width:110px;height:110px;background:#ff6b3d;display:grid;place-items:center;font:800 46px Inter,Arial;color:#0b0d16">S</div></div>
+<div class="ico a" style="left:1040px;top:120px;width:70px;height:70px;background:#0b0d16;font-size:30px;box-shadow:0 20px 40px #000a">3</div>
+<div class="chip" style="left:90px;top:530px">Secure checkout</div><div class="chip o" style="left:420px;top:520px">Mobile friendly</div>
+''')
 
-# 7 graphic design
-SCENES['design'] = page('linear-gradient(135deg,#150b2e,#3b1d7a 60%,#7c5cff)', [(560, 280, 400, '#ff6b3d'), (-80, -60, 340, '#2b4cff')], '''
-<div class="win" style="left:70px;top:70px;width:560px;height:470px;background:#fff"><div class="bar"><i></i><i></i><i></i><span>brand-identity.fig</span></div>
- <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:22px 26px">
-  <div style="grid-row:span 2;border-radius:18px;background:#2b4cff;position:relative;overflow:hidden;height:330px"><div class="abs coral" style="width:150px;height:150px;border-radius:50%;left:70px;top:50px"></div><div class="abs yellow" style="width:80px;height:80px;border-radius:22px;left:150px;top:150px;rotate:18deg"></div><div class="abs" style="width:44px;height:44px;border-radius:50%;background:#fff;left:60px;top:190px"></div><h4 style="position:absolute;left:24px;bottom:22px;color:#fff;font-size:34px">Your<br>brand</h4></div>
-  <div style="border-radius:18px;background:#f1f2f8;padding:16px"><div style="font:700 76px/1 DM Sans;letter-spacing:-.05em">Aa</div><div class="ln" style="width:70%"></div></div>
-  <div style="display:flex;gap:10px;align-items:center"><div class="blue" style="width:64px;height:64px;border-radius:50%"></div><div class="coral" style="width:64px;height:64px;border-radius:50%"></div><div class="yellow" style="width:64px;height:64px;border-radius:50%"></div><div class="ink" style="width:64px;height:64px;border-radius:50%"></div></div>
-  <div style="grid-column:span 2;display:flex;gap:10px"><div class="ln" style="flex:1;margin:0"></div></div></div></div>
-<div class="card" style="left:620px;top:120px;width:260px;transform:rotate(3deg)"><div style="height:150px;border-radius:12px;background:linear-gradient(135deg,#ff6b3d,#7c5cff)"></div><h4 style="font-size:22px;margin-top:12px">Social creative</h4><div class="ln"></div></div>
-<div class="card" style="left:640px;top:360px;width:250px;transform:rotate(-4deg);background:#0b0d16;color:#fff"><small style="color:#aeb5d8;font-weight:700">INFOGRAPHIC</small><div style="display:flex;align-items:flex-end;gap:10px;height:90px;margin-top:10px"><div class="coral" style="width:36px;height:40%;border-radius:8px"></div><div class="yellow" style="width:36px;height:70%;border-radius:8px"></div><div class="blue" style="width:36px;height:100%;border-radius:8px"></div></div></div>
-<div class="chip" style="left:90px;top:30px;background:#ffc247"><span style="font-size:20px">✎</span>Pen tool</div>''')
+# 7 design ---------------------------------------------------------------
+SCENES['design'] = ('radial-gradient(90% 100% at 80% 15%,#e1306c 0,#3a1160 42%,#0a0618 100%)', f'''
+<div class="blob" style="left:700px;top:60px;width:420px;height:380px;background:#e1306c;opacity:.5"></div>
+<div class="blob" style="left:60px;top:360px;width:380px;height:300px;background:#2b4cff;opacity:.5"></div>
+<div class="win" style="left:130px;top:90px;width:640px;height:470px;transform:rotate(-3deg);background:#fff">
+ <div class="chrome"><i></i><i></i><i></i><span>brand-board</span></div>
+ <div style="padding:30px 36px" class="row"><div style="width:240px;height:240px;border-radius:30px;background:linear-gradient(135deg,#0b0d16,#2b4cff);position:relative;flex:none"><div class="a circle" style="left:52px;top:46px;width:100px;height:100px;background:#ff6b3d"></div><div class="a" style="left:100px;top:100px;width:94px;height:94px;border-radius:18px;background:#fff;transform:rotate(14deg);mix-blend-mode:normal"></div></div>
+ <div style="flex:1;padding-left:20px"><div style="font:800 70px/1 Inter,Arial;letter-spacing:-3px">Aa</div><div style="font:600 17px Inter,Arial;color:#6b7391;margin-top:6px">Brand typography</div><div class="row" style="margin-top:20px;gap:10px"><div class="circle" style="width:44px;height:44px;background:#2b4cff"></div><div class="circle" style="width:44px;height:44px;background:#ff6b3d"></div><div class="circle" style="width:44px;height:44px;background:#0b0d16"></div><div class="circle" style="width:44px;height:44px;background:#e1306c"></div></div></div></div>
+ <div style="padding:0 36px"><svg width="560" height="110" viewBox="0 0 560 110" fill="none"><path d="M10 90C100 -10 200 130 300 50S470 10 550 70" stroke="#0b0d16" stroke-width="4" stroke-linecap="round"/><g fill="#fff" stroke="#2b4cff" stroke-width="3"><rect x="2" y="82" width="16" height="16"/><rect x="292" y="42" width="16" height="16"/><rect x="542" y="62" width="16" height="16"/></g><path d="M300 50L350 8M300 50L250 92" stroke="#2b4cff" stroke-width="2"/><circle cx="350" cy="8" r="6" fill="#2b4cff"/><circle cx="250" cy="92" r="6" fill="#2b4cff"/></svg></div></div>
+<div class="card" style="left:830px;top:170px;width:270px;height:300px;transform:rotate(5deg)"><div style="font:700 15px Inter,Arial;color:#6b7391;margin-bottom:14px">Social creative</div><div style="height:200px;border-radius:18px;background:linear-gradient(135deg,#ff9f1c,#e1306c 60%,#8b5cf6);position:relative;overflow:hidden"><div class="a" style="left:24px;bottom:20px;font:800 30px/1.08 Inter,Arial;color:#fff">Make it<br>stand out</div><div class="a circle" style="right:-20px;top:-20px;width:120px;height:120px;background:#ffffff33"></div></div></div>
+<div class="ico a" style="left:760px;top:470px;width:96px;height:96px;background:#0b0d16;box-shadow:0 24px 50px #000a">{icon('pen','#fff',42)}</div>
+<div class="chip" style="left:90px;top:560px">Branding</div><div class="chip o" style="left:300px;top:565px">Creatives</div>
+''')
 
-# 8 application development
-SCENES['app'] = page('linear-gradient(135deg,#04131a,#0a3a52 60%,#0f8f7e)', [(560, 300, 400, '#2bbf8a'), (-60, -60, 340, '#2b4cff')], '''
-<div class="phone" style="left:150px;top:60px;width:260px;height:520px;transform:rotate(-5deg)"><div style="padding:46px 16px 0"><h4 style="font-size:26px">Hello, Asha</h4><div class="ln" style="width:50%"></div>
- <div class="blue" style="height:120px;border-radius:18px;margin-top:18px;position:relative;overflow:hidden"><div class="abs coral" style="width:100px;height:100px;border-radius:50%;right:-20px;top:-30px"></div><div style="position:absolute;left:16px;bottom:14px;color:#fff;font:700 20px DM Sans">Today's tasks</div></div>
- <div style="display:flex;gap:12px;margin-top:14px"><div style="flex:1;height:84px;border-radius:16px;background:#fff1ec"></div><div style="flex:1;height:84px;border-radius:16px;background:#e9f9f2"></div></div><div style="height:60px;border-radius:16px;background:#f1f2f8;margin-top:12px"></div></div>
- <div style="position:absolute;bottom:0;left:0;right:0;height:64px;border-top:1px solid #eee;display:flex;justify-content:space-around;align-items:center"><div class="blue" style="width:26px;height:26px;border-radius:8px"></div><div style="width:26px;height:26px;border-radius:8px;background:#d3d7e8"></div><div style="width:26px;height:26px;border-radius:8px;background:#d3d7e8"></div></div></div>
-<div class="phone" style="left:470px;top:110px;width:240px;height:480px;transform:rotate(4deg)"><div style="padding:46px 16px 0"><h4 style="font-size:24px">Dashboard</h4>
- <svg width="190" height="130" viewBox="0 0 190 130" style="margin-top:16px"><polyline points="5,110 40,80 75,92 115,40 150,52 185,12" fill="none" stroke="#2bbf8a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
- <div class="ln"></div><div class="ln" style="width:70%"></div><div class="green" style="height:36px;border-radius:20px;margin-top:20px"></div></div></div>
-<div class="card" style="left:690px;top:70px;width:230px;background:#0b0d16;color:#7fe0ff;font:600 15px/1.7 monospace;padding:16px 18px">const app = launch();<br><span style="color:#ffc247">await</span> app.ship();</div>
-<div class="chip" style="left:700px;top:520px"><b></b>iOS · Android · Web</div>''')
+# 8 app ------------------------------------------------------------------
+SCENES['app'] = ('radial-gradient(90% 100% at 25% 15%,#4f46e5 0,#10215a 42%,#050a18 100%)', f'''
+<div class="blob" style="left:460px;top:80px;width:420px;height:400px;background:#22b8e0;opacity:.45"></div>
+<div class="blob" style="left:60px;top:380px;width:320px;height:260px;background:#8b5cf6;opacity:.5"></div>
+<div class="phone" style="left:300px;top:70px;width:290px;height:560px;transform:rotate(-7deg)">
+ <div style="padding:52px 22px 0"><div style="font:800 28px Inter,Arial">Services</div>{''.join(f'<div class="row" style="margin-top:14px;background:#f1f3ff;border-radius:18px;padding:12px"><div class="ico" style="width:46px;height:46px;border-radius:14px;background:{c}"></div><div style="flex:1"><div class="ln d" style="width:70%;height:10px;margin:0 0 7px"></div><div class="ln" style="width:48%;height:8px;margin:0"></div></div></div>' for c in ['#2b4cff','#ff6b3d','#33c48d','#8b5cf6'])}</div>
+ <div class="row a" style="left:0;right:0;bottom:0;height:70px;background:#fff;border-top:1px solid #e1e5f6;justify-content:space-around"><div class="circle" style="width:26px;height:26px;background:#2b4cff"></div><div class="circle" style="width:26px;height:26px;background:#cdd3ec"></div><div class="circle" style="width:26px;height:26px;background:#cdd3ec"></div></div></div>
+<div class="phone" style="left:640px;top:120px;width:290px;height:560px;transform:rotate(6deg)">
+ <div style="padding:52px 22px 0"><div style="font:600 15px Inter,Arial;color:#6b7391">Overview</div><div style="font:800 40px Inter,Arial;letter-spacing:-1px">Dashboard</div>
+ <div style="height:170px;margin-top:16px;border-radius:22px;background:linear-gradient(135deg,#2b4cff,#8b5cf6);padding:18px"><div class="bars" style="gap:10px"><i style="height:35%;background:#ffffff66"></i><i style="height:55%;background:#ffffff88"></i><i style="height:45%;background:#ffffff66"></i><i style="height:80%;background:#fff"></i><i style="height:65%;background:#ffffff88"></i></div></div>
+ <div class="row" style="margin-top:16px;gap:12px"><div style="flex:1;height:90px;border-radius:18px;background:#ffece5"></div><div style="flex:1;height:90px;border-radius:18px;background:#e5fbf2"></div></div></div></div>
+<div class="glass" style="left:90px;top:130px;width:230px;height:140px;padding:20px;transform:rotate(-5deg);font:600 17px/1.7 monospace;color:#d6e4ff"><span style="color:#ff9b7a">const</span> app = {{<br>&nbsp;&nbsp;mobile: <span style="color:#9bf0c8">true</span>,<br>&nbsp;&nbsp;web: <span style="color:#9bf0c8">true</span><br>}}</div>
+<div class="ico a" style="left:960px;top:90px;width:96px;height:96px;background:#22b8e0;box-shadow:0 24px 50px #000a">{icon('code','#fff',44)}</div>
+<div class="chip" style="left:80px;top:470px;transform:rotate(-3deg)">Mobile and web</div><div class="chip o" style="left:960px;top:470px;transform:rotate(4deg);display:flex;gap:10px;align-items:center">{icon('bell','#0b0d16',24)} New order</div>
+''')
 
-# 9 lead generation
-dot = lambda x, y, c: f'<div class="abs" style="left:{x}px;top:{y}px;width:22px;height:22px;border-radius:50%;background:{c}"></div>'
-SCENES['leads'] = page('linear-gradient(135deg,#0b0d16,#13265f 60%,#2b4cff)', [(560, 280, 420, '#ff6b3d'), (-60, -60, 320, '#7c5cff')], f'''
-<svg class="abs" style="left:60px;top:70px" width="460" height="480" viewBox="0 0 460 480"><polygon points="0,0 460,0 330,160 130,160" fill="#ffffff22"/><polygon points="130,175 330,175 280,320 180,320" fill="#ffffff33"/><polygon points="180,335 280,335 255,450 205,450" fill="#ff6b3d"/></svg>
-{dot(110,20,'#ffc247')}{dot(190,48,'#fff')}{dot(280,12,'#7c5cff')}{dot(350,52,'#2bbf8a')}{dot(150,98,'#fff')}{dot(240,80,'#ffc247')}{dot(320,104,'#fff')}{dot(220,190,'#fff')}{dot(280,210,'#ffc247')}{dot(248,300,'#fff')}
-<div class="card" style="left:560px;top:90px;width:330px"><div style="display:flex;gap:12px;align-items:center"><div class="green" style="width:44px;height:44px;border-radius:50%"></div><div><div style="font-weight:700">New enquiry</div><div style="color:#5a6078;font-size:14px">Website form · just now</div></div></div></div>
-<div class="card" style="left:600px;top:230px;width:310px"><div style="display:flex;gap:12px;align-items:center"><div class="blue" style="width:44px;height:44px;border-radius:50%"></div><div><div style="font-weight:700">Call request</div><div style="color:#5a6078;font-size:14px">Google Ads · 2 min ago</div></div></div></div>
-<div class="card" style="left:560px;top:370px;width:330px"><div style="display:flex;gap:12px;align-items:center"><div class="coral" style="width:44px;height:44px;border-radius:50%"></div><div><div style="font-weight:700">Quote request</div><div style="color:#5a6078;font-size:14px">Social media · 9 min ago</div></div></div></div>
-<div class="chip" style="left:90px;top:540px;background:#ffc247"><b style="background:#0b0d16"></b>Qualified leads</div>''')
+# 9 leads ----------------------------------------------------------------
+dots = ''.join(f'<div class="circle a" style="left:{x}px;top:{y}px;width:{s}px;height:{s}px;background:{c};box-shadow:0 10px 22px #0006"></div>' for x, y, s, c in [(60,70,40,'#ff6b3d'),(130,40,30,'#fff'),(200,95,44,'#8fb0ff'),(290,50,34,'#ff6b3d'),(350,115,40,'#fff'),(110,150,34,'#8fb0ff'),(240,170,38,'#ff6b3d'),(60,220,30,'#fff')])
+SCENES['leads'] = ('radial-gradient(90% 100% at 20% 15%,#0ea5a4 0,#0b3a55 42%,#040e1a 100%)', f'''
+<div class="blob" style="left:80px;top:100px;width:420px;height:380px;background:#22b8e0;opacity:.45"></div>
+<div class="blob" style="left:820px;top:380px;width:320px;height:260px;background:#ff6b3d;opacity:.4"></div>
+{dots}
+<svg class="a" style="left:60px;top:250px;filter:drop-shadow(0 30px 40px #000a)" width="470" height="360" viewBox="0 0 470 360"><path d="M0 0H470L380 120H90Z" fill="#ffffff40"/><path d="M90 135H380L330 235H140Z" fill="#ffffff70"/><path d="M140 250H330L295 350H175Z" fill="#ff6b3d"/></svg>
+<div class="card" style="left:640px;top:100px;width:440px;height:400px;transform:rotate(3deg)"><div class="row" style="justify-content:space-between"><div style="font:800 26px Inter,Arial">Enquiry</div><div class="ico" style="width:40px;height:40px;background:#33c48d">{icon('check','#fff',22)}</div></div>
+ <div style="margin-top:18px;height:50px;border-radius:14px;background:#f1f3ff;padding:16px 18px"><div class="ln d" style="width:40%;height:10px;margin:0"></div></div>
+ <div style="margin-top:12px;height:50px;border-radius:14px;background:#f1f3ff;padding:16px 18px"><div class="ln" style="width:55%;height:10px;margin:0"></div></div>
+ <div style="margin-top:12px;height:96px;border-radius:14px;background:#f1f3ff;padding:16px 18px">{lines(2,[85,60])}</div><div style="margin-top:16px"><span class="btn2">Send enquiry</span></div></div>
+<div class="chip k" style="left:560px;top:60px;display:flex;gap:10px;align-items:center;transform:rotate(-4deg)">{icon('bell','#fff',24)} New lead</div>
+<div class="chip" style="left:760px;top:530px;display:flex;gap:10px;align-items:center">{icon('user','#0b0d16',24)} Ready to talk</div>
+<div class="chip o" style="left:90px;top:560px">Attract. Nurture. Convert.</div>
+''')
+
+def build_html(key, bg, body):
+    css = CSS.replace('GRAIN', GRAIN)
+    return f'<!doctype html><meta charset="utf-8"><style>{css}</style><div class="s" style="--bg:{bg}">{body}</div>'
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    only = set(sys.argv[1:])
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        pg = b.new_page(viewport={'width': W, 'height': H}, device_scale_factor=1)
+        for key, (bg, body) in SCENES.items():
+            if only and key not in only: continue
+            pg.set_content(build_html(key, bg, body))
+            pg.wait_for_timeout(150)
+            png = pg.locator('.s').screenshot()
+            Image.open(io.BytesIO(png)).convert('RGB').save(OUT / f'{key}.webp', 'WEBP', quality=80, method=6)
+            print('wrote', OUT / f'{key}.webp')
+        b.close()
 
 if __name__ == '__main__':
-    with sync_playwright() as p:
-        br = p.chromium.launch()
-        pg = br.new_page(viewport={'width': 960, 'height': 640})
-        for k, html in SCENES.items():
-            pg.set_content(html)
-            pg.wait_for_timeout(150)
-            im = Image.open(io.BytesIO(pg.screenshot())).convert('RGB')
-            im.save(OUT / f'{k}.webp', quality=82, method=6)
-            print('saved', k)
-        br.close()
+    main()
