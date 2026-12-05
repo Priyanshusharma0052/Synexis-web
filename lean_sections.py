@@ -3,7 +3,7 @@ from html import escape as e
 from urllib.parse import quote
 from content import SOCIAL, PHONES, EMAIL, ADDRESS, MAP, LOGO
 from details import dc
-from new_sections import WEBS, REELS, IMG
+from new_sections import WEBS, REELS, APPS, IMG
 
 # (image key, name, pop-up key, description)
 SERVICES5 = [
@@ -14,15 +14,47 @@ SERVICES5 = [
     ("app", "App Development", "Application Development", "Mobile and web applications, from first concept to launch and support."),
 ]
 
+# per service: label, heading, text, checklist, panel title, sidebar, filter chips, panel cards (image, name, tag)
+DETAIL = {
+ "Digital Marketing": ("Grow", "Be found online, with a plan behind every channel", "Search, content, email and ads working together, planned around your goal and reported in plain language.",
+   ["Local and technical SEO with Google Business Profile", "Content that answers what customers ask", "Monthly reports on traffic, leads and ROI"],
+   "Marketing", ["All", "Search", "Content", "Email", "Reporting"], ["Local", "B2B", "Ecommerce"],
+   [("r-seo", "Found on page one", "SEO"), ("r-launch", "Launch campaign", "CONTENT"), ("w-clinic", "Doon Smile Clinic", "LOCAL"), ("r-ads", "Ads that pay back", "ADS"), ("w-stay", "Himalaya Stays", "TRAVEL"), ("r-social", "Content that gets shared", "SOCIAL")]),
+ "Web Development": ("Build", "Build a website in weeks, made to turn visitors into enquiries", "Fast, secure, mobile-friendly websites designed around your customers and built to grow with you.",
+   ["Business, ecommerce and WordPress websites", "UI and UX design for every screen size", "Speed, security and search basics built in"],
+   "Websites", ["All", "Business", "Ecommerce", "Landing", "Education"], ["Clinic", "Travel", "Food", "Logistics"],
+   [("w-clinic", "Doon Smile Clinic", "BUSINESS"), ("w-shop", "Loomline Store", "ECOMMERCE"), ("w-edu", "BrightPath Academy", "EDUCATION"), ("w-stay", "Himalaya Stays", "TRAVEL"), ("w-food", "Kumaon Kitchen", "FOOD"), ("w-logi", "RouteWise Logistics", "LOGISTICS")]),
+ "Social Media Marketing": ("Engage", "Content people stop scrolling for, and share", "Posts, reels and stories on a steady calendar, built to grow loyal followers and real conversations.",
+   ["Monthly content calendar and designed creatives", "Short-form reels and video edits", "Community replies and engagement tracking"],
+   "Social", ["All", "Reels", "Posts", "Stories", "Campaigns"], ["Instagram", "Facebook", "LinkedIn"],
+   [("r-social", "Content that gets shared", "REEL"), ("r-launch", "Your website is live", "REEL"), ("r-seo", "Found on page one", "REEL"), ("r-ads", "Ads that pay back", "REEL"), ("w-food", "Kumaon Kitchen", "POST"), ("w-shop", "Loomline Store", "CAMPAIGN")]),
+ "Performance Marketing": ("Convert", "Ads that pay back, tracked down to the enquiry", "Google and Meta ad campaigns planned around a goal and a budget, with conversion tracking from click to lead.",
+   ["Google Ads and Meta ads built around your goal", "Conversion tracking and landing pages", "Weekly optimisation and clear cost per lead"],
+   "Campaigns", ["All", "Search ads", "Social ads", "Retargeting", "Reports"], ["Leads", "Sales", "Calls"],
+   [("r-ads", "Ads that pay back", "ADS"), ("w-shop", "Loomline Store", "SHOPPING"), ("w-clinic", "Doon Smile Clinic", "LEADS"), ("r-launch", "Launch campaign", "AWARENESS"), ("w-edu", "BrightPath Academy", "ADMISSIONS"), ("w-logi", "RouteWise Logistics", "B2B")]),
+ "App Development": ("Launch", "Put your idea in your customers' hands", "Mobile and web applications, from first concept and design through launch and ongoing support.",
+   ["Android, iOS and web applications", "Booking, tracking, ordering and dashboards", "Scope first, then design, build and support"],
+   "Apps", ["All", "Booking", "Tracking", "Ordering", "Wellness"], ["Mobile", "Web app", "Dashboard"],
+   [("a-orders", "Order tracker", "DELIVERY"), ("a-clinic", "Clinic booking", "BOOKING"), ("a-fleet", "Fleet live", "TRACKING"), ("a-fit", "Daily habits", "WELLNESS"), ("w-logi", "RouteWise Logistics", "DASHBOARD"), ("w-clinic", "Doon Smile Clinic", "PORTAL")]),
+}
+
 def services5(r):
-    cards = ''.join(
-        f'<a class="sv5" href="{r}contact-us/?service={quote(n)}"{dc(pk, False)}>'
-        f'<img src="{r}assets/img/services/{k}.webp" alt="" width="1200" height="660" loading="lazy" decoding="async">'
-        f'<div><span class="sv5-n">0{i+1}</span><h3>{e(n)}</h3><p>{e(d)}</p><b class="sv5-go">Start enquiry <i aria-hidden="true">→</i></b></div></a>'
-        for i, (k, n, pk, d) in enumerate(SERVICES5))
+    rows = ''
+    for i, (k, n, pk, d) in enumerate(SERVICES5):
+        lab, h, txt, pts, ptitle, side, chips, cards = DETAIL[n]
+        checks = ''.join(f'<li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{e(p)}</span></li>' for p in pts)
+        sidebar = ''.join(f'<li{" class=on" if j == 0 else ""}>{e(s)}</li>' for j, s in enumerate(side))
+        chip = ''.join(f'<span>{e(c)}</span>' for c in chips)
+        grid = ''.join(f'<figure><img src="{IMG(r,a)}" alt="Concept: {e(b)}" loading="lazy" width="300" height="200"><figcaption><b>{e(b)}</b><em>{e(c)}</em></figcaption></figure>' for a, b, c in cards)
+        rows += f"""<article class="sv-row">
+<div class="sv-copy"><span class="sv-num">0{i+1}</span><p class="sv-lab">{lab}</p><h3>{e(h)}</h3><p class="sv-txt">{e(txt)}</p><ul class="sv-chk">{checks}</ul>
+<div class="sv-act"><a class="btn solid" href="{r}contact-us/?service={quote(n)}">Start enquiry <span aria-hidden="true">→</span></a><a class="sv-more" href="{r}contact-us/?service={quote(n)}"{dc(pk, False)}>What is included <span aria-hidden="true">→</span></a></div></div>
+<div class="sv-panel" role="img" aria-label="Concept designs for {e(n)}"><div class="sv-top"><b class="sv-logo">S</b><b>{e(ptitle)}</b><span class="sv-tabs"><i class="on">{e(n.split()[0])}</i><i>Ideas</i></span><span class="sv-search">Search</span></div>
+<div class="sv-body"><aside><h5>Type</h5><ul>{sidebar}</ul><h5>Industry</h5><div class="sv-chips">{chip}</div></aside><div class="sv-grid">{grid}</div></div></div>
+</article>"""
     return (f'<section class="wrap" id="services"><div class="head cen"><p class="eyebrow">What we do</p>'
             f'<h2 class="split">Services built to grow your business</h2>'
-            f'<p>Five services, one team. Choose a card to start an enquiry.</p></div><div class="sv5-grid">{cards}</div></section>')
+            f'<p>Five services, one team. See how each one works.</p></div><div class="sv-list">{rows}</div></section>')
 
 def _reel(r, n, t, c):
     return (f'<figure class="sc-reel"><div class="vid"><img src="{IMG(r,n)}" alt="" loading="lazy" width="270" height="480">'
@@ -33,19 +65,23 @@ def _web(r, n, t, c):
     return (f'<figure class="sc-web"><img src="{IMG(r,n)}" alt="Concept website: {e(t)}" loading="lazy" width="600" height="400">'
             f'<figcaption><b>{e(t)}</b><span>{e(c)}</span></figcaption></figure>')
 
+def _app(r, n, t, c):
+    return (f'<figure class="sc-app"><img src="{IMG(r,n)}" alt="Concept app: {e(t)}" loading="lazy" width="450" height="450">'
+            f'<figcaption><b>{e(t)}</b><span>{e(c)}</span></figcaption></figure>')
+
 def reels_section(r):
-    def track(items, fn):
+    def track(items, fn, rev=''):
         one = ''.join(fn(r, *x) for x in items)
         dup = one.replace('<figure', '<figure aria-hidden="true"')
-        return f'<div class="lane"><div class="ltrack">{one}{dup}{dup.replace("aria-hidden","data-x")}</div></div>'
-    tabs = [('reels', 'Reels'), ('web', 'Websites')]
+        return f'<div class="lane {rev}"><div class="ltrack">{one}{dup}{dup.replace("aria-hidden","data-x")}</div></div>'
+    tabs = [('reels', 'Videos / Reels'), ('web', 'Websites / Apps')]
     bar = ''.join(f'<button type="button" role="tab" id="t-{k}" aria-controls="p-{k}" aria-selected="{str(i==0).lower()}">{n}</button>' for i, (k, n) in enumerate(tabs))
     return (f'<section class="showc" id="work"><div class="wrap head cen"><p class="eyebrow">Our work</p>'
-            f'<h2 class="split">Reels and websites that already convert. Now yours.</h2>'
+            f'<h2 class="split">Videos, websites and apps that already convert. Now yours.</h2>'
             f'<p>Pick a starting point and we make it fit your brand. Hover a reel to play it. All shown are concept designs with made-up brands.</p></div>'
             f'<div class="sc-tabs" role="tablist" aria-label="Type of work">{bar}</div>'
             f'<div class="sc-panel" id="p-reels" role="tabpanel" aria-labelledby="t-reels">{track(REELS, _reel)}</div>'
-            f'<div class="sc-panel" id="p-web" role="tabpanel" aria-labelledby="t-web" hidden>{track(WEBS, _web)}</div>'
+            f'<div class="sc-panel" id="p-web" role="tabpanel" aria-labelledby="t-web" hidden>{track(WEBS, _web)}{track(APPS, _app, "rev")}</div>'
             f'<p class="sc-cta"><a class="btn solid" href="{r}contact-us/">Get yours made <span aria-hidden="true">→</span></a></p></section>')
 
 # ---------- footer (ecomposer layout: brand + 4 link columns, CTA block, legal row) ----------

@@ -59,3 +59,69 @@ footer.foot{background:linear-gradient(#f4f7ff,#fff);color:var(--ink);padding-bl
 footer.foot .fcol{display:block;font-size:15px}
 footer.foot .fcol a{padding:0}
 footer.foot .fcol ul{margin:0}
+
+/* dark nav bar so the white logo and links are always visible */
+header.bar{background:linear-gradient(135deg,#0b1030,#1c2a7a)!important;color:#fff!important;box-shadow:0 14px 40px #0b103044!important}
+header.bar nav a,header.bar .brand{color:#fff}
+header.bar nav a:hover,header.bar nav a[aria-current]{color:#8fb4ff}
+header.bar .menu{background:#ffffff14;border-color:#ffffff55;color:#fff}
+@media(max-width:860px){header.bar nav.top{background:#0b1030!important;box-shadow:0 20px 50px #0b103066,0 0 0 1px #ffffff22!important}header.bar nav.top a{color:#fff}}
+
+/* hero image wall (tilted, scrolling columns, fades out) */
+.hwall{position:relative;height:clamp(320px,38vw,560px);margin-top:clamp(20px,3vw,40px);overflow:hidden;perspective:1300px;perspective-origin:50% 0;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 55%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 55%,transparent)}
+.hplane{position:absolute;left:-8%;right:-8%;top:0;display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(12px,1.6vw,24px);height:170%;transform-origin:50% 0;transform:rotateX(34deg) rotateZ(-2deg)}
+.hcol{overflow:hidden;height:100%}
+.hin{display:flex;flex-direction:column;animation:hcol var(--s) linear infinite}
+.hcol.up .hin{animation-direction:reverse}
+.hcol .hin{will-change:transform}
+.hcol{display:block}
+.hin img{display:block;width:100%;height:auto;border-radius:16px;margin-bottom:clamp(12px,1.6vw,24px);box-shadow:0 0 0 1px #2b4cff22,0 16px 34px #2b4cff26;aspect-ratio:auto}
+@keyframes hcol{to{transform:translateY(-100%)}}
+.hnote{margin:0;padding:0 0 18px;text-align:center;font-size:13px;color:var(--mute)}
+@media(max-width:700px){.hplane{grid-template-columns:repeat(3,1fr)}.hcol:nth-child(n+4){display:none}}
+@media(prefers-reduced-motion:reduce){.hin{animation:none}}
+
+/* second lane (apps) runs the other way */
+.lane.rev{margin-top:26px}.lane.rev .ltrack{animation-direction:reverse}
+.sc-app{width:clamp(180px,17vw,240px)}
+.sc-app img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:22px;box-shadow:0 0 0 1px var(--card-line),0 18px 40px #2b4cff1c}
+
+/* services: numbered steps with a framed preview panel (ecomposer style) */
+.sv-list{position:relative;display:grid;gap:clamp(48px,6vw,96px)}
+.sv-row{position:relative;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,4vw,64px);align-items:center;padding-left:0}
+.sv-copy{position:relative;padding-left:clamp(0px,0vw,0px)}
+.sv-num{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:14px;background:#0b0d16;color:#fff;font:700 18px var(--d);box-shadow:0 10px 24px #0b0d1630;margin-bottom:22px}
+.sv-lab{margin:0 0 10px;font:600 18px var(--d);color:#2b4cff}
+.sv-copy h3{font-size:clamp(30px,3.9vw,54px);line-height:1.04;margin-bottom:18px}
+.sv-txt{margin:0 0 20px;font-size:clamp(16px,1.4vw,19px);color:var(--mute);max-width:46ch}
+.sv-chk{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:12px}
+.sv-chk li{display:flex;gap:12px;align-items:flex-start;font-size:17px}.sv-chk svg{flex:none;color:#2b4cff;margin-top:2px}
+.sv-act{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.sv-more{font:600 16px var(--b);color:#2b4cff;cursor:pointer}.sv-more:hover{text-decoration:underline}
+.sv-panel{border-radius:26px;background:#fff;box-shadow:0 0 0 1px var(--card-line),0 30px 70px #2b4cff1c;overflow:hidden;min-width:0}
+.sv-top{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--card-line);font-size:15px}
+.sv-logo{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#0b0d16;color:#fff;font-size:14px}
+.sv-tabs{margin-left:auto;display:flex;padding:3px;border-radius:10px;background:#eef2ff;font-size:13px}.sv-tabs i{font-style:normal;padding:5px 12px;border-radius:8px;color:var(--mute)}.sv-tabs i.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 4px #0b0d1622}
+.sv-search{padding:6px 12px;border-radius:99px;box-shadow:0 0 0 1px var(--card-line);font-size:13px;color:var(--mute)}
+.sv-body{display:grid;grid-template-columns:150px minmax(0,1fr)}
+.sv-body aside{padding:18px 14px;border-right:1px solid var(--card-line);font-size:14px}
+.sv-body h5{margin:0 0 10px;font:600 12px var(--b);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.sv-body ul{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:4px}
+.sv-body li{padding:8px 10px;border-radius:9px;color:var(--mute)}.sv-body li.on{background:#f1f4fb;color:var(--ink);font-weight:600}
+.sv-chips{display:flex;flex-wrap:wrap;gap:6px}.sv-chips span{padding:4px 10px;border-radius:99px;box-shadow:0 0 0 1px var(--card-line);font-size:12.5px;color:var(--mute)}
+.sv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:18px}
+.sv-grid figure{margin:0;min-width:0}
+.sv-grid img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:12px;box-shadow:0 0 0 1px var(--card-line);transition:translate .25s,box-shadow .25s}
+.sv-grid figure:hover img{translate:0 -4px;box-shadow:0 0 0 2px #2b4cff,0 14px 28px #2b4cff30}
+.sv-grid figcaption{display:flex;justify-content:space-between;gap:6px;align-items:baseline;padding-top:8px;font-size:13px}
+.sv-grid figcaption b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sv-grid figcaption em{font-style:normal;font-size:10.5px;letter-spacing:.06em;color:var(--mute);background:#f1f4fb;padding:2px 7px;border-radius:6px;flex:none}
+@media(max-width:980px){.sv-row{grid-template-columns:1fr}}
+@media(max-width:620px){.sv-body{grid-template-columns:1fr}.sv-body aside{display:none}.sv-grid{grid-template-columns:repeat(2,1fr)}.sv-search{display:none}}
+
+/* the site's scroll script adds .alt to alternate sections, which outlines spans; neutralise inside new sections */
+.alt .sv-list span,.alt .showc span,.alt .ncta span{-webkit-text-stroke:0;color:inherit}
+.alt .sv-list .sv-num{color:#fff}
+.alt .sv-list .sv-chips span,.alt .sv-list .sv-search{color:var(--mute)}
+.alt .sv-list .sv-lab,.alt .sv-list .sv-more{color:#2b4cff}
+.alt .sc-panel figcaption span{color:var(--mute)}
+.alt .sc-panel .pl{color:#2b4cff}

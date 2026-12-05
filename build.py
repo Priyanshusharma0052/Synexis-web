@@ -38,7 +38,8 @@ def cta(r): return f'<div class="flow"><div>{h2("Have a project in mind?")}<a cl
 def hero(title,intro): return f'<div class="wrap page-hero"><h1 class="split">{e(title)}</h1><p class="rv">{e(intro)}</p></div>'
 
 def home(r):
-    return home_hero(r)+services5(r)+reels_section(r)
+    hero=home_hero(r);hero=hero[:hero.rindex('</div>')]+hero_strip(r)+'</div>'
+    return hero+stats()+services5(r)+reels_section(r)+features(r)+audiences(r)+why_grid()+toolbelt(r)+sec('Questions',faqs(FAQ))+final_cta(r)
 
 def about(r):
     return hero('About Synexis','A digital marketing and web development agency based in Dehradun, serving businesses across Uttarakhand and India.')+\

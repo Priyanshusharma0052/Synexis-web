@@ -9,12 +9,15 @@ APPS=[('a-orders','Order tracker','Delivery app'),('a-clinic','Clinic booking','
 REELS=[('r-launch','Your website is live','Launch reel'),('r-seo','Found on page one','SEO reel'),('r-ads','Ads that pay back','Ads reel'),('r-social','Content that gets shared','Social reel')]
 
 def hero_strip(r):
-    ims=[x[0] for x in WEBS[:3]]+[x[0] for x in APPS[:2]]+[x[0] for x in REELS[:2]]+[WEBS[3][0],WEBS[4][0]]
-    one=''.join(f'<img src="{IMG(r,n)}" alt="" loading="lazy" decoding="async" width="300" height="200">' for n in ims)
-    return f'<div class="hstrip" aria-label="Concept designs: websites, apps and reels"><div class="htrack">{one}{one}</div><p class="hnote">Concept designs by Synexis. Brands shown are made up.</p></div>'
+    cols=[['w-clinic','a-orders','r-launch','w-shop'],['r-seo','w-stay','a-fleet','w-logi'],['w-food','a-clinic','r-ads','w-edu'],['a-fit','w-shop','r-social','w-clinic'],['w-logi','r-launch','a-orders','w-stay'],['a-clinic','w-edu','r-seo','w-food']]
+    out=''
+    for i,c in enumerate(cols):
+        one=''.join(f'<img src="{IMG(r,n)}" alt="" loading="lazy" decoding="async" width="300" height="200">' for n in c)
+        out+=f'<div class="hcol{" up" if i%2 else ""}" style="--s:{46+i*5}s"><div class="hin">{one}</div><div class="hin" aria-hidden="true">{one}</div></div>'
+    return f'<div class="hwall" aria-label="Concept designs: websites, apps and reels"><div class="hplane">{out}</div></div><p class="hnote">Concept designs by Synexis. Brands shown are made up.</p>'
 
 def stats():
-    items=[('9','services under one roof'),('8','industries we work with'),('4','channels: web, search, social, ads'),('1','team, from idea to launch')]
+    items=[('5','core services under one roof'),('8','industries we work with'),('4','channels: web, search, social, ads'),('1','team, from idea to launch')]
     return '<section class="wrap nstats"><ul>'+''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a,b in items)+'</ul></section>'
 
 FEATS=[
