@@ -43,7 +43,7 @@ def _copy(r, i, n, pk):
     checks = ''.join(f'<li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{e(p)}</span></li>' for p in pts)
     return (f'<span class="ss-num">0{i+1}</span><p class="ss-lab">{lab}</p><h3>{e(h)}</h3><p class="ss-txt">{e(txt)}</p><ul class="ss-chk">{checks}</ul>'
             f'<div class="ss-act"><a class="btn solid" href="{r}contact-us/?service={quote(n)}">Start enquiry <span aria-hidden="true">→</span></a>'
-            f'<a class="ss-more" href="{r}contact-us/?service={quote(n)}"{dc(pk, False)}>What is included <span aria-hidden="true">→</span></a></div>')
+            f'<a class="ss-more" href="{r}contact-us/?service={quote(n)}"{dc(pk, False)}>Know more <span aria-hidden="true">→</span></a></div>')
 
 def services5(r):
     stick = ''.join(f'<div class="ss-copy{" on" if i == 0 else ""}" data-i="{i}">{_copy(r, i, n, pk)}</div>' for i, (k, n, pk, d) in enumerate(SERVICES5))
@@ -134,7 +134,8 @@ def footer(r):
  <div class="fcol"><h4>Contact</h4><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="tel:{PHONES[0][0]}">{PHONES[0][1]}</a></li><li><a href="tel:{PHONES[1][0]}">{PHONES[1][1]}</a></li><li><a href="{r}contact-us/">Book a free call</a></li></ul></div>
 </div>
 <div class="flegal"><span>Synexis · Web &amp; Digital Marketing Studio · ©2026 · Dehradun / India</span><a href="{r}sitemap.xml">Sitemap</a><a class="ftop" href="#">Back to top <i aria-hidden="true">↑</i></a></div>
-</div></footer>'''
+</div>
+<div class="fword" role="img" aria-label="Synexis"><canvas aria-hidden="true"></canvas><span aria-hidden="true">synexis</span></div></footer>'''
 
 
 TICK = [("Web development", "Building"), ("SEO", "Running"), ("Social media", "Scheduled"), ("Google Ads", "Optimising"), ("App development", "In review"), ("Reels", "Rendering"), ("Reports", "Sent")]

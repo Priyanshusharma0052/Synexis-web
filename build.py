@@ -84,7 +84,7 @@ LOADER='<div class="loader" aria-hidden="true">'+''.join(f'<div class="half {c}"
 def layout(path,r,body,title,desc,extra):
     nav=''.join(f'<a href="{r}{h}"{" aria-current=page" if h==path else ""}>{t}</a>' for t,h in NAV)
     soc=''.join(f'<a href="{u}" target="_blank" rel="noopener">{t}</a>' for t,u in SOCIAL)
-    js=''.join(f'<script src="{r}assets/js/{s}.js"></script>\n' for s in extra+['art','motion','scroll','data','dialogs'])
+    js=''.join(f'<script src="{r}assets/js/{s}.js"></script>\n' for s in extra+['art','motion','scroll','data','dialogs','footerdots'])
     return f'''<!doctype html>
 <html lang="en">
 <head>

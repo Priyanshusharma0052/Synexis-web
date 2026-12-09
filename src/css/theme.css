@@ -93,7 +93,7 @@ footer{background:#fff;color:var(--ink);border-top:1px solid var(--card-line)}
 .page-hero p{margin-top:.4em}
 
 /* ===== calmer motion ===== */
-.cur{display:none!important}
+body>.cur,.cur.big{display:none!important}
 .split{opacity:1;transform:none;transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.15,1)}
 .split.wait{opacity:0;transform:translateY(22px)}
 .tile,.box{transform:none!important}

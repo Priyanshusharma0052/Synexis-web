@@ -244,3 +244,53 @@ def dc(title, role=True):
         MISSING.add(title); return ''
     extra = ' role="button" tabindex="0" aria-haspopup="dialog"' if role else ' aria-haspopup="dialog"'
     return f' data-card="{_e(k)}"{extra}'
+
+
+# ---- Extra detail for the service pop-ups ("Know more") ----------------------
+# Shown below the short points: what you get, how we work, tools, timing, common questions.
+# Answers reuse the FAQ on the site (content.py), so check any new line before going live.
+from content import FAQ as _FAQ, TOOLS as _TOOLS
+_f = lambda i: _FAQ[i]
+_WEBT = 'A standard business website typically takes 2 to 4 weeks. Custom applications and ecommerce platforms can take 6 to 12 weeks or more.'
+_SEOT = 'SEO typically takes 3 to 6 months to show results. Paid advertising and social media can produce faster returns.'
+
+def M(title, get, steps, tools, faq, time=''):
+    DETAILS[title.lower()]['more'] = dict(get=get, steps=steps, tools=tools, faq=[list(x) for x in faq], time=time)
+
+M('Web Development',
+  ['A responsive website designed around your visitors', 'Clean code, proper meta tags and page speed optimisation', 'SSL certificate and secure coding practices', 'The finished website, including its content, design and code, is yours', 'Optional maintenance, hosting and support after launch'],
+  [('Understand', 'We learn about your business, your customers and your goals, and review your current site if you have one.'), ('Design', 'UI and UX layouts planned for phones first, shown to you before any development starts.'), ('Develop', 'Frontend and backend development, with speed, search basics and security built in.'), ('Launch and support', 'Go live, then updates, monitoring, security audits and uptime tracking if you want them.')],
+  ['HTML', 'WordPress', 'Shopify', 'Python', 'Photoshop'], [_f(2), _f(1), _f(9), _f(8)], _WEBT)
+M('Digital Marketing',
+  ['One plan that connects search, social, paid and content to your goal', 'Local SEO, including Google Business Profile optimisation', 'Google Ads with performance tracking', 'Regular reports on traffic, rankings, leads, conversions and ROI', 'Packages customised to your business and budget'],
+  [('Audit', 'We look at your website, your search presence and your competitors.'), ('Plan', 'Channels, budget and targets agreed with you before spending starts.'), ('Run', 'Campaigns, content and optimisation, week by week.'), ('Report', 'Plain-language reports on what is working and what happens next.')],
+  ['Google Ads', 'Meta', 'Ahrefs', 'Photoshop'], [_f(0), _f(3), _f(4), _f(7)], _SEOT)
+M('Social Media Marketing',
+  ['A posting plan shaped around your brand and your audience', 'Posts, graphics and campaign visuals designed to stand out', 'Campaigns built to start conversations, not only to collect views', 'Paid social to reach new audiences', 'Reports on reach, engagement and website traffic'],
+  [('Strategy', 'We pick the platforms and themes that fit your audience and your offers.'), ('Create', 'Posts, graphics and campaign visuals made to match your brand.'), ('Post', 'Content goes out on a steady plan, with campaigns when you have something to promote.'), ('Review', 'We check what worked and adjust the plan.')],
+  ['Meta', 'Photoshop'], [_f(6), _f(3), _f(7)], 'Social media can produce faster returns than SEO.')
+M('SEO Services',
+  ['Keyword and competitor research', 'On-page work: meta tags, content structure and page speed', 'Local SEO and Google Business Profile optimisation', 'Content that answers what customers search for', 'Ranking and traffic reports'],
+  [('Research', 'Keywords, competitors and what is holding your site back.'), ('Fix', 'On-page and technical improvements, in order of impact.'), ('Publish', 'Useful pages and articles that answer real searches.'), ('Track', 'Traffic and rankings reported regularly, so progress is visible.')],
+  ['Ahrefs', 'WordPress', 'HTML'], [_f(5), _f(3), _f(4)], _SEOT)
+M('Paid Marketing',
+  ['Campaign planning around your goal and budget', 'Ad copy and creatives made for the platform they run on', 'Conversion tracking, so you see which clicks become enquiries', 'Ongoing optimisation of keywords, audiences and spend', 'Reports on clicks, leads and ROI'],
+  [('Goal', 'We agree the goal, the audience and the budget.'), ('Launch', 'Campaigns go live with conversion tracking in place.'), ('Optimise', 'Results are reviewed and spend moves to what works.'), ('Report', 'Clear numbers on what each campaign returned.')],
+  ['Google Ads', 'Meta'], [_f(3), _f(4), _f(7)], 'Paid advertising can produce faster returns than SEO.')
+M('Ecommerce Development',
+  ['A mobile-friendly storefront with clear product pages', 'Cart and checkout built to be short and easy', 'Stores on platforms such as Shopify and WordPress', 'Search-friendly product pages', 'Secure setup with SSL'],
+  [('Plan', 'Your catalogue, categories and how customers will browse.'), ('Design', 'Store layouts planned for phones first.'), ('Build', 'Product pages, cart and checkout, connected and tested.'), ('Launch and support', 'Go live, then updates and help as your catalogue grows.')],
+  ['Shopify', 'WordPress', 'HTML'], [_f(2), _f(9), _f(8)], 'Ecommerce platforms can take 6 to 12 weeks or more.')
+M('Graphic Designing',
+  ['Branding visuals that carry a consistent look', 'Social media creatives', 'Infographics and presentation visuals', 'Marketing material that matches your website', 'Files delivered ready to use'],
+  [('Brief', 'We learn about your brand, your audience and where the designs will be used.'), ('Concepts', 'First ideas shown to you early.'), ('Refine', 'We adjust the design with your feedback.'), ('Deliver', 'Final files, ready to use.')],
+  ['Photoshop'], [('Can you design for my social media?', 'Yes. Social media creatives are part of our graphic design work, and we can match them to your campaigns.'), _f(7)])
+M('Application Development',
+  ['Planning of your idea and requirements', 'UI and UX design for screens people find easy to use', 'Development for mobile and web', 'Testing before launch', 'Support and updates afterwards'],
+  [('Scope', 'We agree what the app must do and who will use it.'), ('Design', 'Screens and user journeys, shared with you before building.'), ('Build', 'Development for mobile and web, tested along the way.'), ('Support', 'Launch, then updates and fixes.')],
+  ['Python', 'HTML'], [('Do you build for mobile and web?', 'Yes. We build mobile and web applications, from first concept and design through launch and ongoing support.'), _f(2), _f(7)], 'Custom applications can take 6 to 12 weeks or more.')
+M('Lead Generation',
+  ['Landing pages and enquiry forms built to convert', 'Search, social and paid campaigns aimed at your audience', 'Follow-up ideas to nurture interest', 'Tracking of where enquiries come from', 'Reports on leads and conversions'],
+  [('Target', 'Who you want to reach and what they need.'), ('Attract', 'Search, social and paid campaigns that bring the right people.'), ('Capture', 'Pages and forms that make getting in touch easy.'), ('Follow up', 'Tracking and reports show which sources bring enquiries.')],
+  ['Google Ads', 'Meta', 'Ahrefs'], [_f(4), _f(7)])
+assert all(set(d['more']['tools']) <= set(_TOOLS) for d in DETAILS.values() if 'more' in d)

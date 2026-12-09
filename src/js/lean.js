@@ -51,7 +51,7 @@ if(list){
   const r=list.getBoundingClientRect(),mid=innerHeight*.5;
   list.style.setProperty('--p',Math.max(0,Math.min(1,(mid-r.top)/r.height)).toFixed(3));
   let cur=-1;items.forEach((it,k)=>{const b=it.getBoundingClientRect(),c=b.top+b.height/2;it.classList.toggle('done',c<mid+40);if(b.top<mid&&b.bottom>mid)cur=k});
-  items.forEach((it,k)=>it.classList.toggle('cur',k===cur));
+  items.forEach((it,k)=>it.classList.toggle('is-cur',k===cur));
  };
  addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd);upd();
 }

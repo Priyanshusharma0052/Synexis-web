@@ -15,6 +15,14 @@ document.body.appendChild(dlg);
 const body=dlg.querySelector('#dlgB'),scroller=body;
 let current=null;
 
+const tick='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function moreView(m){
+ if(!m)return '';
+ return `<h3 class="dlg-h">What you get</h3><ul class="dlg-get">${m.get.map(x=>`<li>${tick}<span>${esc(x)}</span></li>`).join('')}</ul>
+ <h3 class="dlg-h">How we work</h3><ol class="dlg-steps">${m.steps.map(([a,b],i)=>`<li><b>${i+1}</b><div><h4>${esc(a)}</h4><p>${esc(b)}</p></div></li>`).join('')}</ol>
+ ${m.time?`<p class="dlg-fit"><b>Typical timing</b> ${esc(m.time)}</p>`:''}
+ <h3 class="dlg-h">Tools we use</h3><ul class="dlg-chips">${m.tools.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+ <h3 class="dlg-h">Common questions</h3>${m.faq.map(([q,a])=>`<details class="dlg-q"><summary>${esc(q.trim())}</summary><p>${esc(a)}</p></details>`).join('')}`}
 const points=list=>`<ul class="dlg-pts">${list.map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ul>`;
 
 function cardView(key,fromAbout){
@@ -25,6 +33,7 @@ function cardView(key,fromAbout){
  ${pic?`<div class="dlg-ph"><img src="${pic}" alt=""></div>`:''}
  <p class="dlg-k">${esc(c.kind)}</p><h2 id="dlgT">${esc(c.title)}</h2><p class="dlg-lead">${esc(c.lead)}</p>
  ${points(c.pts)}
+ ${moreView(c.more)}
  ${c.fit?`<p class="dlg-fit"><b>Good for</b> ${esc(c.fit)}</p>`:''}
  <div class="dlg-act"><a class="btn" href="${href}">${c.svc?'Discuss this with us':'Talk to us'} <span aria-hidden="true">→</span></a>${c.page?`<a class="btn ghost" href="${R}${c.page[0]}">${esc(c.page[1])}</a>`:''}</div>`;
 }
