@@ -6,7 +6,7 @@ from urllib.parse import quote
 from content import *
 from details import DETAILS, ABOUT, dc, MISSING
 from new_sections import hero_strip,stats,features,showcase,service_grid,audiences,why_grid,final_cta
-from lean_sections import services5, reels_section, video_hero, footer as lean_footer
+from lean_sections import services5, reels_section, video_hero, ticker, footer as lean_footer
 from home_sections import home_hero, concepts, compare, playground, healthcheck, bento, JOURNEY, phone_story, toolbelt, showreel
 ROOT=pathlib.Path(__file__).parent; OUT=ROOT/'dist'
 def svc_img(k):
@@ -38,7 +38,7 @@ def cta(r): return f'<div class="flow"><div>{h2("Have a project in mind?")}<a cl
 def hero(title,intro): return f'<div class="wrap page-hero"><h1 class="split">{e(title)}</h1><p class="rv">{e(intro)}</p></div>'
 
 def home(r):
-    return video_hero(r)+hero_strip(r)+stats()+services5(r)+reels_section(r)+toolbelt(r)
+    return video_hero(r)+hero_strip(r)+ticker()+stats()+services5(r)+reels_section(r)+toolbelt(r)
 
 def about(r):
     return hero('About Synexis','A digital marketing and web development agency based in Dehradun, serving businesses across Uttarakhand and India.')+\

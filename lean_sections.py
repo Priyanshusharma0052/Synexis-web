@@ -50,31 +50,27 @@ def services5(r):
     dots = ''.join(f'<button type="button" data-go="{i}" aria-label="Go to {e(n)}"{" class=on" if i == 0 else ""}><i></i></button>' for i, (k, n, pk, d) in enumerate(SERVICES5))
     panels = ''
     for i, (k, n, pk, d) in enumerate(SERVICES5):
-        items, steps = DETAIL[n][4], DETAIL[n][5]
-        cards = ''.join(f'<li><b>{j+1}</b><div><h4>{e(a)}</h4><p>{e(b)}</p></div></li>' for j, (a, b) in enumerate(items))
-        st = ''.join(f'<span>{e(s)}</span>' for s in steps)
+        lab, h, txt, pts, items, steps = DETAIL[n]
+        runin = ' '.join(f'<b>{e(a)}.</b> {e(b)}' for a, b in items)
+        flow = ' → '.join(e(s) for s in steps)
         panels += (f'<article class="ss-item" id="svc-{i}" data-i="{i}"><div class="ss-mc">{_copy(r, i, n, pk)}</div>'
-                   f'<div class="ss-panel"><div class="ss-hd"><img src="{r}assets/img/services/{k}.webp" alt="" width="1200" height="660" loading="lazy" decoding="async">'
-                   f'<div><b class="ss-logo">S</b><span class="ss-t">{e(n)}</span><span class="ss-tag">What you get</span></div></div>'
-                   f'<ul class="ss-cards">{cards}</ul><div class="ss-flow"><em>How we work</em>{st}</div></div></article>')
+                   f'<div class="ss-prose"><p class="ss-kick"><span>0{i+1}</span> {e(lab)}</p><h3 class="ss-svc">{e(n)}</h3>'
+                   f'<p>{e(txt)}</p><p class="ss-runin">{runin}</p><p class="ss-how"><em>How we work</em> {flow}</p></div></article>')
     return (f'<section class="wrap" id="services"><div class="head cen"><p class="eyebrow">What we do</p>'
             f'<h2 class="split">Services built to grow your business</h2>'
-            f'<p>Five services, one team. Scroll to see what each one includes.</p></div>'
+            f'<p>Five services, one team. Scroll to read what each one includes.</p></div>'
             f'<div class="ss"><aside class="ss-stick" aria-live="polite"><div class="ss-rail"><div class="ss-copies">{stick}</div><div class="ss-dots">{dots}</div></div></aside>'
             f'<div class="ss-list">{panels}</div></div></section>')
 
 import pathlib
 _ROOT = pathlib.Path(__file__).resolve().parent
-# Free stock clips from Mixkit (graphics only, no people). tools/fetch_hero_videos.py saves them to src/video/hero/ so the site hosts them itself.
-HERO_SLIDES = [("h1", "Marketing that gets you found and brings in leads", "https://assets.mixkit.co/videos/5396/5396-720.mp4"),
-               ("h2", "Data you can read in two minutes", "https://assets.mixkit.co/videos/5437/5437-720.mp4"),
-               ("h3", "Growth you can measure, month after month", "https://assets.mixkit.co/videos/5424/5424-720.mp4")]
+# Three simple looping background videos made by tools/make_hero_videos.py (saved in src/video/hero/)
+HERO_SLIDES = [("h1", "Websites and apps built around your customers"), ("h2", "Marketing that gets you found"), ("h3", "Growth you can measure, month after month")]
 
 def video_hero(r):
-    src = lambda k, u: f'{r}assets/video/hero/{k}.mp4' if (_ROOT / 'src/video/hero' / f'{k}.mp4').exists() else u
-    vids = ''.join(f'<video class="vh-v{" on" if i == 0 else ""}" muted playsinline preload="{"auto" if i == 0 else "none"}" data-src="{src(k, u)}" aria-hidden="true" tabindex="-1"></video>' for i, (k, c, u) in enumerate(HERO_SLIDES))
-    dots = ''.join(f'<button type="button" data-v="{i}" aria-label="Show video {i+1}: {e(c)}"{" aria-current=true" if i == 0 else ""}><i></i></button>' for i, (k, c, u) in enumerate(HERO_SLIDES))
-    caps = ''.join(f'<span{" class=on" if i == 0 else ""}>{e(c)}</span>' for i, (k, c, u) in enumerate(HERO_SLIDES))
+    vids = ''.join(f'<video class="vh-v{" on" if i == 0 else ""}" muted playsinline preload="{"auto" if i == 0 else "none"}" poster="{r}assets/video/hero/{k}.jpg" data-src="{r}assets/video/hero/{k}.mp4" aria-hidden="true" tabindex="-1"></video>' for i, (k, c) in enumerate(HERO_SLIDES))
+    dots = ''.join(f'<button type="button" data-v="{i}" aria-label="Show video {i+1}: {e(c)}"{" aria-current=true" if i == 0 else ""}><i></i></button>' for i, (k, c) in enumerate(HERO_SLIDES))
+    caps = ''.join(f'<span{" class=on" if i == 0 else ""}>{e(c)}</span>' for i, (k, c) in enumerate(HERO_SLIDES))
     return f'''<section class="vhero" id="xhero" aria-label="Introduction"><div class="vh-vids">{vids}</div><div class="vh-shade"></div>
 <div class="wrap vh-in"><p class="kick" data-rise><b aria-hidden="true">✦</b> Web development &amp; digital marketing agency in Dehradun</p>
 <h1 class="words" aria-label="We help your business get chosen, get found and win leads.">{words("We help your business get chosen, get found and win leads.")}</h1>
@@ -132,11 +128,17 @@ def footer(r):
 <footer class="foot"><div class="wrap"><div class="fline" aria-hidden="true"></div>
 <div class="fgrid">
  <div class="fbrand"><a class="brand" href="{r or './'}" aria-label="Synexis Technologies home"><img src="{r}assets/img/logo.webp" data-remote="{LOGO}" alt="Synexis Technologies"></a>
-  <p>Synexis · Web and Digital Marketing Studio</p><p class="fsmall">©2026 · Dehradun, India</p></div>
+  </div>
  <nav class="fcol" aria-label="Studio"><h4>Studio</h4><ul>{studio}</ul></nav>
- <nav class="fcol" aria-label="Services"><h4>Services</h4><ul>{svc}</ul></nav>
  <nav class="fcol" aria-label="Connect"><h4>Connect</h4><ul>{soc}</ul></nav>
- <div class="fcol"><h4>Contact</h4><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="tel:{PHONES[0][0]}">{PHONES[0][1]}</a></li><li><a href="tel:{PHONES[1][0]}">{PHONES[1][1]}</a></li><li><a href="{r}contact-us/">Book a free call</a></li><li><a href="{MAP}" target="_blank" rel="noopener">Doon IT Park, Dehradun<i aria-hidden="true">↗</i></a></li></ul></div>
+ <div class="fcol"><h4>Contact</h4><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="tel:{PHONES[0][0]}">{PHONES[0][1]}</a></li><li><a href="tel:{PHONES[1][0]}">{PHONES[1][1]}</a></li><li><a href="{r}contact-us/">Book a free call</a></li></ul></div>
 </div>
-<div class="flegal"><a href="{r}sitemap.xml">Sitemap</a><a class="ftop" href="#">Back to top <i aria-hidden="true">↑</i></a></div>
+<div class="flegal"><span>Synexis · Web &amp; Digital Marketing Studio · ©2026 · Dehradun / India</span><a href="{r}sitemap.xml">Sitemap</a><a class="ftop" href="#">Back to top <i aria-hidden="true">↑</i></a></div>
 </div></footer>'''
+
+
+TICK = [("Web development", "Building"), ("SEO", "Running"), ("Social media", "Scheduled"), ("Google Ads", "Optimising"), ("App development", "In review"), ("Reels", "Rendering"), ("Reports", "Sent")]
+
+def ticker():
+    one = ''.join(f'<span class="tk"><i aria-hidden="true"></i><b>{e(a)}</b> {e(b)}</span>' for a, b in TICK)
+    return f'<div class="tick" aria-hidden="true"><div class="tick-track">{one}{one}{one}</div></div>'

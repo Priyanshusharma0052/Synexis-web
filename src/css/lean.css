@@ -133,6 +133,7 @@ header.bar .menu{background:#ffffff14;border-color:#ffffff55;color:#fff}
 .vh-in .sub,.vh-in .row,.vh-in .xtrust{text-align:left;margin-left:0;margin-right:auto;justify-content:flex-start}
 .vh-in .sub{max-width:44ch}
 .vh-in .xtrust{display:flex;margin-top:0;padding:0}
+
 /* ---------- scroll reveal, word reveal, line drawing ---------- */
 .js [data-rise]{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .js [data-rise].in{opacity:1;transform:none}
@@ -196,3 +197,39 @@ footer.foot i{font-style:normal;display:inline-block;margin-left:5px;transition:
 .alt footer.foot span,.alt .fcta2 span{-webkit-text-stroke:0;color:inherit}
 @media(max-width:980px){.ss-list{padding-left:0}.ss-list::before,.ss-list::after,.ss-item::before{display:none}.ss-cards li{opacity:1;transform:none}}
 @media(max-width:980px){.ss{grid-template-columns:1fr}.ss-stick{display:none}.ss-list{order:0}.ss-panel{box-shadow:0 0 0 1px var(--card-line),0 20px 50px #2b4cff1c!important;translate:none!important}}
+
+/* status ticker line */
+.tick{overflow:hidden;border-block:1px solid var(--card-line);background:#fff;padding-block:14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.tick-track{display:flex;gap:14px;width:max-content;animation:tk 40s linear infinite}
+@keyframes tk{to{transform:translateX(-33.333%)}}
+.tk{display:inline-flex;align-items:center;gap:10px;padding:9px 18px;border-radius:99px;background:#f4f7ff;box-shadow:0 0 0 1px var(--card-line);font-size:15px;white-space:nowrap;color:var(--mute)}
+.tk b{color:var(--ink);font-weight:600}
+.tk i{width:9px;height:9px;border-radius:50%;background:#2bbf8a;box-shadow:0 0 0 0 #2bbf8a88;animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px #2bbf8a00}100%{box-shadow:0 0 0 0 #2bbf8a00}}
+.alt .tick span,.alt .tick b{-webkit-text-stroke:0;color:inherit}.alt .tick .tk b{color:var(--ink)}
+
+/* cards: cursor spotlight + 3D tilt */
+.ss-cards li,.sc-panel .vid,.sc-web img,.sc-app img{position:relative}
+.ss-cards li::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(180px circle at var(--mx,50%) var(--my,50%),#2b4cff22,transparent 70%)}
+.ss-cards li:hover::after{opacity:1}
+.ss-panel{transform-style:preserve-3d;transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out,box-shadow .35s,translate .35s}
+.foot .flegal span{margin-right:auto;color:#8e9ac8}
+@media(max-width:560px){.foot .flegal span{width:100%}}
+@media(prefers-reduced-motion:reduce){.tick-track,.tk i{animation:none}.ss-panel{transform:none}}
+.fgrid{grid-template-columns:1.4fr repeat(3,1fr)}
+@media(max-width:980px){.fgrid{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}}
+
+/* services: prose on the scrolling left side */
+.ss-item{min-height:62svh;align-items:center}
+.ss-prose{max-width:62ch}
+.ss-kick{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:600 15px var(--d);letter-spacing:.06em;text-transform:uppercase;color:#2b4cff}
+.ss-kick span{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:10px;background:#0b0d16;color:#fff;font-size:14px;letter-spacing:0}
+.ss h3.ss-svc{font-size:clamp(30px,3.4vw,48px);line-height:1.04;margin:0 0 18px;transition:color .4s}
+.ss-item.cur .ss-svc{color:#2b4cff}
+.ss-prose p{margin:0 0 16px;font-size:clamp(16px,1.3vw,18px);line-height:1.65;color:var(--mute)}
+.ss-prose .ss-runin b{color:var(--ink);font-weight:600}
+.ss-how{padding-top:6px;font-size:15px!important}
+.ss-how em{font-style:normal;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-right:8px;color:var(--ink)}
+.alt .ss .ss-kick span{color:#fff}.alt .ss .ss-kick{color:#2b4cff}
+@media(max-width:980px){.ss-item{min-height:0}.ss-mc{margin-bottom:0}.ss-prose{padding:0}}
+@media(max-width:980px){.ss-prose{order:1}.ss-mc{order:2;padding:20px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px var(--card-line)}.ss-mc .ss-num{display:none}.ss-mc .ss-lab{margin-top:0}}

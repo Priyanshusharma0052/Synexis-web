@@ -58,4 +58,10 @@ if(list){
 
 /* ---- back to top ---- */
 $$('.ftop').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:calm?'auto':'smooth'})}));
+
+/* ---- card spotlight and tilt that follow the cursor ---- */
+if(matchMedia('(pointer:fine)').matches&&!calm){
+ $$('.ss-cards li').forEach(li=>li.addEventListener('pointermove',e=>{const r=li.getBoundingClientRect();li.style.setProperty('--mx',(e.clientX-r.left)+'px');li.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+ $$('.ss-panel').forEach(p=>{p.addEventListener('pointermove',e=>{const r=p.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;p.style.setProperty('--ry',(x*5).toFixed(2)+'deg');p.style.setProperty('--rx',(-y*5).toFixed(2)+'deg')});p.addEventListener('pointerleave',()=>{p.style.setProperty('--ry','0deg');p.style.setProperty('--rx','0deg')})});
+}
 })();
