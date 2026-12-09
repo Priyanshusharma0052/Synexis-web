@@ -63,19 +63,28 @@ def services5(r):
             f'<div class="ss"><aside class="ss-stick" aria-live="polite"><div class="ss-rail"><div class="ss-copies">{stick}</div><div class="ss-dots">{dots}</div></div></aside>'
             f'<div class="ss-list">{panels}</div></div></section>')
 
-HERO_SLIDES = [("h1", "Websites that win trust and turn visitors into enquiries"), ("h2", "Marketing that gets you found and brings in leads"), ("h3", "Apps your customers actually use")]
+import pathlib
+_ROOT = pathlib.Path(__file__).resolve().parent
+# Free stock clips from Mixkit (graphics only, no people). tools/fetch_hero_videos.py saves them to src/video/hero/ so the site hosts them itself.
+HERO_SLIDES = [("h1", "Marketing that gets you found and brings in leads", "https://assets.mixkit.co/videos/5396/5396-720.mp4"),
+               ("h2", "Data you can read in two minutes", "https://assets.mixkit.co/videos/5437/5437-720.mp4"),
+               ("h3", "Growth you can measure, month after month", "https://assets.mixkit.co/videos/5424/5424-720.mp4")]
 
 def video_hero(r):
-    vids = ''.join(f'<video class="vh-v{" on" if i == 0 else ""}" muted playsinline preload="{"auto" if i == 0 else "none"}" poster="{r}assets/video/hero/{k}.jpg" data-src="{r}assets/video/hero/{k}.mp4" aria-hidden="true" tabindex="-1"></video>' for i, (k, c) in enumerate(HERO_SLIDES))
-    dots = ''.join(f'<button type="button" data-v="{i}" aria-label="Show video {i+1}: {e(c)}"{" aria-current=true" if i == 0 else ""}><i></i></button>' for i, (k, c) in enumerate(HERO_SLIDES))
-    caps = ''.join(f'<span{" class=on" if i == 0 else ""}>{e(c)}</span>' for i, (k, c) in enumerate(HERO_SLIDES))
+    src = lambda k, u: f'{r}assets/video/hero/{k}.mp4' if (_ROOT / 'src/video/hero' / f'{k}.mp4').exists() else u
+    vids = ''.join(f'<video class="vh-v{" on" if i == 0 else ""}" muted playsinline preload="{"auto" if i == 0 else "none"}" data-src="{src(k, u)}" aria-hidden="true" tabindex="-1"></video>' for i, (k, c, u) in enumerate(HERO_SLIDES))
+    dots = ''.join(f'<button type="button" data-v="{i}" aria-label="Show video {i+1}: {e(c)}"{" aria-current=true" if i == 0 else ""}><i></i></button>' for i, (k, c, u) in enumerate(HERO_SLIDES))
+    caps = ''.join(f'<span{" class=on" if i == 0 else ""}>{e(c)}</span>' for i, (k, c, u) in enumerate(HERO_SLIDES))
     return f'''<section class="vhero" id="xhero" aria-label="Introduction"><div class="vh-vids">{vids}</div><div class="vh-shade"></div>
-<div class="wrap vh-in"><p class="kick"><b aria-hidden="true">✦</b> Web development &amp; digital marketing agency in Dehradun</p>
-<h1>We help your business get chosen, get found and win leads.</h1>
-<p class="sub">Driving business success through our web and digital solutions.</p>
-<div class="row"><a class="btn solid" href="{r}contact-us/">Start your project <span aria-hidden="true">→</span></a><a class="btn glass" href="#work">See our work</a></div>
-<ul class="xtrust"><li>Mobile-friendly websites</li><li>SEO and Google Ads</li><li>Clear reporting</li></ul></div>
+<div class="wrap vh-in"><p class="kick" data-rise><b aria-hidden="true">✦</b> Web development &amp; digital marketing agency in Dehradun</p>
+<h1 class="words" aria-label="We help your business get chosen, get found and win leads.">{words("We help your business get chosen, get found and win leads.")}</h1>
+<p class="sub" data-rise>Driving business success through our web and digital solutions.</p>
+<div class="row" data-rise><a class="btn solid" href="{r}contact-us/">Start your project <span aria-hidden="true">→</span></a><a class="btn glass" href="#work">See our work</a></div>
+<ul class="xtrust" data-rise><li>Mobile-friendly websites</li><li>SEO and Google Ads</li><li>Clear reporting</li></ul></div>
 <div class="wrap vh-ctl"><button type="button" class="vh-arrow" data-dir="-1" aria-label="Previous video">←</button><div class="vh-dots">{dots}</div><button type="button" class="vh-arrow" data-dir="1" aria-label="Next video">→</button><p class="vh-cap">{caps}</p></div></section>'''
+
+def words(s):
+    return ''.join(f'<span class="w" aria-hidden="true"><span style="--i:{i}">{e(w)}</span></span> ' for i, w in enumerate(s.split()))
 
 def _reel(r, n, t, c):
     return (f'<figure class="sc-reel"><div class="vid"><img src="{IMG(r,n)}" alt="" loading="lazy" width="270" height="480">'
@@ -113,22 +122,21 @@ ICON = {
 }
 
 def footer(r):
-    soc = ''.join(f'<a class="fsoc" href="{u}" target="_blank" rel="noopener" aria-label="{t}">{ICON[t]}</a>' for t, u in SOCIAL if t in ICON)
-    badges = ''.join(f'<a class="fbadge" href="{u}" target="_blank" rel="noopener">{t} profile <i aria-hidden="true">↗</i></a>' for t, u in SOCIAL if t not in ICON)
+    soc = ''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{t}<i aria-hidden="true">↗</i></a></li>' for t, u in SOCIAL)
+    a = lambda items: ''.join(f'<li><a href="{r}{h}">{t}</a></li>' for t, h in items)
+    studio = a([('Work', '#work'), ('Services', '#services'), ('About', 'about-us/'), ('Contact', 'contact-us/'), ('Insights', 'blogs/')])
     svc = ''.join(f'<li><a href="{r}contact-us/?service={quote(n)}">{e(n)}</a></li>' for _, n, _, _ in SERVICES5)
-    col = lambda h, items: f'<nav class="fcol" aria-label="{h}"><h4>{h}</h4><ul>{items}</ul></nav>'
-    res = ''.join(f'<li><a href="{r}{h}">{t}</a></li>' for t, h in [('Reels', '#work'), ('Websites', '#work'), ('Blogs', 'blogs/'), ('Get a quote', 'contact-us/')])
-    com = ''.join(f'<li><a href="{r}{h}">{t}</a></li>' for t, h in [('About us', 'about-us/'), ('Contact us', 'contact-us/'), ('All services', 'our-services/'), ('Sitemap', 'sitemap.xml')])
-    con = (f'<li><a href="tel:{PHONES[0][0]}">{PHONES[0][1]}</a></li><li><a href="tel:{PHONES[1][0]}">{PHONES[1][1]}</a></li>'
-           f'<li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{MAP}" target="_blank" rel="noopener">Doon IT Park, Dehradun ↗</a></li>')
-    return f'''<footer class="foot"><div class="wrap">
+    return f'''<section class="fcta2" aria-label="Start a project"><div class="wrap"><div class="fline" aria-hidden="true"></div>
+<p class="eyebrow" data-rise>Have a project in mind?</p><h2 class="words">{words("Have an idea? Let's build it together.")}</h2>
+<div class="fcta-row" data-rise><a class="btn solid" href="tel:{PHONES[0][0]}">Book a free discovery call <span aria-hidden="true">→</span></a><a class="btn glass" href="{r}contact-us/">Send a message</a></div></div></section>
+<footer class="foot"><div class="wrap"><div class="fline" aria-hidden="true"></div>
 <div class="fgrid">
  <div class="fbrand"><a class="brand" href="{r or './'}" aria-label="Synexis Technologies home"><img src="{r}assets/img/logo.webp" data-remote="{LOGO}" alt="Synexis Technologies"></a>
-  <p>Web development and digital marketing agency in Dehradun. Websites, apps, social and performance campaigns, built to bring you enquiries.</p>
-  <div class="fsocs">{soc}</div></div>
- {col('Services', svc)}{col('Resources', res)}{col('Company', com)}{col('Contact', con)}
+  <p>Synexis · Web and Digital Marketing Studio</p><p class="fsmall">©2026 · Dehradun, India</p></div>
+ <nav class="fcol" aria-label="Studio"><h4>Studio</h4><ul>{studio}</ul></nav>
+ <nav class="fcol" aria-label="Services"><h4>Services</h4><ul>{svc}</ul></nav>
+ <nav class="fcol" aria-label="Connect"><h4>Connect</h4><ul>{soc}</ul></nav>
+ <div class="fcol"><h4>Contact</h4><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="tel:{PHONES[0][0]}">{PHONES[0][1]}</a></li><li><a href="tel:{PHONES[1][0]}">{PHONES[1][1]}</a></li><li><a href="{r}contact-us/">Book a free call</a></li><li><a href="{MAP}" target="_blank" rel="noopener">Doon IT Park, Dehradun<i aria-hidden="true">↗</i></a></li></ul></div>
 </div>
-<div class="fcta"><div><h3>Ready to grow online?</h3><p>Tell us about your business. We reply with a clear plan and pricing.</p></div>
- <div class="fbtns"><a class="btn solid" href="{r}contact-us/">Start your project <span aria-hidden="true">→</span></a><a class="btn line" href="tel:{PHONES[0][0]}">Call {PHONES[0][1]}</a></div></div>
-<div class="flegal"><span>© 2026 Synexis Technologies. All rights reserved.</span><span class="fb">{badges}</span></div>
+<div class="flegal"><a href="{r}sitemap.xml">Sitemap</a><a class="ftop" href="#">Back to top <i aria-hidden="true">↑</i></a></div>
 </div></footer>'''

@@ -2,6 +2,7 @@
 (()=>{
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.classList.add('js');
 
 /* ---- hero slider ---- */
 const hero=document.getElementById('xhero');
@@ -33,4 +34,28 @@ if(ss&&'IntersectionObserver'in window){
  items.forEach(it=>io.observe(it));
  dots.forEach(d=>d.onclick=()=>{const t=document.getElementById('svc-'+d.dataset.go);t&&t.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})});
 }
+/* ---- scroll reveals (cards, words, lines) ---- */
+const rise=$$('[data-rise],.words,.fline,.ss-item .ss-cards li');
+$$('.ss-cards').forEach(ul=>$$('li',ul).forEach((li,k)=>li.style.setProperty('--k',k)));
+$$('[data-rise]').forEach((el,k)=>{if(!el.style.getPropertyValue('--d'))el.style.setProperty('--d',(k%4)*.08+'s')});
+if('IntersectionObserver'in window){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2,rootMargin:'0px 0px -6% 0px'});
+ $$('[data-rise],.words,.fline').forEach(el=>io.observe(el));
+}else $$('[data-rise],.words,.fline').forEach(el=>el.classList.add('in'));
+
+/* ---- services timeline: line fills as you scroll, nodes light up ---- */
+const list=document.querySelector('.ss-list');
+if(list){
+ const items=$$('.ss-item',list);
+ const upd=()=>{
+  const r=list.getBoundingClientRect(),mid=innerHeight*.5;
+  list.style.setProperty('--p',Math.max(0,Math.min(1,(mid-r.top)/r.height)).toFixed(3));
+  let cur=-1;items.forEach((it,k)=>{const b=it.getBoundingClientRect(),c=b.top+b.height/2;it.classList.toggle('done',c<mid+40);if(b.top<mid&&b.bottom>mid)cur=k});
+  items.forEach((it,k)=>it.classList.toggle('cur',k===cur));
+ };
+ addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd);upd();
+}
+
+/* ---- back to top ---- */
+$$('.ftop').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:calm?'auto':'smooth'})}));
 })();
