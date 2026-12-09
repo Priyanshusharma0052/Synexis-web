@@ -6,7 +6,7 @@ from details import dc
 IMG=lambda r,n:f'{r}assets/img/showcase/{n}.webp'
 WEBS=[('w-clinic','Doon Smile Clinic','Clinic website'),('w-stay','Himalaya Stays','Travel and stays'),('w-food','Kumaon Kitchen','Restaurant ordering'),('w-logi','RouteWise Logistics','Logistics company'),('w-shop','Loomline Store','Ecommerce store'),('w-edu','BrightPath Academy','School website')]
 APPS=[('a-orders','Order tracker','Delivery app'),('a-clinic','Clinic booking','Appointments app'),('a-fleet','Fleet live','Fleet tracking app'),('a-fit','Daily habits','Wellness app')]
-REELS=[('r-launch','Your website is live','Launch reel'),('r-seo','Found on page one','SEO reel'),('r-ads','Ads that pay back','Ads reel'),('r-social','Content that gets shared','Social reel')]
+REELS=[('r-launch','Your website is live','Launch reel'),('r-seo','Found on page one','SEO reel'),('r-ads','Ads that pay back','Ads reel'),('r-social','Content that gets shared','Social reel'),('r-app','Your app, in their hands','App reel')]
 
 def hero_strip(r):
     cols=[['w-clinic','a-orders','r-launch','w-shop'],['r-seo','w-stay','a-fleet','w-logi'],['w-food','a-clinic','r-ads','w-edu'],['a-fit','w-shop','r-social','w-clinic'],['w-logi','r-launch','a-orders','w-stay'],['a-clinic','w-edu','r-seo','w-food']]

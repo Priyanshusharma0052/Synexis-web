@@ -14,47 +14,68 @@ SERVICES5 = [
     ("app", "App Development", "Application Development", "Mobile and web applications, from first concept to launch and support."),
 ]
 
-# per service: label, heading, text, checklist, panel title, sidebar, filter chips, panel cards (image, name, tag)
+# per service: label, heading, text, checklist, panel items (title, text), outcome line
 DETAIL = {
  "Digital Marketing": ("Grow", "Be found online, with a plan behind every channel", "Search, content, email and ads working together, planned around your goal and reported in plain language.",
    ["Local and technical SEO with Google Business Profile", "Content that answers what customers ask", "Monthly reports on traffic, leads and ROI"],
-   "Marketing", ["All", "Search", "Content", "Email", "Reporting"], ["Local", "B2B", "Ecommerce"],
-   [("r-seo", "Found on page one", "SEO"), ("r-launch", "Launch campaign", "CONTENT"), ("w-clinic", "Doon Smile Clinic", "LOCAL"), ("r-ads", "Ads that pay back", "ADS"), ("w-stay", "Himalaya Stays", "TRAVEL"), ("r-social", "Content that gets shared", "SOCIAL")]),
+   [("SEO audit and fixes", "What is holding your site back, fixed in order of impact."), ("Google Business Profile", "Show up on maps and in 'near me' searches."), ("Content and blogs", "Pages and articles that answer real customer questions."), ("Email campaigns", "Simple sequences that bring past visitors back."), ("Analytics setup", "Know which channel brings which enquiry."), ("Monthly reporting", "A two-minute read, not a spreadsheet dump.")],
+   ["Audit", "Plan", "Publish", "Report"]),
  "Web Development": ("Build", "Build a website in weeks, made to turn visitors into enquiries", "Fast, secure, mobile-friendly websites designed around your customers and built to grow with you.",
    ["Business, ecommerce and WordPress websites", "UI and UX design for every screen size", "Speed, security and search basics built in"],
-   "Websites", ["All", "Business", "Ecommerce", "Landing", "Education"], ["Clinic", "Travel", "Food", "Logistics"],
-   [("w-clinic", "Doon Smile Clinic", "BUSINESS"), ("w-shop", "Loomline Store", "ECOMMERCE"), ("w-edu", "BrightPath Academy", "EDUCATION"), ("w-stay", "Himalaya Stays", "TRAVEL"), ("w-food", "Kumaon Kitchen", "FOOD"), ("w-logi", "RouteWise Logistics", "LOGISTICS")]),
+   [("Business websites", "Clear pages that explain what you do and get calls."), ("Ecommerce stores", "Catalogue, cart and payments that are easy to manage."), ("WordPress and CMS", "Edit your own content without calling a developer."), ("UI and UX design", "Layouts planned for phones first."), ("Speed and security", "SSL, backups and fast load times."), ("Support and care", "Updates and fixes after launch.")],
+   ["Brief", "Design", "Build", "Launch"]),
  "Social Media Marketing": ("Engage", "Content people stop scrolling for, and share", "Posts, reels and stories on a steady calendar, built to grow loyal followers and real conversations.",
    ["Monthly content calendar and designed creatives", "Short-form reels and video edits", "Community replies and engagement tracking"],
-   "Social", ["All", "Reels", "Posts", "Stories", "Campaigns"], ["Instagram", "Facebook", "LinkedIn"],
-   [("r-social", "Content that gets shared", "REEL"), ("r-launch", "Your website is live", "REEL"), ("r-seo", "Found on page one", "REEL"), ("r-ads", "Ads that pay back", "REEL"), ("w-food", "Kumaon Kitchen", "POST"), ("w-shop", "Loomline Store", "CAMPAIGN")]),
+   [("Content calendar", "A month of posts planned around your offers."), ("Post and carousel design", "On-brand creatives, ready to publish."), ("Reels and short video", "Edited clips for Instagram and Facebook."), ("Community management", "Replies and messages handled in your voice."), ("Page setup", "Profiles, highlights and bios that look finished."), ("Monthly insights", "What worked, what to do more of.")],
+   ["Strategy", "Create", "Post", "Review"]),
  "Performance Marketing": ("Convert", "Ads that pay back, tracked down to the enquiry", "Google and Meta ad campaigns planned around a goal and a budget, with conversion tracking from click to lead.",
    ["Google Ads and Meta ads built around your goal", "Conversion tracking and landing pages", "Weekly optimisation and clear cost per lead"],
-   "Campaigns", ["All", "Search ads", "Social ads", "Retargeting", "Reports"], ["Leads", "Sales", "Calls"],
-   [("r-ads", "Ads that pay back", "ADS"), ("w-shop", "Loomline Store", "SHOPPING"), ("w-clinic", "Doon Smile Clinic", "LEADS"), ("r-launch", "Launch campaign", "AWARENESS"), ("w-edu", "BrightPath Academy", "ADMISSIONS"), ("w-logi", "RouteWise Logistics", "B2B")]),
+   [("Google Search ads", "Reach people already searching for you."), ("Meta ads", "Facebook and Instagram campaigns with clear targeting."), ("Retargeting", "Bring back visitors who did not enquire."), ("Landing pages", "One page, one goal, built to convert."), ("Conversion tracking", "Calls, forms and sales measured properly."), ("Weekly optimisation", "Budget moved to what is working.")],
+   ["Goal", "Launch", "Optimise", "Scale"]),
  "App Development": ("Launch", "Put your idea in your customers' hands", "Mobile and web applications, from first concept and design through launch and ongoing support.",
    ["Android, iOS and web applications", "Booking, tracking, ordering and dashboards", "Scope first, then design, build and support"],
-   "Apps", ["All", "Booking", "Tracking", "Ordering", "Wellness"], ["Mobile", "Web app", "Dashboard"],
-   [("a-orders", "Order tracker", "DELIVERY"), ("a-clinic", "Clinic booking", "BOOKING"), ("a-fleet", "Fleet live", "TRACKING"), ("a-fit", "Daily habits", "WELLNESS"), ("w-logi", "RouteWise Logistics", "DASHBOARD"), ("w-clinic", "Doon Smile Clinic", "PORTAL")]),
+   [("Android apps", "Native and cross-platform builds."), ("iOS apps", "App Store ready, tested on real devices."), ("Web apps and dashboards", "Admin panels and customer portals."), ("Booking and ordering", "Appointments, orders and payments in one flow."), ("APIs and backend", "Secure servers that keep the app fast."), ("Launch and support", "Store listing, updates and bug fixes.")],
+   ["Scope", "Design", "Build", "Support"]),
 }
 
+def _copy(r, i, n, pk):
+    lab, h, txt, pts, _, _ = DETAIL[n]
+    checks = ''.join(f'<li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{e(p)}</span></li>' for p in pts)
+    return (f'<span class="ss-num">0{i+1}</span><p class="ss-lab">{lab}</p><h3>{e(h)}</h3><p class="ss-txt">{e(txt)}</p><ul class="ss-chk">{checks}</ul>'
+            f'<div class="ss-act"><a class="btn solid" href="{r}contact-us/?service={quote(n)}">Start enquiry <span aria-hidden="true">→</span></a>'
+            f'<a class="ss-more" href="{r}contact-us/?service={quote(n)}"{dc(pk, False)}>What is included <span aria-hidden="true">→</span></a></div>')
+
 def services5(r):
-    rows = ''
+    stick = ''.join(f'<div class="ss-copy{" on" if i == 0 else ""}" data-i="{i}">{_copy(r, i, n, pk)}</div>' for i, (k, n, pk, d) in enumerate(SERVICES5))
+    dots = ''.join(f'<button type="button" data-go="{i}" aria-label="Go to {e(n)}"{" class=on" if i == 0 else ""}><i></i></button>' for i, (k, n, pk, d) in enumerate(SERVICES5))
+    panels = ''
     for i, (k, n, pk, d) in enumerate(SERVICES5):
-        lab, h, txt, pts, ptitle, side, chips, cards = DETAIL[n]
-        checks = ''.join(f'<li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{e(p)}</span></li>' for p in pts)
-        sidebar = ''.join(f'<li{" class=on" if j == 0 else ""}>{e(s)}</li>' for j, s in enumerate(side))
-        chip = ''.join(f'<span>{e(c)}</span>' for c in chips)
-        grid = ''.join(f'<figure><img src="{IMG(r,a)}" alt="Concept: {e(b)}" loading="lazy" width="300" height="200"><figcaption><b>{e(b)}</b><em>{e(c)}</em></figcaption></figure>' for a, b, c in cards)
-        rows += f"""<article class="sv-row">
-<div class="sv-copy"><span class="sv-num">0{i+1}</span><p class="sv-lab">{lab}</p><h3>{e(h)}</h3><p class="sv-txt">{e(txt)}</p><ul class="sv-chk">{checks}</ul>
-<div class="sv-act"><a class="btn solid" href="{r}contact-us/?service={quote(n)}">Start enquiry <span aria-hidden="true">→</span></a><a class="sv-more" href="{r}contact-us/?service={quote(n)}"{dc(pk, False)}>What is included <span aria-hidden="true">→</span></a></div></div>
-<div class="sv-panel" role="img" aria-label="Concept designs for {e(n)}"><div class="sv-top"><b class="sv-logo">S</b><b>{e(ptitle)}</b><span class="sv-tabs"><i class="on">{e(n.split()[0])}</i><i>Ideas</i></span><span class="sv-search">Search</span></div>
-<div class="sv-body"><aside><h5>Type</h5><ul>{sidebar}</ul><h5>Industry</h5><div class="sv-chips">{chip}</div></aside><div class="sv-grid">{grid}</div></div></div>
-</article>"""
+        items, steps = DETAIL[n][4], DETAIL[n][5]
+        cards = ''.join(f'<li><b>{j+1}</b><div><h4>{e(a)}</h4><p>{e(b)}</p></div></li>' for j, (a, b) in enumerate(items))
+        st = ''.join(f'<span>{e(s)}</span>' for s in steps)
+        panels += (f'<article class="ss-item" id="svc-{i}" data-i="{i}"><div class="ss-mc">{_copy(r, i, n, pk)}</div>'
+                   f'<div class="ss-panel"><div class="ss-hd"><img src="{r}assets/img/services/{k}.webp" alt="" width="1200" height="660" loading="lazy" decoding="async">'
+                   f'<div><b class="ss-logo">S</b><span class="ss-t">{e(n)}</span><span class="ss-tag">What you get</span></div></div>'
+                   f'<ul class="ss-cards">{cards}</ul><div class="ss-flow"><em>How we work</em>{st}</div></div></article>')
     return (f'<section class="wrap" id="services"><div class="head cen"><p class="eyebrow">What we do</p>'
             f'<h2 class="split">Services built to grow your business</h2>'
-            f'<p>Five services, one team. See how each one works.</p></div><div class="sv-list">{rows}</div></section>')
+            f'<p>Five services, one team. Scroll to see what each one includes.</p></div>'
+            f'<div class="ss"><aside class="ss-stick" aria-live="polite"><div class="ss-rail"><div class="ss-copies">{stick}</div><div class="ss-dots">{dots}</div></div></aside>'
+            f'<div class="ss-list">{panels}</div></div></section>')
+
+HERO_SLIDES = [("h1", "Websites that win trust and turn visitors into enquiries"), ("h2", "Marketing that gets you found and brings in leads"), ("h3", "Apps your customers actually use")]
+
+def video_hero(r):
+    vids = ''.join(f'<video class="vh-v{" on" if i == 0 else ""}" muted playsinline preload="{"auto" if i == 0 else "none"}" poster="{r}assets/video/hero/{k}.jpg" data-src="{r}assets/video/hero/{k}.mp4" aria-hidden="true" tabindex="-1"></video>' for i, (k, c) in enumerate(HERO_SLIDES))
+    dots = ''.join(f'<button type="button" data-v="{i}" aria-label="Show video {i+1}: {e(c)}"{" aria-current=true" if i == 0 else ""}><i></i></button>' for i, (k, c) in enumerate(HERO_SLIDES))
+    caps = ''.join(f'<span{" class=on" if i == 0 else ""}>{e(c)}</span>' for i, (k, c) in enumerate(HERO_SLIDES))
+    return f'''<section class="vhero" id="xhero" aria-label="Introduction"><div class="vh-vids">{vids}</div><div class="vh-shade"></div>
+<div class="wrap vh-in"><p class="kick"><b aria-hidden="true">✦</b> Web development &amp; digital marketing agency in Dehradun</p>
+<h1>We help your business get chosen, get found and win leads.</h1>
+<p class="sub">Driving business success through our web and digital solutions.</p>
+<div class="row"><a class="btn solid" href="{r}contact-us/">Start your project <span aria-hidden="true">→</span></a><a class="btn glass" href="#work">See our work</a></div>
+<ul class="xtrust"><li>Mobile-friendly websites</li><li>SEO and Google Ads</li><li>Clear reporting</li></ul></div>
+<div class="wrap vh-ctl"><button type="button" class="vh-arrow" data-dir="-1" aria-label="Previous video">←</button><div class="vh-dots">{dots}</div><button type="button" class="vh-arrow" data-dir="1" aria-label="Next video">→</button><p class="vh-cap">{caps}</p></div></section>'''
 
 def _reel(r, n, t, c):
     return (f'<figure class="sc-reel"><div class="vid"><img src="{IMG(r,n)}" alt="" loading="lazy" width="270" height="480">'

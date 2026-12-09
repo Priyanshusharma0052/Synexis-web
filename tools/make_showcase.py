@@ -46,7 +46,8 @@ def app(f,t,c1,c2,rows):
 REELS=[('r-launch','NEW','Your website is live','#2b4cff','#4aa3ff'),
 ('r-seo','#1','Found on page one','#0b1030','#2b4cff'),
 ('r-ads','₹ → leads','Ads that pay back','#6b3fd4','#e6762b'),
-('r-social','Post · Reel · Story','Content that gets shared','#e6762b','#b3261e')]
+('r-social','Post · Reel · Story','Content that gets shared','#e6762b','#b3261e'),
+('r-app','APP','Your app, in their hands','#0fa3a3','#6b3fd4')]
 def reel(f,k,t,c1,c2):
     return f"""<style>{CSS}body{{width:540px;height:960px;overflow:hidden;position:relative;background:linear-gradient(170deg,{c1},{c2});color:#fff}}
 .o{{position:absolute;border-radius:50%;background:#fff2;animation:f 5s ease-in-out infinite}}.o1{{width:380px;height:380px;left:-90px;top:90px}}.o2{{width:240px;height:240px;right:-60px;bottom:200px;animation-delay:-2s}}@keyframes f{{50%{{transform:translateY(-40px) scale(1.08)}}}}

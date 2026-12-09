@@ -6,7 +6,7 @@ from urllib.parse import quote
 from content import *
 from details import DETAILS, ABOUT, dc, MISSING
 from new_sections import hero_strip,stats,features,showcase,service_grid,audiences,why_grid,final_cta
-from lean_sections import services5, reels_section, footer as lean_footer
+from lean_sections import services5, reels_section, video_hero, footer as lean_footer
 from home_sections import home_hero, concepts, compare, playground, healthcheck, bento, JOURNEY, phone_story, toolbelt, showreel
 ROOT=pathlib.Path(__file__).parent; OUT=ROOT/'dist'
 def svc_img(k):
@@ -38,8 +38,7 @@ def cta(r): return f'<div class="flow"><div>{h2("Have a project in mind?")}<a cl
 def hero(title,intro): return f'<div class="wrap page-hero"><h1 class="split">{e(title)}</h1><p class="rv">{e(intro)}</p></div>'
 
 def home(r):
-    hero=home_hero(r);hero=hero[:hero.rindex('</div>')]+hero_strip(r)+'</div>'
-    return hero+stats()+services5(r)+reels_section(r)+features(r)+audiences(r)+why_grid()+toolbelt(r)+sec('Questions',faqs(FAQ))+final_cta(r)
+    return video_hero(r)+hero_strip(r)+stats()+services5(r)+reels_section(r)+toolbelt(r)
 
 def about(r):
     return hero('About Synexis','A digital marketing and web development agency based in Dehradun, serving businesses across Uttarakhand and India.')+\
@@ -71,7 +70,7 @@ def contact(r):
 <form id="form"><label for="fn">Your name<input id="fn" required autocomplete="name"></label><label for="fe">Email<input id="fe" type="email" required autocomplete="email"></label><label for="fp">Phone<input id="fp" type="tel" autocomplete="tel"></label><label for="fs">Service<select id="fs">{opts}</select></label><label for="fm">How can we help?<textarea id="fm" rows="3" required></textarea></label><div class="row"><button class="btn" type="submit">Open email draft</button><button class="btn ghost" type="button" id="copy">Copy message</button></div><p id="status" role="status"></p></form></div></div></section>'''
 
 PAGES={ # path: (builder, title, description, extra scripts)
-'':(home,'Synexis Technologies - Digital Marketing Company in Dehradun','Web development and digital marketing agency in Dehradun: SEO, Google Ads, social media, websites and ecommerce.',['studio','showcase']),
+'':(home,'Synexis Technologies - Digital Marketing Company in Dehradun','Web development and digital marketing agency in Dehradun: SEO, Google Ads, social media, websites and ecommerce.',['showcase','lean']),
 'about-us/':(about,'About Us | Synexis Technologies','About Synexis Technologies, a web and digital marketing agency in Dehradun.',[]),
 'our-services/':(services,'Our Services | Synexis Technologies','Web development, digital marketing, SEO, social media, design, apps and lead generation.',[]),
 'service/web-development-services/':(webdev,'Web Development Services in Dehradun | Synexis','Business websites, ecommerce, WordPress, web applications, UI/UX and support.',[]),
@@ -103,8 +102,8 @@ def layout(path,r,body,title,desc,extra):
 <style>img{{max-width:100%}}[hidden]{{display:none!important}}</style>
 <script>try{{sessionStorage.getItem('syn-intro')&&document.documentElement.classList.add('seen')}}catch(e){{}}</script>
 </head>
-<body data-r="{r}">
-<div class="curtain" aria-hidden="true"></div><div class="progress" aria-hidden="true"></div>
+<body data-r="{r}"{' class="wait-load"' if path=="" else ""}>
+{LOADER if path=='' else ''}<div class="curtain" aria-hidden="true"></div><div class="progress" aria-hidden="true"></div>
 <header class="bar"><a class="brand" href="{r or './'}" aria-label="Synexis Technologies home"><img src="{r}assets/img/logo.webp" data-remote="{LOGO}" alt="Synexis Technologies"></a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="top">{nav}</nav><a class="btn mag" href="{r}contact-us/">Let's connect</a></header>
 <main>
 {body}
