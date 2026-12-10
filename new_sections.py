@@ -17,8 +17,16 @@ def hero_strip(r):
     return f'<div class="hwall" aria-label="Concept designs: websites, apps and reels"><div class="hplane">{out}</div></div><p class="hnote">Concept designs by Synexis. Brands shown are made up.</p>'
 
 def stats():
-    items=[('5','core services under one roof'),('8','industries we work with'),('4','channels: web, search, social, ads'),('1','team, from idea to launch')]
-    return '<section class="wrap nstats"><ul>'+''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a,b in items)+'</ul></section>'
+    from content import INDUSTRIES
+    cards=[
+     ('5','core services','Web, marketing, social, performance and apps under one roof.','<div class="v dots">'+'<i></i>'*5+'</div>'),
+     ('8','industries served',' · '.join(INDUSTRIES[:4])+' and more.','<div class="v bars">'+''.join(f'<i style="--h:{h}%"></i>' for h in (40,70,55,90,62,80,48,74))+'</div>'),
+     ('4','channels, one plan','Web, search, social and ads, planned together and reported together.','<div class="v radar"><i></i><i></i><i></i><i></i><u></u></div>'),
+     ('1','team, start to finish','From first conversation to launch and ongoing support.','<div class="v node"><i></i><u></u><u></u><u></u></div>'),
+    ]
+    cs=''.join(f'<article class="st" data-rise><div class="st-top"><b data-n="{n}">{n}</b><span>{e(l)}</span></div><p>{e(t)}</p>{v}</article>' for n,l,t,v in cards)
+    return (f'<section class="wrap stx" id="glance"><div class="head cen"><p class="eyebrow" data-rise>Synexis at a glance</p>'
+            f'<h2 class="words">One team. Every channel that grows your business.</h2></div><div class="stgrid">{cs}</div></section>')
 
 FEATS=[
 ('Build','Websites and apps people enjoy using','Responsive, secure and fast. Planned around your visitors, built to grow with your business.',['Business, ecommerce and WordPress sites','Custom web and mobile applications','UI and UX design for every screen size'],'Start a website','web','site'),

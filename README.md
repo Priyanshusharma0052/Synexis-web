@@ -90,3 +90,7 @@ The morph captions are in morph.js. The home headline and intro text are in buil
 - Reels / video, Websites and Apps are now three separate sections (`work_reels`, `work_web`, `work_apps`). On phones they become swipe rows.
 - Mobile menu is a flyout drawer from the right with a dimmed backdrop.
 - Content (services text, pop-ups, footer, contact details) is unchanged.
+
+- Reels / Websites / Apps rows now move by themselves AND can be dragged, swiped, wheel-scrolled or moved with the arrow buttons. Auto-motion pauses while you touch or hover and resumes afterwards.
+- The "Built with the tools you know" rows get the same automatic + manual scrolling.
+- Stats section rebuilt ("Synexis at a glance"): count-up numbers with a live visual in each card. Only real facts (5 services, 8 industries, 4 channels, 1 team), no invented results.

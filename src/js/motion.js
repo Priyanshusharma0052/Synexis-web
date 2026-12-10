@@ -63,7 +63,7 @@ const orb=$('.orbit'),ot=orb?[...orb.querySelectorAll('span')]:[];
 function orbit(t){const w=orb.clientWidth,h=orb.clientHeight;ot.forEach((s,i)=>{const ring=i%2,a=i/ot.length*Math.PI*2+t*(ring?-.00022:.00016),rx=w*(ring?.27:.4),ry=h*(ring?.24:.39),z=(Math.sin(a)+1)/2;s.style.transform=`translate(-50%,-50%) translate(${Math.cos(a)*rx}px,${Math.sin(a)*ry}px) scale(${.75+z*.35})`;s.style.opacity=.55+z*.45})}
 
 /* marquees + scroll scenes */
-const tracks=$$('.track');tracks.forEach(t=>t.innerHTML=t.innerHTML.repeat(4));
+const tracks=$$('.track:not(.trow .track)');tracks.forEach(t=>t.innerHTML=t.innerHTML.repeat(4));
 const cards=$$('.card'),bar=$('.progress'),head=$('header.bar'),hz=$('.hz'),rail=$('.hz .rail'),steps=$$('.steps');
 /* phones and tablets swipe the cards; wide screens scroll them sideways */
 const swipe=matchMedia('(max-width:860px), (max-height:620px)');
