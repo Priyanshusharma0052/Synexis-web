@@ -82,3 +82,11 @@ The morph captions are in morph.js. The home headline and intro text are in buil
 - A separate immersive landing page, kept as one self-contained file: `src/ascend/index.html`. `build.py` copies it to `dist/ascend/`. It is not linked from the main menu and not in the sitemap.
 - It loads Three.js r143 and Lenis from unpkg, and the planet model, night-lights model and cloud texture from the `api.getlayers.ai` bucket named at the top of the module script (`ASSET_BASE_URL`). If that bucket ever goes away the planet disappears (the page still works). To be safe, download the three files into `src/ascend/` and change the three `PLANET_*` constants.
 - It is a demo for a made-up product, so the copy and numbers (11k+ teams, $2.1B, logos) are not Synexis facts. Replace the text before you link to it or let search engines index it.
+
+## Latest changes (round 3: Ascend look)
+- Whole site restyled dark "Ascend": deep-space navy, mint accent, glass cards, Inter font. Colours are the variables at the top of `src/css/ascend.css` (loaded last).
+- A fixed 3D planet (`src/js/planet.js`, same scene as `/ascend/`) sits behind every page. It loads Three.js from unpkg and the model from the `api.getlayers.ai` bucket; if either is unreachable the page simply shows the dark gradient. Hidden when the visitor prefers reduced motion.
+- New hero without pictures (`ascend_hero` in `lean_sections.py`). Same wording as before.
+- Reels / video, Websites and Apps are now three separate sections (`work_reels`, `work_web`, `work_apps`). On phones they become swipe rows.
+- Mobile menu is a flyout drawer from the right with a dimmed backdrop.
+- Content (services text, pop-ups, footer, contact details) is unchanged.

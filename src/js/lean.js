@@ -6,7 +6,7 @@ document.documentElement.classList.add('js');
 
 /* ---- hero slider ---- */
 const hero=document.getElementById('xhero');
-if(hero){
+if(hero&&hero.querySelector('.vh-v')){
  const vids=$$('.vh-v',hero),dots=$$('.vh-dots button',hero),caps=$$('.vh-cap span',hero);let cur=0,timer;
  const show=i=>{
   cur=(i+vids.length)%vids.length;

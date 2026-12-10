@@ -143,3 +143,39 @@ TICK = [("Web development", "Building"), ("SEO", "Running"), ("Social media", "S
 def ticker():
     one = ''.join(f'<span class="tk"><i aria-hidden="true"></i><b>{e(a)}</b> {e(b)}</span>' for a, b in TICK)
     return f'<div class="tick" aria-hidden="true"><div class="tick-track">{one}{one}{one}</div></div>'
+
+
+# ================= Ascend look: planet hero (no pictures) and separate work sections =================
+def _hl(text, accent):
+    ws=text.split();k=len(ws)-accent
+    return ''.join(f'<span class="w{" hl" if i>=k else ""}" aria-hidden="true"><span style="--i:{i}">{e(w)}</span></span> ' for i,w in enumerate(ws))
+
+def ascend_hero(r):
+    t="We help your business get chosen, get found and win leads."
+    chips=''.join(f'<li>{e(x)}</li>' for x in ["Websites","SEO","Social media","Google Ads","Apps"])
+    return f'''<header class="ahero" id="xhero" aria-label="Introduction"><div class="ah-in">
+<p class="kick" data-rise><b aria-hidden="true">▲</b> Web development &amp; digital marketing agency in Dehradun</p>
+<h1 class="words" aria-label="{e(t)}">{_hl(t,2)}</h1>
+<p class="sub" data-rise>Driving business success through our web and digital solutions.</p>
+<div class="row" data-rise><a class="btn solid" href="{r}contact-us/">Start your project <span aria-hidden="true">→</span></a><a class="btn glass" href="#work">See our work</a></div></div>
+<div class="ah-logos" data-rise><p>What we do</p><ul>{chips}</ul></div></header>'''
+
+def _lane(r, items, fn, rev=''):
+    one=''.join(fn(r,*x) for x in items)
+    dup=one.replace('<figure','<figure aria-hidden="true"')
+    return f'<div class="lane {rev}"><div class="ltrack">{one}{dup}{dup.replace("aria-hidden","data-x")}</div></div>'
+
+def _work(r, sid, eyebrow, title, text, body, cta=True, note=''):
+    c=f'<p class="sc-cta"><a class="btn solid" href="{r}contact-us/">Get yours made <span aria-hidden="true">→</span></a></p>' if cta else ''
+    return (f'<section class="showc" id="{sid}"><div class="wrap head cen"><p class="eyebrow" data-rise>{eyebrow}</p>'
+            f'<h2 class="words">{words(title)}</h2><p data-rise>{e(text)}</p></div><div class="sc-panel">{body}</div>{note}{c}</section>')
+
+def work_reels(r):
+    return _work(r,'work','Reels &amp; video','Reels and videos that get watched and shared.',
+      'Short, scroll-stopping videos for your brand. Hover or tap a reel to play it. All shown are concept designs with made-up brands.',_lane(r,REELS,_reel),cta=False)
+def work_web(r):
+    return _work(r,'websites','Websites','Websites that look sharp and turn visitors into enquiries.',
+      'Fast, mobile-friendly websites for clinics, shops, stays, schools and more. Concept designs with made-up brands.',_lane(r,WEBS,_web),cta=False)
+def work_apps(r):
+    return _work(r,'apps','Apps','Apps your customers will use every day.',
+      'Booking, ordering, tracking and wellness apps, from first idea to launch. Concept designs with made-up brands.',_lane(r,APPS,_app,'rev'))

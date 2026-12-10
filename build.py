@@ -6,7 +6,7 @@ from urllib.parse import quote
 from content import *
 from details import DETAILS, ABOUT, dc, MISSING
 from new_sections import hero_strip,stats,features,showcase,service_grid,audiences,why_grid,final_cta
-from lean_sections import services5, reels_section, video_hero, ticker, footer as lean_footer
+from lean_sections import services5, reels_section, video_hero, ticker, ascend_hero, work_reels, work_web, work_apps, footer as lean_footer
 from home_sections import home_hero, concepts, compare, playground, healthcheck, bento, JOURNEY, phone_story, toolbelt, showreel
 ROOT=pathlib.Path(__file__).parent; OUT=ROOT/'dist'
 def svc_img(k):
@@ -14,7 +14,7 @@ def svc_img(k):
     for ext in ('jpg','jpeg','png','avif','webp'):
         if (ROOT/'src'/'img'/'services'/f'{k}.{ext}').exists(): return f'{k}.{ext}'
     return f'{k}.webp'
-NAV=[("Services","#services"),("Reels","#work"),("About","about-us/"),("Blogs","blogs/"),("Contact","contact-us/")]
+NAV=[("Services","#services"),("Reels","#work"),("Websites","#websites"),("Apps","#apps"),("About","about-us/"),("Blogs","blogs/"),("Contact","contact-us/")]
 
 def h2(t): return f'<h2 class="split">{e(t)}</h2>'
 def sec(title,body,note='',id=''):
@@ -38,7 +38,7 @@ def cta(r): return f'<div class="flow"><div>{h2("Have a project in mind?")}<a cl
 def hero(title,intro): return f'<div class="wrap page-hero"><h1 class="split">{e(title)}</h1><p class="rv">{e(intro)}</p></div>'
 
 def home(r):
-    return video_hero(r)+hero_strip(r)+ticker()+stats()+services5(r)+reels_section(r)+toolbelt(r)
+    return ascend_hero(r)+stats()+services5(r)+work_reels(r)+work_web(r)+work_apps(r)+toolbelt(r)
 
 def about(r):
     return hero('About Synexis','A digital marketing and web development agency based in Dehradun, serving businesses across Uttarakhand and India.')+\
@@ -93,23 +93,27 @@ def layout(path,r,body,title,desc,extra):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{SITE}/{path}">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="{r}assets/css/base.css">
 <link rel="stylesheet" href="{r}assets/css/site.css">
 <link rel="stylesheet" href="{r}assets/css/home.css">
 <link rel="stylesheet" href="{r}assets/css/theme.css">
 <link rel="stylesheet" href="{r}assets/css/lean.css">
+<link rel="stylesheet" href="{r}assets/css/ascend.css">
+<script type="importmap">{{"imports":{{"three":"https://unpkg.com/three@0.143.0/build/three.module.js","three/examples/jsm/":"https://unpkg.com/three@0.143.0/examples/jsm/"}}}}</script>
 <style>img{{max-width:100%}}[hidden]{{display:none!important}}</style>
 <script>try{{sessionStorage.getItem('syn-intro')&&document.documentElement.classList.add('seen')}}catch(e){{}}</script>
 </head>
 <body data-r="{r}"{' class="wait-load"' if path=="" else ""}>
+<canvas class="planet-canvas" aria-hidden="true"></canvas>
 {LOADER if path=='' else ''}<div class="curtain" aria-hidden="true"></div><div class="progress" aria-hidden="true"></div>
-<header class="bar"><a class="brand" href="{r or './'}" aria-label="Synexis Technologies home"><img src="{r}assets/img/logo.webp" data-remote="{LOGO}" alt="Synexis Technologies"></a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="top">{nav}</nav><a class="btn mag" href="{r}contact-us/">Let's connect</a></header>
+<header class="bar"><a class="brand" href="{r or './'}" aria-label="Synexis Technologies home"><img src="{r}assets/img/logo.webp" data-remote="{LOGO}" alt="Synexis Technologies"></a><button class="menu" type="button" aria-expanded="false" aria-label="Menu"><span class="mb" aria-hidden="true"><i></i><i></i><i></i></span></button><nav class="top">{nav}<a class="btn dcta" href="{r}contact-us/">Let's connect</a></nav><a class="btn mag" href="{r}contact-us/">Let's connect</a></header>
 <main>
 {body}
 </main>
 {lean_footer(r)}
-{js}</body>
+{js}<script type="module" src="{r}assets/js/planet.js"></script>
+</body>
 </html>
 '''
 
