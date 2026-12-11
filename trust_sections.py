@@ -23,7 +23,7 @@ def testimonials(r):
         ini=''.join(w[0] for w in nm.split()[:2]).upper()
         more=f' <a class="rv-more" href="{MAP}" target="_blank" rel="noopener">Read full review on Google</a>' if tx.endswith('…') else ''
         rating=stars(st) if st else '<span class="rv-src">Google review</span>'
-        return (f'<article class="rv"><div class="rv-top">{rating}<span class="g">{G}</span></div><blockquote>{e(tx)}{more}</blockquote>'
+        return (f'<article class="rvc"><div class="rv-top">{rating}<span class="g">{G}</span></div><blockquote>{e(tx)}{more}</blockquote>'
                 f'<footer><b class="av" aria-hidden="true">{e(ini)}</b><span><strong>{e(nm)}</strong><small>{e(wh) if wh else "Google reviewer"}</small></span></footer></article>')
     cards=''.join(card(*x) for x in REVIEWS)
     if len(REVIEWS)>=4:

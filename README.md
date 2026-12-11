@@ -99,3 +99,4 @@ The morph captions are in morph.js. The home headline and intro text are in buil
 - **Reviews:** `reviews.py`. Paste your real Google reviews into the `REVIEWS` list (name, stars, text, when). Until you do, the section shows a "Read reviews on Google" card. Optional `RATING` / `COUNT` show a rating line. Google does not allow automated copying of its reviews, so none are invented.
 - **FAQ:** 16 questions in `trust_sections.py` (`FAQ16`), 8 on the left and 8 on the right, with FAQ search markup. Answers only use facts from the existing site.
 - **Quick-contact rail:** WhatsApp, Instagram, Call and Map buttons, fixed on every page. Numbers and links come from `content.py` (`PHONES`, `SOCIAL`, `MAP`).
+- Scrolling rows: arrow buttons removed. They move automatically (time-based, also with reduce-motion on) and by finger or pointer; auto-motion resumes about 2 s after a touch.
