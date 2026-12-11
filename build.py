@@ -5,6 +5,7 @@ from html import escape as e
 from urllib.parse import quote
 from content import *
 from details import DETAILS, ABOUT, dc, MISSING
+from trust_sections import testimonials, faq16, rail
 from new_sections import hero_strip,stats,features,showcase,service_grid,audiences,why_grid,final_cta
 from lean_sections import services5, reels_section, video_hero, ticker, ascend_hero, work_reels, work_web, work_apps, footer as lean_footer
 from home_sections import home_hero, concepts, compare, playground, healthcheck, bento, JOURNEY, phone_story, toolbelt, showreel
@@ -38,7 +39,7 @@ def cta(r): return f'<div class="flow"><div>{h2("Have a project in mind?")}<a cl
 def hero(title,intro): return f'<div class="wrap page-hero"><h1 class="split">{e(title)}</h1><p class="rv">{e(intro)}</p></div>'
 
 def home(r):
-    return ascend_hero(r)+stats()+services5(r)+work_reels(r)+work_web(r)+work_apps(r)+toolbelt(r)
+    return ascend_hero(r)+stats()+services5(r)+work_reels(r)+work_web(r)+work_apps(r)+toolbelt(r)+testimonials(r)+faq16(r)
 
 def about(r):
     return hero('About Synexis','A digital marketing and web development agency based in Dehradun, serving businesses across Uttarakhand and India.')+\
@@ -112,7 +113,8 @@ def layout(path,r,body,title,desc,extra):
 {body}
 </main>
 {lean_footer(r)}
-{js}<script type="module" src="{r}assets/js/planet.js"></script>
+{js}{rail(r)}
+<script type="module" src="{r}assets/js/planet.js"></script>
 </body>
 </html>
 '''

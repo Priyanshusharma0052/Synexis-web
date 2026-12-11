@@ -94,3 +94,8 @@ The morph captions are in morph.js. The home headline and intro text are in buil
 - Reels / Websites / Apps rows now move by themselves AND can be dragged, swiped, wheel-scrolled or moved with the arrow buttons. Auto-motion pauses while you touch or hover and resumes afterwards.
 - The "Built with the tools you know" rows get the same automatic + manual scrolling.
 - Stats section rebuilt ("Synexis at a glance"): count-up numbers with a live visual in each card. Only real facts (5 services, 8 industries, 4 channels, 1 team), no invented results.
+
+## Round 4: reviews, FAQ, quick-contact buttons
+- **Reviews:** `reviews.py`. Paste your real Google reviews into the `REVIEWS` list (name, stars, text, when). Until you do, the section shows a "Read reviews on Google" card. Optional `RATING` / `COUNT` show a rating line. Google does not allow automated copying of its reviews, so none are invented.
+- **FAQ:** 16 questions in `trust_sections.py` (`FAQ16`), 8 on the left and 8 on the right, with FAQ search markup. Answers only use facts from the existing site.
+- **Quick-contact rail:** WhatsApp, Instagram, Call and Map buttons, fixed on every page. Numbers and links come from `content.py` (`PHONES`, `SOCIAL`, `MAP`).
