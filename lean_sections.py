@@ -216,5 +216,5 @@ def clients(r):
     return (f'<section class="wrap clients" aria-label="Our clients"><div class="head cen"><p class="eyebrow">Our clients</p>'
             f'<h2 class="split">Brands that trust Synexis</h2></div>'
             f'<div class="cl-wrap"><button type="button" class="cl-arrow" data-cl="-1" aria-label="Scroll clients left">←</button>'
-            f'<div class="cl-lane" tabindex="0" role="region" aria-label="Client logos, scrolls automatically; drag or use arrows to scroll"><ul class="cl-track">{one}{dup}{dup}</ul></div>'
+            f'<div class="lane" tabindex="0" role="region" aria-label="Client logos, scrolls automatically; drag, swipe or use the arrows"><ul class="ltrack cl-track">{one}{dup}{dup}</ul></div>'
             f'<button type="button" class="cl-arrow" data-cl="1" aria-label="Scroll clients right">→</button></div></section>')
