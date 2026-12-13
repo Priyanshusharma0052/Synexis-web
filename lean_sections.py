@@ -200,3 +200,21 @@ def work_web(r):
     lane=f'<div class="lane"><div class="ltrack">{one}{dup}{dup.replace("aria-hidden","data-x")}</div></div>'
     return _work(r,'websites','Websites','Websites we have built, live on the web.',
       'Tap a card to open the live site. Real projects for real estate, travel, healthcare, beauty and more.',lane,cta=True)
+
+
+# ================= Client logos: moving strip (auto-scroll + manual drag/scroll/arrows) =================
+def clients(r):
+    root = pathlib.Path(__file__).resolve().parent / 'src/img/clients'
+    def item(key, name):
+        f = next(iter(sorted(root.glob(key + '.*'))), None) if root.exists() else None
+        if f:
+            v = 'cl-dark' if key in ('evas', 'platinum') else 'cl-bleed' if key in ('heavenhills', 'rentkaro') else ''
+            return f'<li class="cl {v}"><img src="{r}assets/img/clients/{f.name}" alt="{e(name)}" loading="lazy" decoding="async" draggable="false"></li>'
+        return f'<li class="cl cl-txt"><b aria-hidden="true">{e(name[0])}</b><span>{e(name)}</span></li>'
+    one = ''.join(item(k, n) for k, n, _d, _u in SITES)
+    dup = one.replace('<li class="cl', '<li aria-hidden="true" class="cl')
+    return (f'<section class="wrap clients" aria-label="Our clients"><div class="head cen"><p class="eyebrow">Our clients</p>'
+            f'<h2 class="split">Brands that trust Synexis</h2></div>'
+            f'<div class="cl-wrap"><button type="button" class="cl-arrow" data-cl="-1" aria-label="Scroll clients left">←</button>'
+            f'<div class="cl-lane" tabindex="0" role="region" aria-label="Client logos, scrolls automatically; drag or use arrows to scroll"><ul class="cl-track">{one}{dup}{dup}</ul></div>'
+            f'<button type="button" class="cl-arrow" data-cl="1" aria-label="Scroll clients right">→</button></div></section>')

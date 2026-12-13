@@ -64,4 +64,23 @@ if(matchMedia('(pointer:fine)').matches&&!calm){
  $$('.ss-cards li').forEach(li=>li.addEventListener('pointermove',e=>{const r=li.getBoundingClientRect();li.style.setProperty('--mx',(e.clientX-r.left)+'px');li.style.setProperty('--my',(e.clientY-r.top)+'px')}));
  $$('.ss-panel').forEach(p=>{p.addEventListener('pointermove',e=>{const r=p.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;p.style.setProperty('--ry',(x*5).toFixed(2)+'deg');p.style.setProperty('--rx',(-y*5).toFixed(2)+'deg')});p.addEventListener('pointerleave',()=>{p.style.setProperty('--ry','0deg');p.style.setProperty('--rx','0deg')})});
 }
+
+/* ---- client logos: automatic scroll that also works by hand (drag, wheel/trackpad, touch, arrows) ---- */
+const lane=document.querySelector('.cl-lane');
+if(lane){
+ const tr=lane.firstElementChild;let paused=false,drag=false,sx=0,sl=0,raf=0;
+ const third=()=>tr.scrollWidth/3;
+ const wrapL=()=>{const w=third();if(lane.scrollLeft>=2*w)lane.scrollLeft-=w;else if(lane.scrollLeft<=0)lane.scrollLeft+=w};
+ const step=()=>{if(!paused&&!drag&&!calm){lane.scrollLeft+=.6;wrapL()}raf=requestAnimationFrame(step)};
+ lane.scrollLeft=third();
+ lane.addEventListener('scroll',wrapL,{passive:true});
+ lane.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')paused=true});
+ lane.addEventListener('pointerleave',()=>{paused=false});
+ lane.addEventListener('focusin',()=>paused=true);lane.addEventListener('focusout',()=>paused=false);
+ lane.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;drag=true;sx=e.clientX;sl=lane.scrollLeft;lane.classList.add('drag');lane.setPointerCapture(e.pointerId)});
+ lane.addEventListener('pointermove',e=>{if(drag){lane.scrollLeft=sl-(e.clientX-sx);wrapL()}});
+ const end=()=>{drag=false;lane.classList.remove('drag')};lane.addEventListener('pointerup',end);lane.addEventListener('pointercancel',end);
+ $$('.cl-arrow').forEach(a=>a.onclick=()=>lane.scrollBy({left:+a.dataset.cl*280,behavior:calm?'auto':'smooth'}));
+ if('IntersectionObserver'in window)new IntersectionObserver(es=>es.forEach(e=>{cancelAnimationFrame(raf);if(e.isIntersecting)raf=requestAnimationFrame(step)})).observe(lane);else step();
+}
 })();

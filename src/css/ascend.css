@@ -314,13 +314,13 @@ footer:not(.foot){background:transparent;color:var(--mute);border-color:var(--li
 body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,#04060f8c 0%,#04060f59 45%,#04060f99 100%)}
 .head h2,.cen h2,.ahero h1{text-shadow:0 2px 30px #000,0 0 60px #000a}
 .head p,.cen p,.ahero .sub,.ahero .kick,.ah-logos li,.ah-logos p{text-shadow:0 1px 14px #000,0 0 30px #000b}
-.head p,.cen p,.ahero .sub{color:#c6cfe6}
+.head p,.cen p,.ahero .sub{color:#cfe4ff}
 .eyebrow{text-shadow:0 1px 12px #000}
-.rvc blockquote,.st>p,.fq-a p,.ss-prose p,.ss-txt,.bcopy p{color:#c6cfe6}
-.sc-panel figcaption span,.rvc small{color:#b4bfdb}
+.rvc blockquote,.st>p,.fq-a p,.ss-prose p,.ss-txt,.bcopy p{color:#cfe4ff}
+.sc-panel figcaption span,.rvc small{color:#b4d3f7}
 .sc-panel figcaption b{text-shadow:0 1px 12px #000}
 .fq summary,.st-top span{text-shadow:0 1px 10px #000a}
-footer.foot,.fcta2{color:#c6cfe6}
+footer.foot,.fcta2{color:#cfe4ff}
 footer.foot .fcol a,.flegal a{color:#eef2ff}
 .showc .sc-panel figure,.sc-panel figure{padding:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .sc-web.livesite a{width:100%}
@@ -331,9 +331,35 @@ footer.foot .fcol a,.flegal a{color:#eef2ff}
 .sf img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;object-position:top left}
 
 /* round 6: clearer greys, dimmer planet */
-:root{--mute:#dbe2f3;--mute2:#bcc7e0}
+:root{--mute:#d3e8ff;--mute2:#bcc7e0}
 .planet-canvas{opacity:.32!important}
 body::after{background:linear-gradient(180deg,#04060fb3 0%,#04060f8c 45%,#04060fbf 100%)!important}
-main p,main li,main small,main figcaption span,main summary+*,footer p,footer li,footer a,.fq p,.rvc p,.st p,.stx p{color:#dbe2f3}
+main p,main li,main small,main figcaption span,main summary+*,footer p,footer li,footer a,.fq p,.rvc p,.st p,.stx p{color:#d3e8ff}
 main .eyebrow,main .kick{color:#5df0a8}
 main p,main li,main span,main small,main figcaption{opacity:1}
+
+/* round 7: planet more visible, text still clear; client logo strip */
+.planet-canvas{opacity:.62!important}
+body::after{background:linear-gradient(180deg,#04060f6e 0%,#04060f3d 45%,#04060f80 100%)!important}
+.head p,.cen p,.ahero .sub,main p,main li{text-shadow:0 1px 14px #04060f,0 0 26px #04060fcc}
+.clients{padding-block:clamp(28px,4vw,56px)}
+.cl-wrap{position:relative;display:flex;align-items:center;gap:12px}
+.cl-lane{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;cursor:grab;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);padding-block:10px}
+.cl-lane::-webkit-scrollbar{display:none}.cl-lane.drag{cursor:grabbing;user-select:none}
+.cl-track{display:flex;gap:18px;width:max-content;list-style:none;margin:0;padding:0}
+.cl{flex:none;display:grid;place-items:center;height:76px;min-width:170px;padding:0 26px;border-radius:18px;background:#f3f6ffee;box-shadow:0 10px 30px -12px #000a}
+.cl img{display:block;max-height:44px;max-width:150px;width:auto;height:auto;object-fit:contain}
+.cl-txt{display:flex;align-items:center;gap:12px;background:var(--glass2);box-shadow:inset 0 0 0 1px var(--line-strong);backdrop-filter:blur(8px)}
+.cl-txt b{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-size:16px}
+.cl-txt span{color:#fff;font-weight:600;white-space:nowrap;font-size:15px}
+.cl-arrow{flex:none;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;background:var(--glass2);color:#fff;font-size:18px;box-shadow:inset 0 0 0 1px var(--line-strong)}
+.cl-arrow:hover{background:var(--accent);color:var(--accent-ink)}
+@media(max-width:620px){.cl-arrow{display:none}.cl{min-width:140px;height:64px}}
+.clients .head,.clients .head h2{text-align:center;margin-inline:auto;max-width:none}
+
+.cl{background:#fff}
+.cl-dark{background:linear-gradient(135deg,#0c1228,#141c3a);box-shadow:inset 0 0 0 1px var(--line-strong),0 10px 30px -12px #000a}
+.cl-bleed{padding:0;overflow:hidden;min-width:0;width:200px}
+.cl-bleed img{max-height:none;max-width:none;width:100%;height:100%;object-fit:cover}
+.cl img{transition:transform .3s}.cl:hover img{transform:scale(1.06)}
+.cl-dark img{max-height:50px}
