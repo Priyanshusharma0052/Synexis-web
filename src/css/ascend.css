@@ -329,3 +329,11 @@ footer.foot .fcol a,.flegal a{color:#eef2ff}
 .ahero .kick,.ah-logos li,.ah-logos p,.eyebrow,.sc-panel figcaption b,.sc-panel figcaption span,.fq summary,.st-top span{text-shadow:0 1px 8px #04060fcc!important}
 .head p,.cen p,.ahero .sub{text-shadow:0 1px 12px #04060fe6!important}
 .sf img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;object-position:top left}
+
+/* round 6: clearer greys, dimmer planet */
+:root{--mute:#dbe2f3;--mute2:#bcc7e0}
+.planet-canvas{opacity:.32!important}
+body::after{background:linear-gradient(180deg,#04060fb3 0%,#04060f8c 45%,#04060fbf 100%)!important}
+main p,main li,main small,main figcaption span,main summary+*,footer p,footer li,footer a,.fq p,.rvc p,.st p,.stx p{color:#dbe2f3}
+main .eyebrow,main .kick{color:#5df0a8}
+main p,main li,main span,main small,main figcaption{opacity:1}

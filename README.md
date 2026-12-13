@@ -105,3 +105,4 @@ The morph captions are in morph.js. The home headline and intro text are in buil
 - `sites.py` lists the 8 live client sites; cards in the Websites section link to them (new tab).
 - Hero screenshots: run `python3 tools/capture_sites.py` on your own computer (needs playwright + pillow). It saves `src/img/sites/<key>.webp`; rebuild and the cards use them. Until then a styled placeholder shows.
 - Readability: planet opacity is `.planet-canvas{opacity:.5}` and the dark veil is `body::after` in `src/css/ascend.css` - tweak both there.
+- Reels: `tools/make_reels.py` regenerates the 5 reels (each animates what its title says). Output is committed to src/.
