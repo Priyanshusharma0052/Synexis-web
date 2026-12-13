@@ -328,3 +328,4 @@ footer.foot .fcol a,.flegal a{color:#eef2ff}
 /* softer shadows on small text: no dark blobs */
 .ahero .kick,.ah-logos li,.ah-logos p,.eyebrow,.sc-panel figcaption b,.sc-panel figcaption span,.fq summary,.st-top span{text-shadow:0 1px 8px #04060fcc!important}
 .head p,.cen p,.ahero .sub{text-shadow:0 1px 12px #04060fe6!important}
+.sf img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;object-position:top left}
