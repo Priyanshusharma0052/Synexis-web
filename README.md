@@ -100,3 +100,8 @@ The morph captions are in morph.js. The home headline and intro text are in buil
 - **FAQ:** 16 questions in `trust_sections.py` (`FAQ16`), 8 on the left and 8 on the right, with FAQ search markup. Answers only use facts from the existing site.
 - **Quick-contact rail:** WhatsApp, Instagram, Call and Map buttons, fixed on every page. Numbers and links come from `content.py` (`PHONES`, `SOCIAL`, `MAP`).
 - Scrolling rows: arrow buttons removed. They move automatically (time-based, also with reduce-motion on) and by finger or pointer; auto-motion resumes about 2 s after a touch.
+
+## Round 5 notes
+- `sites.py` lists the 8 live client sites; cards in the Websites section link to them (new tab).
+- Hero screenshots: run `python3 tools/capture_sites.py` on your own computer (needs playwright + pillow). It saves `src/img/sites/<key>.webp`; rebuild and the cards use them. Until then a styled placeholder shows.
+- Readability: planet opacity is `.planet-canvas{opacity:.5}` and the dark veil is `body::after` in `src/css/ascend.css` - tweak both there.

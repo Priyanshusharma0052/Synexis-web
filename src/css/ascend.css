@@ -2,7 +2,7 @@
    Loaded last. Colours live in the variables below. The planet is drawn by planet.js on .planet-canvas. */
 :root{
  color-scheme:dark;
- --bg:#04060f;--bg2:#060a18;--paper:#060a18;--ink:#f3f6ff;--white:#f3f6ff;--mute:#9aa6c4;--mute2:#6b7796;
+ --bg:#04060f;--bg2:#060a18;--paper:#060a18;--ink:#f3f6ff;--white:#f3f6ff;--mute:#bac4de;--mute2:#93a0c0;
  --line:rgba(150,175,230,.14);--card-line:rgba(150,175,230,.16);--line-strong:rgba(150,175,230,.26);
  --accent:#5df0a8;--accent2:#2fd38a;--accent-ink:#032018;--blue:#5df0a8;--coral:#5df0a8;
  --glass:rgba(12,18,38,.55);--glass2:rgba(16,24,48,.68);
@@ -13,7 +13,7 @@
 html{background:var(--bg)}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--b);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(70% 55% at 50% 105%,#10286b66,transparent 70%),radial-gradient(60% 40% at 50% -10%,#0d1a4a88,transparent 70%),var(--bg)}
-.planet-canvas{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;display:block;z-index:0;pointer-events:none}
+.planet-canvas{opacity:.5;position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;display:block;z-index:0;pointer-events:none}
 main,footer,.fcta2{position:relative;z-index:1}
 main{background:transparent}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -296,3 +296,35 @@ footer:not(.foot){background:transparent;color:var(--mute);border-color:var(--li
 .lane-nav{display:none!important}
 .lane,.trow{touch-action:pan-x pan-y;scroll-behavior:auto}
 @media(max-width:860px){.rvc{width:min(82vw,340px);padding:22px}.tl{width:clamp(150px,42vw,200px)}.lane{padding-inline:var(--pad)}}
+
+/* ---------- live website cards ---------- */
+.sc-web.livesite{width:min(82vw,440px);flex:none}
+.sc-web.livesite a{display:block;color:inherit}
+.sf{border-radius:20px;overflow:hidden;background:#0a1030;box-shadow:0 0 0 1px var(--line-strong),0 24px 50px -20px #000;transition:box-shadow .3s,translate .3s}
+.sc-web.livesite a:hover .sf,.sc-web.livesite a:focus-visible .sf{box-shadow:0 0 0 2px var(--accent),0 24px 56px -18px #5df0a866;translate:0 -4px}
+.sf-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#0d1436}
+.sf-bar i{width:9px;height:9px;border-radius:50%;background:#ffffff2e}
+.sf-bar u{margin-left:10px;flex:1;min-width:0;padding:4px 12px;border-radius:99px;background:#ffffff0f;color:var(--mute);font:500 12px var(--b);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-web.livesite img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;object-position:top;border-radius:0;box-shadow:none!important}
+.sf-ph{aspect-ratio:8/5;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:22px;background:radial-gradient(90% 90% at 80% 0%,hsl(var(--h) 80% 45%/.55),transparent 70%),linear-gradient(160deg,hsl(var(--h) 60% 18%),#070b1e)}
+.sf-ph b{font:800 clamp(22px,2.6vw,30px)/1.1 var(--d);letter-spacing:-.02em;color:#fff}.sf-ph span{color:#ffffffb8;font-size:14px}
+.ext{color:var(--accent);margin-left:2px}
+
+/* ---------- readability over the planet ---------- */
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,#04060f8c 0%,#04060f59 45%,#04060f99 100%)}
+.head h2,.cen h2,.ahero h1{text-shadow:0 2px 30px #000,0 0 60px #000a}
+.head p,.cen p,.ahero .sub,.ahero .kick,.ah-logos li,.ah-logos p{text-shadow:0 1px 14px #000,0 0 30px #000b}
+.head p,.cen p,.ahero .sub{color:#c6cfe6}
+.eyebrow{text-shadow:0 1px 12px #000}
+.rvc blockquote,.st>p,.fq-a p,.ss-prose p,.ss-txt,.bcopy p{color:#c6cfe6}
+.sc-panel figcaption span,.rvc small{color:#b4bfdb}
+.sc-panel figcaption b{text-shadow:0 1px 12px #000}
+.fq summary,.st-top span{text-shadow:0 1px 10px #000a}
+footer.foot,.fcta2{color:#c6cfe6}
+footer.foot .fcol a,.flegal a{color:#eef2ff}
+.showc .sc-panel figure,.sc-panel figure{padding:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.sc-web.livesite a{width:100%}
+.sc-web.livesite figcaption{padding:14px 4px 0}
+/* softer shadows on small text: no dark blobs */
+.ahero .kick,.ah-logos li,.ah-logos p,.eyebrow,.sc-panel figcaption b,.sc-panel figcaption span,.fq summary,.st-top span{text-shadow:0 1px 8px #04060fcc!important}
+.head p,.cen p,.ahero .sub{text-shadow:0 1px 12px #04060fe6!important}

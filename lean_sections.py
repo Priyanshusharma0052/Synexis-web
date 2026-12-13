@@ -179,3 +179,24 @@ def work_web(r):
 def work_apps(r):
     return _work(r,'apps','Apps','Apps your customers will use every day.',
       'Booking, ordering, tracking and wellness apps, from first idea to launch. Concept designs with made-up brands.',_lane(r,APPS,_app,'rev'))
+
+
+# ---- real websites: cards link to the live sites; picture = hero section screenshot (tools/capture_sites.py) ----
+from sites import SITES
+_ROOT=pathlib.Path(__file__).resolve().parent
+def _site(r,k,n,t,u):
+    host=u.split('//')[1].replace('www.','').rstrip('/')
+    hue=sum(map(ord,k))*37%360
+    if (_ROOT/'src'/'img'/'sites'/f'{k}.webp').exists():
+        pic=f'<img src="{r}assets/img/sites/{k}.webp" alt="Hero section of {e(n)}" loading="lazy" width="600" height="375">'
+    else:
+        pic=f'<div class="sf-ph" style="--h:{hue}"><b>{e(n)}</b><span>{e(t)}</span></div>'
+    return (f'<figure class="sc-web livesite"><a href="{u}" target="_blank" rel="noopener" aria-label="Visit {e(n)} ({host})">'
+            f'<div class="sf"><div class="sf-bar"><i></i><i></i><i></i><u>{host}</u></div>{pic}</div>'
+            f'<figcaption><b>{e(n)} <span class="ext" aria-hidden="true">↗</span></b><span>{e(t)}</span></figcaption></a></figure>')
+def work_web(r):
+    one=''.join(_site(r,*x) for x in SITES)
+    dup=one.replace('<figure','<figure aria-hidden="true"').replace('<a href','<a tabindex="-1" href')
+    lane=f'<div class="lane"><div class="ltrack">{one}{dup}{dup.replace("aria-hidden","data-x")}</div></div>'
+    return _work(r,'websites','Websites','Websites we have built, live on the web.',
+      'Tap a card to open the live site. Real projects for real estate, travel, healthcare, beauty and more.',lane,cta=True)
