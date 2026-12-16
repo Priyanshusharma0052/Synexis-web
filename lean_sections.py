@@ -1,6 +1,7 @@
 """Lean homepage: services (5 only), reels/web showcase (pagepilot style) and footer (ecomposer style)."""
 from html import escape as e
 from urllib.parse import quote
+SLUGS={'Digital Marketing':'digital-marketing-services','Web Development':'web-development-services','Social Media Marketing':'social-media-marketing-services','Performance Marketing':'performance-marketing-services','App Development':'app-development-services'}
 from content import SOCIAL, PHONES, EMAIL, ADDRESS, MAP, LOGO
 from details import dc
 from new_sections import WEBS, REELS, APPS, IMG
@@ -43,7 +44,7 @@ def _copy(r, i, n, pk):
     checks = ''.join(f'<li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{e(p)}</span></li>' for p in pts)
     return (f'<span class="ss-num">0{i+1}</span><p class="ss-lab">{lab}</p><h3>{e(h)}</h3><p class="ss-txt">{e(txt)}</p><ul class="ss-chk">{checks}</ul>'
             f'<div class="ss-act"><a class="btn solid" href="{r}contact-us/?service={quote(n)}">Start enquiry <span aria-hidden="true">→</span></a>'
-            f'<a class="ss-more" href="{r}contact-us/?service={quote(n)}"{dc(pk, False)}>Know more <span aria-hidden="true">→</span></a></div>')
+            f'<a class="ss-more" href="{r}contact-us/?service={quote(n)}"{dc(pk, False)}>Know more <span aria-hidden="true">→</span></a><a class="ss-more" href="{r}service/{SLUGS[n]}/">Full page <span aria-hidden="true">→</span></a></div>')
 
 def services5(r):
     stick = ''.join(f'<div class="ss-copy{" on" if i == 0 else ""}" data-i="{i}">{_copy(r, i, n, pk)}</div>' for i, (k, n, pk, d) in enumerate(SERVICES5))

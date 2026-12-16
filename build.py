@@ -7,7 +7,9 @@ from content import *
 from details import DETAILS, ABOUT, dc, MISSING
 from trust_sections import testimonials, faq16, rail
 from new_sections import hero_strip,stats,features,showcase,service_grid,audiences,why_grid,final_cta
-from lean_sections import services5, reels_section, video_hero, ticker, ascend_hero, work_reels, work_web, work_apps, footer as lean_footer, clients
+from i18n import LANGS, translate, relink, extras
+from svc_pages import page as svc_page, SLUG as SVC_SLUG
+from lean_sections import services5, reels_section, video_hero, ticker, ascend_hero, work_reels, work_web, work_apps, footer as lean_footer, clients, DETAIL
 from home_sections import home_hero, concepts, compare, playground, healthcheck, bento, JOURNEY, phone_story, toolbelt, showreel
 ROOT=pathlib.Path(__file__).parent; OUT=ROOT/'dist'
 def svc_img(k):
@@ -74,8 +76,7 @@ PAGES={ # path: (builder, title, description, extra scripts)
 '':(home,'Synexis Technologies - Digital Marketing Company in Dehradun','Web development and digital marketing agency in Dehradun: SEO, Google Ads, social media, websites and ecommerce.',['showcase','lean']),
 'about-us/':(about,'About Us | Synexis Technologies','About Synexis Technologies, a web and digital marketing agency in Dehradun.',[]),
 'our-services/':(services,'Our Services | Synexis Technologies','Web development, digital marketing, SEO, social media, design, apps and lead generation.',[]),
-'service/web-development-services/':(webdev,'Web Development Services in Dehradun | Synexis','Business websites, ecommerce, WordPress, web applications, UI/UX and support.',[]),
-'service/digital-marketing-services/':(dm,'Digital Marketing Services in Dehradun | Synexis','SEO, social media, Google Ads, content, conversion optimisation and reporting.',[]),
+**{f'service/{SVC_SLUG[n]}/':((lambda n:(lambda r:svc_page(r,n)))(n),f'{n} Services in Dehradun | Synexis',DETAIL[n][2],['svcpage']) for n in SVC_SLUG},
 'blogs/':(blogs,'Blogs | Synexis Technologies','Digital marketing and web development articles from Synexis Technologies.',[]),
 'contact-us/':(contact,'Contact Us | Synexis Technologies','Call, email or visit Synexis Technologies at Doon IT Park, Dehradun.',[]),
 }
@@ -84,8 +85,10 @@ LOADER='<div class="loader" aria-hidden="true">'+''.join(f'<div class="half {c}"
 
 def layout(path,r,body,title,desc,extra):
     nav=''.join(f'<a href="{r}{h}"{" aria-current=page" if h==path else ""}>{t}</a>' for t,h in NAV)
+    dd=''.join(f'<a href="{r}service/{SVC_SLUG[n]}/"{" aria-current=page" if path=="service/"+SVC_SLUG[n]+"/" else ""}>{n}</a>' for n in SVC_SLUG)
+    nav=nav.replace(f'<a href="{r}#services">Services</a>',f'<div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-haspopup="true">Services <i aria-hidden="true">▾</i></button><div class="ddm">{dd}<a class="all" href="{r}our-services/">All services →</a></div></div>')
     soc=''.join(f'<a href="{u}" target="_blank" rel="noopener">{t}</a>' for t,u in SOCIAL)
-    js=''.join(f'<script src="{r}assets/js/{s}.js"></script>\n' for s in extra+['art','motion','scroll','data','dialogs','footerdots'])
+    js=''.join(f'<script src="{r}assets/js/{s}.js"></script>\n' for s in extra+['art','motion','scroll','data','dialogs','footerdots','navdd'])
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -127,10 +130,15 @@ if __name__=='__main__':
     for path,(fn,title,desc,extra) in PAGES.items():
         r='../'*path.count('/')
         (OUT/path).mkdir(parents=True,exist_ok=True)
-        (OUT/path/'index.html').write_text(layout(path,r,fn(r),title,desc,extra),encoding='utf-8')
+        (OUT/path/'index.html').write_text(extras(layout(path,r,fn(r),title,desc,extra),r,path,'',SITE),encoding='utf-8')
+        for code in LANGS:   # translated copies at /jp/, /ch/ ...
+            lp=f'{code}/{path}'; lr='../'*lp.count('/')
+            doc=relink(layout(path,lr,fn(lr),title,desc,extra),lr,code)
+            (OUT/lp).mkdir(parents=True,exist_ok=True)
+            (OUT/lp/'index.html').write_text(extras(translate(doc,code),lr,path,code,SITE),encoding='utf-8')
     nf='<div class="wrap page-hero"><h1>Page not found</h1><p>That address does not exist.</p><a class="btn" href="/">Go to the homepage</a></div>'
     (OUT/'404.html').write_text(layout('404.html','/',nf,'Page not found | Synexis Technologies','Page not found',[]),encoding='utf-8')
-    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{SITE}/{p}</loc></url>\n' for p in PAGES)+'</urlset>\n')
+    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{SITE}/{p}</loc></url>\n' for p in [q for c in ['']+list(LANGS) for q in [(c+'/' if c else '')+k for k in PAGES]])+'</urlset>\n')
     (OUT/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
     print('Built',len(PAGES),'pages into dist/')
     if MISSING: print('WARNING: cards without pop-up content (add them to details.py):',sorted(MISSING))

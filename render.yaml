@@ -13,6 +13,15 @@ services:
         value: strict-origin-when-cross-origin
     routes:
       - type: redirect
+        source: /ja/*
+        destination: /jp/*
+      - type: redirect
+        source: /zh/*
+        destination: /ch/*
+      - type: redirect
+        source: /cn/*
+        destination: /ch/*
+      - type: redirect
         source: /service/seo-services
         destination: /our-services/
       - type: redirect
