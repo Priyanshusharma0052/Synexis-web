@@ -127,7 +127,7 @@ def footer(r):
     return f'''<section class="fcta2" aria-label="Start a project"><div class="wrap"><div class="fline" aria-hidden="true"></div>
 <p class="eyebrow" data-rise>Have a project in mind?</p><h2 class="words">{words("Have an idea? Let's build it together.")}</h2>
 <div class="fcta-row" data-rise><a class="btn solid" href="tel:{PHONES[0][0]}">Book a free discovery call <span aria-hidden="true">→</span></a><a class="btn glass" href="{r}contact-us/">Send a message</a></div></div></section>
-<footer class="foot"><div class="fearth" aria-hidden="true"></div><div class="wrap"><div class="fline" aria-hidden="true"></div>
+<footer class="foot"><div class="wrap"><div class="fline" aria-hidden="true"></div>
 <div class="fgrid">
  <div class="fbrand"><a class="brand" href="{r or './'}" aria-label="Synexis Technologies home"><img src="{r}assets/img/logo.webp" data-remote="{LOGO}" alt="Synexis Technologies"></a>
   <p class="ftag">Building brands. Driving growth. Your trusted partner for digital marketing, development and more.</p><ul class="fsoc" aria-label="Connect">{soc}</ul></div>

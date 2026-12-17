@@ -2,6 +2,7 @@
 from html import escape as e
 from urllib.parse import quote
 from lean_sections import DETAIL, SERVICES5
+from content import EMAIL, PHONES
 from svc_extra import X, WHY, REVIEWS, INDUSTRIES
 
 SLUG = {'Digital Marketing':'digital-marketing-services','Web Development':'web-development-services','Social Media Marketing':'social-media-marketing-services','Performance Marketing':'performance-marketing-services','App Development':'app-development-services'}
@@ -48,7 +49,9 @@ def page(r, n):
     cards=''.join(f'<article class="sv-card" style="--i:{i}"><span class="sv-n">0{i+1}</span><h3>{e(a)}</h3><p>{e(b)}</p></article>' for i,(a,b) in enumerate(items))
     tl=''.join(f'<li style="--i:{i}"><span>0{i+1}</span><div><h3>{e(s)}</h3><p>{e(STEPTXT[n][i])}</p></div></li>' for i,s in enumerate(steps))
     x=X[n]
-    faq=''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in FAQS[n][:0]+x['faq'])
+    fl=x['faq']; hh=(len(fl)+1)//2
+    col=lambda it:'<div class="fq-col">'+''.join(f'<details class="fq"><summary><span>{e(q)}</span><i aria-hidden="true"></i></summary><div class="fq-a"><p>{e(a)}</p></div></details>' for q,a in it)+'</div>'
+    faq=f'<div class="fq-grid">{col(fl[:hh])}{col(fl[hh:])}</div>'
     ov=''.join(f'<p>{e(t)}</p>' for t in x['ov']); fit=''.join(f'<li>{e(t)}</li>' for t in x['fit'])
     why=''.join(f'<article class="sv-card" style="--i:{i}"><span class="sv-n">0{i+1}</span><h3>{e(a)}</h3><p>{e(b)}</p></article>' for i,(a,b) in enumerate(WHY))
     tools=''.join(f'<span>{e(t)}</span>' for t in x['tools']); inds=''.join(f'<span>{e(t)}</span>' for t in INDUSTRIES)
@@ -59,7 +62,11 @@ def page(r, n):
     enq=f'{r}contact-us/?service={quote(n)}'
     return (f'<div class="svp" data-anim="{anim}" data-svc="{k}">'
       f'<section class="wrap sv-hero"><div class="sv-copy"><p class="eyebrow">{e(lab)} · {e(n)}</p><h1>{e(h)}</h1><p class="sv-lead">{e(txt)}</p><ul class="sv-chk">{chk}</ul>'
-      f'<div class="sv-act"><a class="btn solid" href="{enq}">Start enquiry →</a><a class="btn" href="{r}#services">All services</a></div></div>{visual(n)}</section>'
+      f'<div class="sv-act"><a class="btn" href="{r}our-services/">All services</a></div></div>'
+      f'<form class="sv-form" data-svc="{e(n)}" data-mail="{EMAIL}" data-wa="{PHONES[0][0].lstrip("+")}">{visual(n)}<h2>Get a free {e(n.lower())} quote</h2><p>Tell us about your project. We reply within one working day.</p>'
+      f'<div class="two"><input name="name" placeholder="Your name" required autocomplete="name"><input name="phone" type="tel" placeholder="Phone" required autocomplete="tel"></div>'
+      f'<input name="email" type="email" placeholder="Email (optional)" autocomplete="email"><textarea name="msg" rows="3" placeholder="What do you need?"></textarea>'
+      f'<button class="btn solid" type="submit">Send enquiry →</button><small>Opens your email app. Prefer chat? <a href="#" class="sv-wa">WhatsApp us</a></small></form></section>'
       f'<section class="wrap sv-stats">{stats}</section>'
       f'<section class="wrap"><div class="head cen"><p class="eyebrow">Overview</p><h2>{e(n)} that fits your business</h2></div><div class="sv-ov"><div>{ov}</div><aside class="sv-side"><h3>Best for</h3><ul>{fit}</ul></aside></div></section>'
       f'<section class="wrap"><div class="head cen"><p class="eyebrow">What is included</p><h2>Everything in {e(n.lower())}</h2></div><div class="sv-grid">{cards}</div></section>'
@@ -69,5 +76,5 @@ def page(r, n):
       f'<section class="wrap"><div class="head cen"><p class="eyebrow">How we work</p><h2>From first call to results</h2></div><ol class="sv-tl">{tl}</ol></section>'
       f'<section class="wrap"><div class="head cen"><p class="eyebrow">Industries</p><h2>Who we work with</h2></div><div class="sv-chips">{inds}</div></section>'
       f'<section class="wrap"><div class="head cen"><p class="eyebrow">Client reviews</p><h2>What clients say</h2></div><div class="sv-rv">{rv}</div></section>'
-      f'<section class="wrap sv-faq"><div class="head cen"><p class="eyebrow">Questions</p><h2>Good to know</h2></div>{faq}</section>'
+      f'<section class="wrap sv-faq"><div class="head cen"><p class="eyebrow">FAQ</p><h2>Questions we hear most</h2></div>{faq}</section>'
       f'<section class="wrap"><div class="sv-cta"><h2>Ready to start with {e(n.lower())}?</h2><a class="btn solid" href="{enq}">Start a conversation →</a></div><nav class="sv-more" aria-label="Other services">{others}</nav></section></div>')
