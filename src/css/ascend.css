@@ -530,3 +530,47 @@ footer.foot .fsoc a:hover{color:var(--accent)!important;border-color:var(--accen
 footer.foot .fword{opacity:.13!important}
 footer.foot .fbook{gap:16px}footer.foot .fbook i{display:grid;margin:0;flex:none;translate:none}
 footer.foot .fbook:hover i{translate:none}
+
+/* footer v3: wordmark back at the very bottom, tighter spacing */
+footer.foot .fword{position:relative!important;top:auto!important;opacity:.95!important;z-index:1;margin:clamp(8px,1.4vw,20px) 0 0!important;filter:drop-shadow(0 0 22px #ffffff26) drop-shadow(0 -6px 40px #ffffff14)!important}
+footer.foot .fword canvas{filter:none}
+footer.foot .fgrid{padding-top:clamp(120px,16vw,230px)!important;padding-bottom:18px!important}
+.fearth{top:0;left:12%;width:96%;opacity:1}
+.flegal{padding-top:16px;padding-bottom:6px}
+.fcta2{padding-block:clamp(44px,6vw,88px) clamp(26px,3vw,44px)!important}
+.fcta2 h2{margin-bottom:22px!important}
+footer.foot .fcol ul{gap:9px}
+@media(max-width:980px){.fearth{left:-20%;width:140%}}
+
+/* ===== service pages: no planet, aurora + grid backdrop instead ===== */
+body:has(.svp) .planet-canvas,body:has(.svp)::after{display:none!important}
+body:has(.svp){background:#050810}
+.svp{position:relative;isolation:isolate}
+.svp::before,.svp::after{content:"";position:fixed;z-index:-1;pointer-events:none}
+.svp::before{inset:0;background:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:64px 64px;-webkit-mask:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%);mask:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%);animation:gridmove 14s linear infinite}
+.svp::after{width:60vw;height:60vw;max-width:800px;max-height:800px;left:-10vw;top:-10vw;border-radius:50%;background:radial-gradient(#3df0a030,transparent 65%),radial-gradient(circle at 80% 60%,#4aa3ff26,transparent 60%);filter:blur(30px);animation:aur 16s ease-in-out infinite alternate}
+@keyframes gridmove{to{background-position:0 64px,64px 0}}
+@keyframes aur{to{transform:translate(55vw,25vh) scale(1.2)}}
+/* new service sections */
+.sv-ov{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:start;margin-top:30px}
+.sv-ov p{color:var(--mute);font-size:17px;line-height:1.75;margin:0 0 14px}
+.sv-side{background:var(--glass2);border:1px solid var(--line-strong);border-radius:22px;padding:26px}
+.sv-side h3{margin:0 0 14px}.sv-side ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.sv-side li{padding-left:24px;position:relative;color:var(--ink)}.sv-side li:before{content:"→";position:absolute;left:0;color:var(--accent)}
+.sv-chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+.sv-chips span{padding:12px 22px;border-radius:99px;border:1px solid var(--line-strong);background:var(--glass2);color:var(--ink);transition:.25s}
+.sv-chips span:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-4px)}
+.sv-plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.sv-plan{background:var(--glass2);border:1px solid var(--line-strong);border-radius:24px;padding:30px;display:flex;flex-direction:column;gap:14px}
+.sv-plan.hot{border-color:var(--accent);box-shadow:0 0 50px #3df0a01f}
+.sv-plan h3{margin:0;font-size:22px}.sv-plan p{margin:0;color:var(--mute)}
+.sv-plan ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;flex:1}.sv-plan li{padding-left:24px;position:relative}.sv-plan li:before{content:"✓";position:absolute;left:0;color:var(--accent)}
+.sv-rv{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.sv-rv blockquote{margin:0;background:var(--glass2);border:1px solid var(--line-strong);border-radius:22px;padding:26px;color:var(--ink);line-height:1.65}
+.sv-rv cite{display:block;margin-top:14px;color:var(--accent);font-style:normal;font-weight:600}
+.sv-faq{max-width:900px}
+@media(max-width:860px){.sv-ov,.sv-plans,.sv-rv{grid-template-columns:1fr}}
+.svp section.wrap{padding-block:clamp(26px,3.5vw,52px)!important;min-height:0!important}
+.svp .sv-hero{padding-top:20px!important}
+.svp .head,.svp .head h2{text-align:center;margin-inline:auto;max-width:none}
+footer.foot .fbook{white-space:nowrap;flex-wrap:nowrap}

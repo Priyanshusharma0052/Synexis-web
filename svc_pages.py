@@ -2,6 +2,7 @@
 from html import escape as e
 from urllib.parse import quote
 from lean_sections import DETAIL, SERVICES5
+from svc_extra import X, WHY, REVIEWS, INDUSTRIES
 
 SLUG = {'Digital Marketing':'digital-marketing-services','Web Development':'web-development-services','Social Media Marketing':'social-media-marketing-services','Performance Marketing':'performance-marketing-services','App Development':'app-development-services'}
 KEY = {n:k for k,n,_p,_d in SERVICES5}
@@ -46,14 +47,27 @@ def page(r, n):
     stats=''.join(f'<div><b>{e(a)}</b><span>{e(b)}</span></div>' for a,b in STATS[n])
     cards=''.join(f'<article class="sv-card" style="--i:{i}"><span class="sv-n">0{i+1}</span><h3>{e(a)}</h3><p>{e(b)}</p></article>' for i,(a,b) in enumerate(items))
     tl=''.join(f'<li style="--i:{i}"><span>0{i+1}</span><div><h3>{e(s)}</h3><p>{e(STEPTXT[n][i])}</p></div></li>' for i,s in enumerate(steps))
-    faq=''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in FAQS[n])
+    x=X[n]
+    faq=''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in FAQS[n][:0]+x['faq'])
+    ov=''.join(f'<p>{e(t)}</p>' for t in x['ov']); fit=''.join(f'<li>{e(t)}</li>' for t in x['fit'])
+    why=''.join(f'<article class="sv-card" style="--i:{i}"><span class="sv-n">0{i+1}</span><h3>{e(a)}</h3><p>{e(b)}</p></article>' for i,(a,b) in enumerate(WHY))
+    tools=''.join(f'<span>{e(t)}</span>' for t in x['tools']); inds=''.join(f'<span>{e(t)}</span>' for t in INDUSTRIES)
+    enq0=f'{r}contact-us/?service={quote(n)}'
+    plans=''.join(f'<article class="sv-plan{" hot" if i==1 else ""}" style="--i:{i}"><h3>{e(a)}</h3><p>{e(b)}</p><ul>{"".join(f"<li>{e(f)}</li>" for f in fs)}</ul><a class="btn{" solid" if i==1 else ""}" href="{enq0}">Get a quote</a></article>' for i,(a,b,fs) in enumerate(x['plans']))
+    rv=''.join(f'<blockquote class="rvx">“{e(t)}”<cite>{e(a)} · Google review</cite></blockquote>' for a,t in REVIEWS)
     others=''.join(f'<a href="{r}service/{SLUG[m]}/"><span>{e(m)}</span>→</a>' for _k,m,_p,_d in SERVICES5 if m!=n)
     enq=f'{r}contact-us/?service={quote(n)}'
     return (f'<div class="svp" data-anim="{anim}" data-svc="{k}">'
       f'<section class="wrap sv-hero"><div class="sv-copy"><p class="eyebrow">{e(lab)} · {e(n)}</p><h1>{e(h)}</h1><p class="sv-lead">{e(txt)}</p><ul class="sv-chk">{chk}</ul>'
       f'<div class="sv-act"><a class="btn solid" href="{enq}">Start enquiry →</a><a class="btn" href="{r}#services">All services</a></div></div>{visual(n)}</section>'
       f'<section class="wrap sv-stats">{stats}</section>'
+      f'<section class="wrap"><div class="head cen"><p class="eyebrow">Overview</p><h2>{e(n)} that fits your business</h2></div><div class="sv-ov"><div>{ov}</div><aside class="sv-side"><h3>Best for</h3><ul>{fit}</ul></aside></div></section>'
       f'<section class="wrap"><div class="head cen"><p class="eyebrow">What is included</p><h2>Everything in {e(n.lower())}</h2></div><div class="sv-grid">{cards}</div></section>'
+      f'<section class="wrap"><div class="head cen"><p class="eyebrow">Why Synexis</p><h2>Why businesses choose us</h2></div><div class="sv-grid">{why}</div></section>'
+      f'<section class="wrap"><div class="head cen"><p class="eyebrow">Tools and platforms</p><h2>What we work with</h2></div><div class="sv-chips">{tools}</div></section>'
+      f'<section class="wrap"><div class="head cen"><p class="eyebrow">Plans</p><h2>Choose how to start</h2></div><div class="sv-plans">{plans}</div></section>'
       f'<section class="wrap"><div class="head cen"><p class="eyebrow">How we work</p><h2>From first call to results</h2></div><ol class="sv-tl">{tl}</ol></section>'
+      f'<section class="wrap"><div class="head cen"><p class="eyebrow">Industries</p><h2>Who we work with</h2></div><div class="sv-chips">{inds}</div></section>'
+      f'<section class="wrap"><div class="head cen"><p class="eyebrow">Client reviews</p><h2>What clients say</h2></div><div class="sv-rv">{rv}</div></section>'
       f'<section class="wrap sv-faq"><div class="head cen"><p class="eyebrow">Questions</p><h2>Good to know</h2></div>{faq}</section>'
       f'<section class="wrap"><div class="sv-cta"><h2>Ready to start with {e(n.lower())}?</h2><a class="btn solid" href="{enq}">Start a conversation →</a></div><nav class="sv-more" aria-label="Other services">{others}</nav></section></div>')
