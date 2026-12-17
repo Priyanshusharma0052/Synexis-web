@@ -469,3 +469,64 @@ header.bar .ddm a.all{color:var(--accent)!important;border-top:1px solid var(--l
 .langsw a{padding:6px 12px;border-radius:99px;font-size:13px;color:var(--mute);transition:.2s}
 .langsw a:hover{color:var(--ink)}.langsw a[aria-current]{background:var(--accent);color:var(--accent-ink)}
 html[lang=ja] h1.words,html[lang=zh-CN] h1.words{font-size:clamp(32px,5.2vw,68px)!important;line-height:1.25!important}html[lang=ja] body,html[lang=zh-CN] body{font-family:"Noto Sans JP","Noto Sans SC","Hiragino Sans","Microsoft YaHei",system-ui,sans-serif}
+
+/* ===== premium black glossy footer ===== */
+.fcta2,footer.foot{background-image:none!important}
+.fcta2{background:linear-gradient(180deg,rgba(5,5,5,0),rgba(5,5,5,.9) 35%)!important}
+.fcta2::before{background:radial-gradient(#ffffff12,transparent 65%)!important;opacity:.6}
+footer.foot{position:relative;isolation:isolate;overflow:hidden;color:#9a9aa3;border-top:1px solid #ffffff14;
+ background:radial-gradient(60% 50% at 50% 0,#ffffff0d,transparent 70%),radial-gradient(40% 40% at 90% 10%,#ffffff08,transparent 70%),linear-gradient(180deg,rgba(11,11,13,.93),rgba(5,5,5,.94) 40%,rgba(3,3,3,.95))!important;
+ box-shadow:inset 0 1px 0 #ffffff1f,inset 0 60px 80px -60px #ffffff0a}
+footer.foot::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 30%,#ffffff07 45%,transparent 60%)}
+footer.foot .fline{background:linear-gradient(90deg,transparent,#ffffff40,transparent)!important}
+footer.foot .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1.1fr 1.3fr;gap:clamp(28px,4vw,64px);padding-block:clamp(40px,6vw,76px) 34px}
+footer.foot .fcol h4{color:#fff!important;font:600 12.5px var(--b);letter-spacing:.18em;text-transform:uppercase;margin:0 0 20px;position:relative;padding-bottom:12px}
+footer.foot .fcol h4::after{content:"";position:absolute;left:0;bottom:0;width:26px;height:1px;background:linear-gradient(90deg,#fff,transparent)}
+footer.foot .fcol ul{display:grid;gap:12px;list-style:none;margin:0;padding:0}
+footer.foot .fcol a,footer.foot .fsoc a,.flegal a{color:#d6d7dd!important;position:relative;display:inline-block;transition:color .25s,transform .25s,text-shadow .25s}
+footer.foot .fcol a:hover,footer.foot .fsoc a:hover,.flegal a:hover{color:#fff!important;transform:translateX(6px);text-shadow:0 0 14px #ffffff70}
+footer.foot .fcol a::before{content:"";position:absolute;left:-14px;top:50%;width:0;height:1px;background:#fff;transition:width .25s}
+footer.foot .fcol a:hover::before{width:9px}
+.fbrand .ftag{color:#8b8b94;max-width:30ch;margin:18px 0 20px;line-height:1.6}
+.fsoc{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+footer.foot .fsoc a{padding:8px 14px;border:1px solid #ffffff1f;border-radius:99px;font-size:13px;background:#ffffff08}
+footer.foot .fsoc a:hover{transform:translateY(-3px);border-color:#ffffff55;background:#ffffff12}
+.flegal{border-top:1px solid #ffffff12;padding-top:22px}
+footer.foot .flegal span{color:#6f6f78}
+/* Synexis wordmark: silver-white with soft glow, kept at the very bottom */
+.fword{opacity:.95;filter:drop-shadow(0 0 22px #ffffff26) drop-shadow(0 -6px 40px #ffffff14)}
+.fword span{color:#d9dbe2!important;text-shadow:0 0 40px #ffffff30}
+@media(max-width:980px){footer.foot .fgrid{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}}
+@media(max-width:560px){footer.foot .fgrid{grid-template-columns:1fr 1fr;gap:30px 20px}.fbrand,footer.foot .fgrid>.fcol:last-child{grid-column:1/-1}}
+.langsw a[aria-current]{background:#ffffff22;color:#fff}
+
+/* ===== footer, reference layout: earth + faint dotted wordmark on top, 4 columns, green accents ===== */
+footer.foot{padding-top:0}
+.fearth{position:absolute;z-index:-1;left:16%;top:5%;width:92%;aspect-ratio:1;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle at 38% 22%,#16283a 0,#0a1119 38%,#050607 62%),#050505;
+ box-shadow:inset 0 3px 0 #3df0a0b0,inset 0 26px 70px -24px #3df0a048,0 -8px 60px -10px #3df0a026;opacity:.85}
+.fearth::before{content:"";position:absolute;inset:0;border-radius:50%;opacity:.55;
+ background:radial-gradient(circle,#ffd9a0 0 1px,transparent 1.6px) 0 0/14px 17px,radial-gradient(circle,#ffe9c8 0 .8px,transparent 1.4px) 6px 8px/23px 19px;
+ -webkit-mask:radial-gradient(ellipse 46% 22% at 36% 12%,#000,transparent);mask:radial-gradient(ellipse 46% 22% at 36% 12%,#000,transparent)}
+.fearth::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(180deg,transparent 30%,#050505 62%)}
+footer.foot .fword{position:absolute;left:0;right:0;top:clamp(10px,3vw,50px);margin:0;opacity:.3;filter:none;z-index:0;pointer-events:none}
+footer.foot .fword canvas{filter:drop-shadow(0 0 14px #ffffff22)}
+footer.foot .wrap{position:relative;z-index:2}
+footer.foot .fgrid{padding-top:clamp(150px,24vw,340px);align-items:start}
+footer.foot .fgrid>*{position:relative}
+footer.foot .fgrid>.fcol,footer.foot .fgrid>.fbrand~.fcol{padding-left:clamp(0px,2.6vw,40px)}
+@media(min-width:981px){footer.foot .fgrid>.fcol{border-left:1px solid #ffffff14}}
+footer.foot .fcol h4{color:var(--accent)!important;display:flex;align-items:center;gap:14px;padding:0}
+footer.foot .fcol h4::after{position:static;flex:1;width:auto;height:1px;background:#ffffff1f}
+footer.foot .fcol a::before{display:none}
+.fbrand .brand img{height:46px;width:auto}
+.fsoc a{width:42px;height:42px;display:grid!important;place-items:center;padding:0!important;border-radius:50%!important;font:600 13px var(--b);text-transform:none}
+footer.foot .fsoc a:hover{color:var(--accent)!important;border-color:var(--accent)!important}
+.fbook{display:inline-flex;align-items:center;gap:14px;margin-top:22px;padding:10px 10px 10px 24px;border:1px solid var(--accent);border-radius:99px;color:#fff!important;transition:.25s}
+.fbook i{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#04140c;display:grid;place-items:center;font-style:normal;margin:0!important}
+.fbook:hover{box-shadow:0 0 28px #3df0a040;transform:translateY(-2px)}
+.flegal{align-items:center}.fmark{height:26px;width:auto;opacity:.7;margin-inline:auto}
+@media(max-width:980px){footer.foot .fgrid>.fcol{padding-left:0}.fearth{left:-20%;width:140%}}
+footer.foot .fword{opacity:.13!important}
+footer.foot .fbook{gap:16px}footer.foot .fbook i{display:grid;margin:0;flex:none;translate:none}
+footer.foot .fbook:hover i{translate:none}

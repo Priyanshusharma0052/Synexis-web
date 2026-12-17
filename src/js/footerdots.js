@@ -48,8 +48,8 @@ function draw(now){
   }
   const path=lit?hot:base;path.moveTo(x+r,y);path.arc(x,y,Math.max(r,.1),0,6.2832);
  }
- ctx.fillStyle='#e6ebff';ctx.fill(base);
- ctx.fillStyle='#6fa2ff';ctx.fill(hot);
+ ctx.fillStyle='#b8bfcc';ctx.fill(base);
+ ctx.fillStyle='#ffffff';ctx.fill(hot);
 }
 
 function loop(now){if(!visible){raf=0;return}draw(now);raf=requestAnimationFrame(loop)}

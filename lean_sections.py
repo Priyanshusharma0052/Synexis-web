@@ -119,24 +119,24 @@ ICON = {
 }
 
 def footer(r):
-    soc = ''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{t}<i aria-hidden="true">↗</i></a></li>' for t, u in SOCIAL)
+    ab = {'Instagram': 'ig', 'LinkedIn': 'in', 'Facebook': 'f', 'GoodFirms': 'GF', 'DesignRush': 'DR'}
+    soc = ''.join(f'<li><a href="{u}" target="_blank" rel="noopener" aria-label="{t}" title="{t}">{ab.get(t, t[:2])}</a></li>' for t, u in SOCIAL)
     a = lambda items: ''.join(f'<li><a href="{r}{h}">{t}</a></li>' for t, h in items)
-    studio = a([('Work', '#work'), ('Services', '#services'), ('About', 'about-us/'), ('Contact', 'contact-us/'), ('Insights', 'blogs/')])
-    svc = ''.join(f'<li><a href="{r}contact-us/?service={quote(n)}">{e(n)}</a></li>' for _, n, _, _ in SERVICES5)
+    quick = f'<li><a href="{r or "./"}">Home</a></li>' + a([('About', 'about-us/'), ('All Services', 'our-services/'), ('Work', '#work'), ('Contact Us', 'contact-us/')])
+    svc = ''.join(f'<li><a href="{r}service/{SLUGS[n]}/">{e(n)}</a></li>' for _, n, _, _ in SERVICES5)
     return f'''<section class="fcta2" aria-label="Start a project"><div class="wrap"><div class="fline" aria-hidden="true"></div>
 <p class="eyebrow" data-rise>Have a project in mind?</p><h2 class="words">{words("Have an idea? Let's build it together.")}</h2>
 <div class="fcta-row" data-rise><a class="btn solid" href="tel:{PHONES[0][0]}">Book a free discovery call <span aria-hidden="true">→</span></a><a class="btn glass" href="{r}contact-us/">Send a message</a></div></div></section>
-<footer class="foot"><div class="wrap"><div class="fline" aria-hidden="true"></div>
+<footer class="foot"><div class="fearth" aria-hidden="true"></div><div class="fword" role="img" aria-label="Synexis"><canvas aria-hidden="true"></canvas><span aria-hidden="true">synexis</span></div><div class="wrap"><div class="fline" aria-hidden="true"></div>
 <div class="fgrid">
  <div class="fbrand"><a class="brand" href="{r or './'}" aria-label="Synexis Technologies home"><img src="{r}assets/img/logo.webp" data-remote="{LOGO}" alt="Synexis Technologies"></a>
-  </div>
- <nav class="fcol" aria-label="Studio"><h4>Studio</h4><ul>{studio}</ul></nav>
- <nav class="fcol" aria-label="Connect"><h4>Connect</h4><ul>{soc}</ul></nav>
- <div class="fcol"><h4>Contact</h4><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="tel:{PHONES[0][0]}">{PHONES[0][1]}</a></li><li><a href="tel:{PHONES[1][0]}">{PHONES[1][1]}</a></li><li><a href="{r}contact-us/">Book a free call</a></li></ul></div>
+  <p class="ftag">Building brands. Driving growth. Your trusted partner for digital marketing, development and more.</p><ul class="fsoc" aria-label="Connect">{soc}</ul></div>
+ <nav class="fcol" aria-label="Quick Links"><h4>Quick Links</h4><ul>{quick}</ul></nav>
+ <nav class="fcol" aria-label="Our Services"><h4>Our Services</h4><ul>{svc}</ul></nav>
+ <div class="fcol"><h4>Contact</h4><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="tel:{PHONES[0][0]}">{PHONES[0][1]}</a></li><li><a href="tel:{PHONES[1][0]}">{PHONES[1][1]}</a></li></ul><a class="fbook" href="{r}contact-us/">Book a free call <i aria-hidden="true">→</i></a></div>
 </div>
-<div class="flegal"><span>Synexis · Web &amp; Digital Marketing Studio · ©2026 · Dehradun / India</span><a href="{r}sitemap.xml">Sitemap</a><a class="ftop" href="#">Back to top <i aria-hidden="true">↑</i></a></div>
-</div>
-<div class="fword" role="img" aria-label="Synexis"><canvas aria-hidden="true"></canvas><span aria-hidden="true">synexis</span></div></footer>'''
+<div class="flegal"><span>Synexis · Web &amp; Digital Marketing Studio · ©2026 · Dehradun / India</span><img class="fmark" src="{r}assets/img/logo.webp" alt="" aria-hidden="true"><a href="{r}sitemap.xml">Sitemap</a><a class="ftop" href="#">Back to top <i aria-hidden="true">↑</i></a></div>
+</div></footer>'''
 
 
 TICK = [("Web development", "Building"), ("SEO", "Running"), ("Social media", "Scheduled"), ("Google Ads", "Optimising"), ("App development", "In review"), ("Reels", "Rendering"), ("Reports", "Sent")]
