@@ -8,7 +8,8 @@ from details import DETAILS, ABOUT, dc, MISSING
 from trust_sections import testimonials, faq16, rail
 from new_sections import hero_strip,stats,features,showcase,service_grid,audiences,why_grid,final_cta
 from i18n import LANGS, translate, relink, extras
-from svc_pages import page as svc_page, SLUG as SVC_SLUG
+from svc2 import page as svc_page
+from svc_pages import SLUG as SVC_SLUG
 from lean_sections import services5, reels_section, video_hero, ticker, ascend_hero, work_reels, work_web, work_apps, footer as lean_footer, clients, DETAIL
 from home_sections import home_hero, concepts, compare, playground, healthcheck, bento, JOURNEY, phone_story, toolbelt, showreel
 ROOT=pathlib.Path(__file__).parent; OUT=ROOT/'dist'
@@ -76,7 +77,7 @@ PAGES={ # path: (builder, title, description, extra scripts)
 '':(home,'Synexis Technologies - Digital Marketing Company in Dehradun','Web development and digital marketing agency in Dehradun: SEO, Google Ads, social media, websites and ecommerce.',['showcase','lean']),
 'about-us/':(about,'About Us | Synexis Technologies','About Synexis Technologies, a web and digital marketing agency in Dehradun.',[]),
 'our-services/':(services,'Our Services | Synexis Technologies','Web development, digital marketing, SEO, social media, design, apps and lead generation.',[]),
-**{f'service/{SVC_SLUG[n]}/':((lambda n:(lambda r:svc_page(r,n)))(n),f'{n} Services in Dehradun | Synexis',DETAIL[n][2],['svcpage']) for n in SVC_SLUG},
+**{f'service/{SVC_SLUG[n]}/':((lambda n:(lambda r:svc_page(r,n)))(n),f'{n} Services in Dehradun | Synexis',DETAIL[n][2],['svc2']) for n in SVC_SLUG},
 'blogs/':(blogs,'Blogs | Synexis Technologies','Digital marketing and web development articles from Synexis Technologies.',[]),
 'contact-us/':(contact,'Contact Us | Synexis Technologies','Call, email or visit Synexis Technologies at Doon IT Park, Dehradun.',[]),
 }
@@ -88,7 +89,7 @@ def layout(path,r,body,title,desc,extra):
     dd=''.join(f'<a href="{r}service/{SVC_SLUG[n]}/"{" aria-current=page" if path=="service/"+SVC_SLUG[n]+"/" else ""}>{n}</a>' for n in SVC_SLUG)
     nav=nav.replace(f'<a href="{r}#services">Services</a>',f'<div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-haspopup="true">Services <i aria-hidden="true">▾</i></button><div class="ddm">{dd}<a class="all" href="{r}our-services/">All services →</a></div></div>')
     soc=''.join(f'<a href="{u}" target="_blank" rel="noopener">{t}</a>' for t,u in SOCIAL)
-    js=''.join(f'<script src="{r}assets/js/{s}.js"></script>\n' for s in extra+['art','motion','scroll','data','dialogs','footerdots','navdd'])
+    js=''.join(f'<script src="{r}assets/js/{s}.js"></script>\n' for s in extra+['art','motion','scroll','data','dialogs','footerdots','navdd','spatial'])
     return f'''<!doctype html>
 <html lang="en">
 <head>

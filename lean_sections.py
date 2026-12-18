@@ -108,7 +108,7 @@ def reels_section(r):
             f'<p>Pick a starting point and we make it fit your brand. Hover a reel to play it. All shown are concept designs with made-up brands.</p></div>'
             f'<div class="sc-tabs" role="tablist" aria-label="Type of work">{bar}</div>'
             f'<div class="sc-panel" id="p-reels" role="tabpanel" aria-labelledby="t-reels">{track(REELS, _reel)}</div>'
-            f'<div class="sc-panel" id="p-web" role="tabpanel" aria-labelledby="t-web" hidden>{track(WEBS, _web, "rev")}</div>'
+            f'<div class="sc-panel" id="p-web" role="tabpanel" aria-labelledby="t-web" hidden>{track(WEBS, _web)}{track(APPS, _app, "rev")}</div>'
             f'<p class="sc-cta"><a class="btn solid" href="{r}contact-us/">Get yours made <span aria-hidden="true">→</span></a></p></section>')
 
 # ---------- footer (ecomposer layout: brand + 4 link columns, CTA block, legal row) ----------
