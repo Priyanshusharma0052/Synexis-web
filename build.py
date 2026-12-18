@@ -89,7 +89,7 @@ def layout(path,r,body,title,desc,extra):
     dd=''.join(f'<a href="{r}service/{SVC_SLUG[n]}/"{" aria-current=page" if path=="service/"+SVC_SLUG[n]+"/" else ""}>{n}</a>' for n in SVC_SLUG)
     nav=nav.replace(f'<a href="{r}#services">Services</a>',f'<div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-haspopup="true">Services <i aria-hidden="true">▾</i></button><div class="ddm">{dd}<a class="all" href="{r}our-services/">All services →</a></div></div>')
     soc=''.join(f'<a href="{u}" target="_blank" rel="noopener">{t}</a>' for t,u in SOCIAL)
-    js=''.join(f'<script src="{r}assets/js/{s}.js"></script>\n' for s in extra+['art','motion','scroll','data','dialogs','footerdots','navdd','spatial'])
+    js=''.join(f'<script src="{r}assets/js/{s}.js"></script>\n' for s in extra+['art','motion','scroll','data','dialogs','footerdots','navdd'])
     return f'''<!doctype html>
 <html lang="en">
 <head>

@@ -92,8 +92,8 @@ def why(n):
         t = ''.join(f'<article class="bt rv tilt b{i}"><h3>{e(a)}</h3><p>{e(b)}</p></article>' for i, (a, b) in enumerate(WHY))
         return sec('web-why', 'Why Synexis', 'Built like engineers, run like partners', f'<div class="bento">{t}</div>')
     if n == 'Social Media Marketing':
-        t = ''.join(f'<div class="bub rv {"me" if i % 2 else ""}"><b>{e(a)}</b><p>{e(b)}</p></div>' for i, (a, b) in enumerate(WHY))
-        return sec('soc-why', 'Why Synexis', 'What brands tell us they love', f'<div class="chat">{t}</div>')
+        t = ''.join(f'<div class="sbub rv {"me" if i % 2 else ""}"><b>{e(a)}</b><p>{e(b)}</p></div>' for i, (a, b) in enumerate(WHY))
+        return sec('soc-why', 'Why Synexis', 'What brands tell us they love', f'<div class="sbchat">{t}</div>')
     if n == 'Performance Marketing':
         rows = ''.join(f'<tr class="rv"><td>{e(a)}</td><td class="no">{("Reports after the month ends","Offshore, anonymous support","Vague scope and add-ons","Lock-in contracts","Slow replies","Disappears after launch")[i]}</td><td class="yes">{e(b)}</td></tr>' for i, (a, b) in enumerate(WHY))
         return sec('perf-why', 'Why Synexis', 'Typical agency vs Synexis', f'<div class="cmp"><table><thead><tr><th></th><th>Typical agency</th><th>Synexis</th></tr></thead><tbody>{rows}</tbody></table></div>')
