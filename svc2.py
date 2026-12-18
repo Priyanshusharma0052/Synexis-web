@@ -10,7 +10,7 @@ LABEL = {'Digital Marketing': 'Growth marketing', 'Web Development': 'Web engine
 HASH = ['a3f9c21', '7be40d8', 'c1d92f5', '5e8a0b3']
 
 def sec(cls, eb, h2, body, lt=False):
-    return f'<section class="sp-s {cls}{" lt" if lt else ""}"><div class="sp-in"><div class="sp-h rv"><p class="sp-eb">{e(eb)}</p><h2>{e(h2)}</h2></div>{body}</div></section>'
+    return f'<section class="sp-s {cls}{" sp-lt" if lt else ""}"><div class="sp-in"><div class="sp-h rv"><p class="sp-eb">{e(eb)}</p><h2>{e(h2)}</h2></div>{body}</div></section>'
 
 def spans(s): return ''.join(f'<span>{e(t)}</span>' for t in s)
 

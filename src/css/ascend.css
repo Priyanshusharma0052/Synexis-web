@@ -573,12 +573,12 @@ body:has(.sp) .planet-canvas,body:has(.sp)::after{display:none!important}
 .sp-in{width:min(1200px,100% - 2*clamp(16px,4vw,48px));margin-inline:auto;position:relative}
 .sp-s{padding:clamp(40px,6vw,84px) 0;position:relative}
 .sp-s:nth-of-type(even){background:var(--bg2)}
-.sp-s.lt{background:var(--ltbg);--ink:var(--ltink);--mute:var(--ltmute);--line:var(--ltline);--card:#fff}
-.sp-s.lt .sp-bg{display:none}
+.sp-s.sp-lt{background:var(--ltbg);--ink:var(--ltink);--mute:var(--ltmute);--line:var(--ltline);--card:#fff}
+.sp-s.sp-lt .sp-bg{display:none}
 .sp-h{text-align:center;max-width:760px;margin:0 auto clamp(26px,4vw,48px)}
 .sp-h h2{font-size:clamp(28px,4.2vw,50px);line-height:1.1;margin:10px 0 0;letter-spacing:-.02em}
 .sp-eb{font:600 12.5px var(--b);letter-spacing:.2em;text-transform:uppercase;color:var(--a)!important;margin:0}
-.sp-s.lt .sp-eb{color:color-mix(in srgb,var(--a) 70%,#000)!important}
+.sp-s.sp-lt .sp-eb{color:color-mix(in srgb,var(--a) 70%,#000)!important}
 /* reveal: each page enters differently */
 .rv{opacity:0;transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*.07s)}
 .rv.in{opacity:1;transform:none!important}
@@ -796,13 +796,24 @@ main .head,main .wrap.head,.head.cen{margin-bottom:clamp(10px,1.6vw,20px)!import
 /* ===== service pages: light and dark blended as one colour palette ===== */
 .sp{background:linear-gradient(180deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 82%,var(--a)) 38%,var(--bg) 62%,color-mix(in srgb,var(--bg) 86%,var(--a2)) 86%,var(--bg) 100%)}
 .sp-s:nth-of-type(even){background:linear-gradient(180deg,transparent,var(--bg2) 30%,var(--bg2) 70%,transparent)}
-.sp-s.lt{background:var(--ltbg);box-shadow:0 0 0 0 transparent;position:relative;z-index:1}
-.sp-s.lt::before,.sp-s.lt::after{content:"";position:absolute;left:0;right:0;height:clamp(24px,3.4vw,48px);pointer-events:none;z-index:-1}
-.sp-s.lt::before{top:calc(clamp(24px,3.4vw,48px)*-1);background:linear-gradient(180deg,transparent,var(--ltbg))}
-.sp-s.lt::after{bottom:calc(clamp(24px,3.4vw,48px)*-1);background:linear-gradient(0deg,transparent,var(--ltbg))}
-.sp-s.lt{--ltbg:color-mix(in srgb,var(--ltbg0,#fff) 100%,transparent)}
-.sp[data-svc=marketing]{--ltbg0:#fff6e6}.sp[data-svc=social]{--ltbg0:#fff0f8}.sp[data-svc=app]{--ltbg0:#eef0ff}
-.sp-s.lt{background:linear-gradient(180deg,color-mix(in srgb,var(--ltbg0) 92%,var(--a)),var(--ltbg0) 30%,var(--ltbg0) 70%,color-mix(in srgb,var(--ltbg0) 92%,var(--a2)))}
-.sp-s.lt::before{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--ltbg0) 92%,var(--a)))}
-.sp-s.lt::after{background:linear-gradient(0deg,transparent,color-mix(in srgb,var(--ltbg0) 92%,var(--a2)))}
-.sp-s,.sp-s.lt{border-radius:0!important;clip-path:none!important}
+.sp-s.sp-lt{background:var(--ltbg);box-shadow:0 0 0 0 transparent;position:relative;z-index:1}
+.sp-s.sp-lt::before,.sp-s.sp-lt::after{content:"";position:absolute;left:0;right:0;height:clamp(24px,3.4vw,48px);pointer-events:none;z-index:-1}
+.sp-s.sp-lt::before{top:calc(clamp(24px,3.4vw,48px)*-1);background:linear-gradient(180deg,transparent,var(--ltbg))}
+.sp-s.sp-lt::after{bottom:calc(clamp(24px,3.4vw,48px)*-1);background:linear-gradient(0deg,transparent,var(--ltbg))}
+.sp-s.sp-lt{--ltbg:color-mix(in srgb,var(--ltbg0,#fff) 100%,transparent)}
+/* dimmed light sections: the pastel is blended with the page's own dark colour and a little of its accent, so the band is calmer
+   and the white cards and dark text stand out. Raise the first percentage for brighter, lower it for darker. */
+.sp{--ltbg0:color-mix(in srgb,#fff6e6 66%,var(--bg))}
+.sp[data-svc=marketing]{--ltbg0:color-mix(in srgb,#fff6e6 66%,#0b1020)}
+.sp[data-svc=social]{--ltbg0:color-mix(in srgb,color-mix(in srgb,#fff0f8 66%,#17061f) 88%,#ff4fa3)}
+.sp[data-svc=app]{--ltbg0:color-mix(in srgb,color-mix(in srgb,#eef0ff 66%,#0a0a24) 88%,#8b7bff)}
+.sp-s.sp-lt{--ltmute:color-mix(in srgb,var(--ltink) 86%,var(--ltbg0))}
+.sp-s.sp-lt{background:linear-gradient(180deg,color-mix(in srgb,var(--ltbg0) 86%,var(--a)),var(--ltbg0) 30%,var(--ltbg0) 70%,color-mix(in srgb,var(--ltbg0) 86%,var(--a2)))}
+.sp-s.sp-lt::before{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--ltbg0) 86%,var(--a)))}
+.sp-s.sp-lt::after{background:linear-gradient(0deg,transparent,color-mix(in srgb,var(--ltbg0) 86%,var(--a2)))}
+.sp-s,.sp-s.sp-lt{border-radius:0!important;clip-path:none!important}
+
+/* small coloured labels inside the dimmed light sections: darker, so they read clearly */
+.sp-s.sp-lt .sp-eb{color:color-mix(in srgb,var(--a) 38%,#000)!important}
+.sp-s.sp-lt .road em,.sp-s.sp-lt .hint,.sp-s.sp-lt .sp-h p{color:color-mix(in srgb,var(--a) 42%,#000)}
+.sp-s.sp-lt .hint{color:var(--ltink)}

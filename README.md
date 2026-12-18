@@ -106,3 +106,8 @@ The morph captions are in morph.js. The home headline and intro text are in buil
 - Hero screenshots: run `python3 tools/capture_sites.py` on your own computer (needs playwright + pillow). It saves `src/img/sites/<key>.webp`; rebuild and the cards use them. Until then a styled placeholder shows.
 - Readability: planet opacity is `.planet-canvas{opacity:.5}` and the dark veil is `body::after` in `src/css/ascend.css` - tweak both there.
 - Reels: `tools/make_reels.py` regenerates the 5 reels (each animates what its title says). Output is committed to src/.
+
+## Round 8: blank space and brightness on service pages
+- **Blank space fixed.** The light sections on the Social media and App pages used the class `lt`, which `home.css` still defines as `height:380vh` for the old homepage video section. Every light section was stretched to 3.8 screens tall with about 3,000px of empty space. They now use `sp-lt` (set in `svc2.py`, styled in `ascend.css`). Rule of thumb: do not reuse short class names (`lt`, `cur`, `big`) that older CSS may already define.
+- **Calmer light sections.** The pastel bands are blended with each page's own dark colour and accent (`--ltbg0` near the end of `ascend.css`; the first percentage is the brightness, raise it for brighter, lower it for darker). White cards and dark text now stand out; small labels in those bands are darker. Text on cards and chips was checked at 4.5:1 contrast or better.
+- All 10 pages were scanned at desktop and phone width for large empty areas under or between sections; none remain.
