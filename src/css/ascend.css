@@ -75,10 +75,10 @@ header.bar nav a:hover,header.bar nav a[aria-current]{color:var(--ink)!important
 .ahero .row{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-start}
 .spatial-scene{position:absolute;z-index:0;inset:19% max(2vw,calc((100% - 1180px)/2)) 10% auto;margin:auto;width:min(600px,52vw);perspective:1100px;pointer-events:none;opacity:.72}
 .s-halo{position:absolute;inset:20% 20%;border-radius:50%;background:radial-gradient(circle,#5df0a82b 0 8%,#5df0a810 34%,transparent 68%);filter:blur(7px);animation:s-breathe 7s ease-in-out infinite alternate}
-.s-orb{position:absolute;left:50%;top:50%;width:min(290px,48vw);aspect-ratio:1;transform-style:preserve-3d;transform:translate(-50%,-50%) rotateX(65deg) rotateZ(-25deg);animation:s-float 13s ease-in-out infinite alternate}
-.s-orb::before,.s-orb::after{content:"";position:absolute;inset:0;border-radius:32%;background:linear-gradient(135deg,#8fffc935,#2a65ff16);border:1px solid #d8ffe761;box-shadow:inset 22px 22px 36px #fff2,inset -25px -28px 45px #102064aa,0 30px 70px #0008;backdrop-filter:blur(14px)}
-.s-orb::after{inset:15%;border-radius:45%;transform:translateZ(38px);background:radial-gradient(circle at 30% 25%,#ffffffb8,transparent 9%),linear-gradient(135deg,#5df0a83d,#2c5dff3b)}
-.s-orb i{position:absolute;border:1px solid #5df0a877;border-radius:50%;inset:-18%;transform:translateZ(18px)}.s-orb i:nth-child(2){inset:-34% 7%;transform:translateZ(30px) rotateX(65deg)}.s-orb i:nth-child(3){inset:6% -32%;transform:translateZ(22px) rotateY(65deg)}
+.s-orb{position:absolute;left:50%;top:50%;width:min(330px,48vw);aspect-ratio:1;transform-style:preserve-3d;transform:translate(-50%,-50%) rotateX(18deg) rotateZ(-18deg);animation:s-float 13s ease-in-out infinite alternate}
+.s-orb::before,.s-orb::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 31% 24%,#fff8 0 3%,transparent 12%),radial-gradient(circle at 35% 29%,#8fffc960,transparent 32%),radial-gradient(circle at 75% 75%,#172b8c 0,transparent 47%),linear-gradient(145deg,#132f63,#051229 70%);border:1px solid #d8ffe784;box-shadow:inset 25px 25px 50px #fff2,inset -28px -34px 60px #02040fd9,0 32px 90px #000b;backdrop-filter:blur(14px)}
+.s-orb::after{inset:7%;transform:translateZ(30px);background:repeating-linear-gradient(0deg,transparent 0 24px,#b9fff319 25px 26px),repeating-linear-gradient(90deg,transparent 0 33px,#b9fff315 34px 35px);mask-image:radial-gradient(circle,#000 56%,transparent 69%);opacity:.75}
+.s-orb i{position:absolute;border:1px solid #9dffdc8f;border-radius:50%;inset:-20%;transform:translateZ(42px)}.s-orb i:nth-child(2){inset:-36% 5%;transform:translateZ(36px) rotateX(68deg)}.s-orb i:nth-child(3){inset:5% -36%;transform:translateZ(28px) rotateY(68deg)}
 .s-card{position:absolute;display:grid;gap:2px;padding:13px 16px;min-width:116px;border:1px solid #ffffff4a;border-radius:18px;background:linear-gradient(145deg,#ffffff2a,#ffffff0b);box-shadow:0 20px 45px #0007,inset 0 1px #fff5;backdrop-filter:blur(16px);color:#effff8;transform:translateZ(50px);animation:s-card 7s ease-in-out infinite alternate}.s-card b{color:var(--accent);font-size:20px}.s-card span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.s-card-a{left:5%;top:22%}.s-card-b{right:5%;top:38%;animation-delay:-2s}.s-card-c{left:22%;bottom:8%;animation-delay:-4s}
 @keyframes s-float{to{transform:translate(-50%,-54%) rotateX(58deg) rotateZ(14deg)}}@keyframes s-breathe{to{transform:scale(1.18);opacity:.7}}@keyframes s-card{to{translate:0 -14px;rotate:2deg}}
 .ah-logos{position:relative;z-index:2;padding:0 var(--pad) clamp(30px,5vw,60px);display:flex;flex-direction:column;align-items:center;gap:14px}
@@ -182,6 +182,7 @@ footer.foot .fcol a:hover,.flegal a:hover{color:var(--accent)}
 .project-gallery img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;object-position:top;transition:transform .45s ease}
 .project-gallery a:hover img{transform:scale(1.04)}
 .project-gallery span{display:flex;justify-content:space-between;align-items:center;padding:13px 15px;font-weight:700}.project-gallery b{color:var(--accent);font-size:18px}
+.content-gallery{padding-block:clamp(28px,5vw,72px)!important}.content-gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}.content-gallery-grid article{overflow:hidden;border:1px solid var(--line-strong);border-radius:22px;background:linear-gradient(160deg,#152242cc,#0a1024);box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s}.content-gallery-grid article:hover{transform:translateY(-8px);box-shadow:0 28px 60px -28px #000}.content-gallery-grid img{display:block;width:100%;aspect-ratio:1.7;object-fit:cover}.content-gallery-grid article>div{padding:18px 19px 22px}.content-gallery-grid span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:800}.content-gallery-grid h3{margin:14px 0 7px;font-size:23px}.content-gallery-grid p{margin:0;color:var(--mute);font-size:14px;line-height:1.6}
 #form{background:var(--glass2)!important;box-shadow:0 0 0 1px var(--line-strong),var(--shadow)!important;border:0!important}
 #form input,#form select,#form textarea{background:#ffffff0a!important;border:1px solid var(--line-strong)!important;color:var(--ink)!important}
 #form input:focus,#form select:focus,#form textarea:focus{border-color:var(--accent)!important;box-shadow:0 0 0 4px #5df0a81f!important}
@@ -342,6 +343,7 @@ footer.foot .fcol a,.flegal a{color:#eef2ff}
 .sc-web.livesite a{width:100%}
 .sc-web.livesite figcaption{padding:14px 4px 0}
  .project-gallery>div:last-child{grid-template-columns:1fr;gap:14px}
+ .content-gallery-grid{grid-template-columns:1fr;gap:14px}
  .contact-shell{padding-top:30px!important}.contact-intro{grid-template-columns:1fr;gap:14px;padding-bottom:22px}.contact-intro .eyebrow{grid-column:auto}.contact .cgrid{grid-template-columns:1fr;margin-top:20px;gap:8px}.contact-info{gap:18px;padding:8px 0 18px}.contact-info>div{padding-bottom:16px}.contact #form{border-radius:20px!important;padding:22px!important}
 /* softer shadows on small text: no dark blobs */
 .ahero .kick,.ah-logos li,.ah-logos p,.eyebrow,.sc-panel figcaption b,.sc-panel figcaption span,.fq summary,.st-top span{text-shadow:0 1px 8px #04060fcc!important}
@@ -807,6 +809,9 @@ main .head,main .wrap.head,.head.cen{margin-bottom:clamp(10px,1.6vw,20px)!import
 .head h2,.head p{margin-bottom:0}
 .fq-grid,.rvc-grid{margin-top:clamp(14px,2vw,24px)!important}
 @media(min-width:861px){.ss-item{min-height:42svh!important}}
+/* Keep the contact details and form side-by-side on desktop.  This wins over
+   generic grid fallbacks loaded by the older stylesheets. */
+@media(min-width:861px){.contact .cgrid{grid-template-columns:minmax(0,.72fr) minmax(420px,1fr)!important}}
 .sp-s{padding:clamp(24px,3.4vw,48px) 0!important}.sp-hero{padding-bottom:clamp(8px,1.5vw,20px)!important}.sp-stage{padding-block:clamp(6px,1vw,14px)!important}.sp-stats{padding-block:clamp(8px,1.2vw,16px)!important}.sp-cta{padding-block:clamp(34px,5vw,64px)!important}.sp-h{margin-bottom:clamp(16px,2.4vw,30px)!important}
 
 /* ===== service pages: light and dark blended as one colour palette ===== */

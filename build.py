@@ -45,6 +45,9 @@ def project_gallery(r):
     picks = SITES[:3]
     cards = ''.join(f'<a href="{u}" target="_blank" rel="noopener"><img src="{r}assets/img/sites/{k}.webp" alt="{e(n)} website" loading="lazy" width="600" height="375"><span>{e(n)} <b aria-hidden="true">↗</b></span></a>' for k,n,_t,u in picks)
     return f'<section class="wrap project-gallery"><div class="head"><p class="eyebrow">Recent work</p><h2 class="split">Real work for real businesses.</h2></div><div>{cards}</div></section>'
+def content_gallery(r, eyebrow, title, intro, items):
+    cards=''.join(f'<article><img src="{r}assets/img/services/{svc_img(k)}" alt="{e(h)}" loading="lazy" width="1200" height="660"><div><span>{i+1:02d}</span><h3>{e(h)}</h3><p>{e(t)}</p></div></article>' for i,(k,h,t) in enumerate(items))
+    return f'<section class="wrap content-gallery"><div class="head"><p class="eyebrow">{e(eyebrow)}</p><h2 class="split">{e(title)}</h2><p>{e(intro)}</p></div><div class="content-gallery-grid">{cards}</div></section>'
 
 def home(r):
     return ascend_hero(r)+stats()+services5(r)+sec('A digital foundation that holds up',bento(),"Clear design, solid technology and measurable marketing—built to work together.")+work_reels(r)+work_web(r)+work_apps(r)+toolbelt(r)+faq16(r)
@@ -52,14 +55,14 @@ def home(r):
 def about(r):
     return hero('About Synexis','A digital marketing and web development agency based in Dehradun, serving businesses across Uttarakhand and India.')+\
     say('We provide expert, cost-effective web development and digital marketing built to improve business performance, with a real commitment to customer service.')+\
-    project_gallery(r)+sec('Where we are headed',boxes([('Our vision',VISION),('Our mission',MISSION)]))+sec('Our strengths',boxes(STRENGTHS))+sec('How we work with you',stack())+orbit()+industries()+cta(r)
+    project_gallery(r)+content_gallery(r,'What guides us','Useful work, thoughtfully made.','We combine a business-first mindset with design and technology that are built to last.',[('marketing','Start with the goal','Every recommendation begins with the result you need—not a predefined package.'),('web','Make the useful thing','Clear experiences, practical tools and fast sites earn attention over time.'),('leads','Keep improving','We measure what matters, share what we learn and make the next step smarter.')])+sec('Where we are headed',boxes([('Our vision',VISION),('Our mission',MISSION)]))+sec('Our strengths',boxes(STRENGTHS))+industries()+cta(r)
 
 def services(r):
     return hero('Our services','From your first website to ongoing campaigns. Choose a card to start an enquiry.')+\
     '<section class="wrap"><div class="grid">'+''.join(tile(r,*s) for s in SERVICES)+'</div></section>'+marquee()+industries()+cta(r)
 
 def our_work(r):
-    return hero('Our work','A selection of websites, apps, reels and digital experiences built to help businesses move forward.')+work_reels(r)+work_web(r)+work_apps(r)
+    return hero('Our work','A selection of websites, apps, reels and digital experiences built to help businesses move forward.')+work_reels(r)+work_web(r)+work_apps(r)+content_gallery(r,'How we build','From a clear brief to a confident launch.','Every project is shaped around the audience, the desired action and the way your business actually works.',[('web','Plan the journey','We map the decisions a visitor needs to make before we design a screen.'),('design','Create the system','We turn the idea into a visual language that works across every touchpoint.'),('marketing','Launch with momentum','Tracking, content and campaigns make the work visible after it goes live.')])
 
 def webdev(r):
     return hero('Web development','End-to-end work in Dehradun, from UI and UX design through development to support after launch.')+\
@@ -73,7 +76,7 @@ def dm(r):
     sec('Questions',faqs([FAQ[0],FAQ[3],FAQ[4],FAQ[5],FAQ[7]]))+cta(r)
 
 def blogs(r):
-    return hero('Blogs','Articles on digital marketing and web development. Each one opens on synexis.in.')+f'<section class="wrap">{posts(POSTS)}</section>'+cta(r)
+    return hero('Blogs','Articles on digital marketing and web development. Each one opens on synexis.in.')+content_gallery(r,'Explore by topic','Ideas for clearer digital growth.','Practical guidance on the work that turns a website, campaign or product into a better business tool.',[('seo','Search and visibility','How to become easier to find when customers are actively looking.'),('marketing','Campaign thinking','Ways to connect goals, creative work and measurement.'),('web','Web experiences','How clarity, speed and design make the next action easier.')])+f'<section class="wrap">{posts(POSTS)}</section>'+cta(r)
 
 def contact(r):
     tel=''.join(f'<a class="big" href="tel:{a}">{b}</a><br>' for a,b in PHONES)
