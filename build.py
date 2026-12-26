@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Builds the static site into dist/. No packages needed."""
+import shutil, pathlib, json
+from html import escape as e
+from urllib.parse import quote
+from content import *
+from details import DETAILS, ABOUT, dc, MISSING
+from trust_sections import testimonials, faq16, rail
+from new_sections import hero_strip,stats,features,showcase,service_grid,audiences,why_grid,final_cta
+from i18n import LANGS, translate, relink, extras
+from svc2 import page as svc_page
+from svc_pages import SLUG as SVC_SLUG
+from lean_sections import services5, reels_section, video_hero, ticker, ascend_hero, work_reels, work_web, work_apps, footer as lean_footer, DETAIL
+from home_sections import home_hero, concepts, compare, playground, healthcheck, bento, JOURNEY, phone_story, toolbelt, showreel
+from sites import SITES
+ROOT=pathlib.Path(__file__).parent; OUT=ROOT/'dist'
+def svc_img(k):
+    """File name for a service image. Save your own photo as src/img/services/<key>.jpg to replace the generated one."""
+    for ext in ('jpg','jpeg','png','avif','webp'):
+        if (ROOT/'src'/'img'/'services'/f'{k}.{ext}').exists(): return f'{k}.{ext}'
+    return f'{k}.webp'
+NAV=[("Home",""),("About Us","about-us/"),("Our Service","our-services/"),("Our Work","our-work/"),("Blog","blogs/"),("Contact Us","contact-us/")]
+
+def h2(t): return f'<h2 class="split">{e(t)}</h2>'
+def sec(title,body,note='',id=''):
+    n=f'<p>{e(note)}</p>' if note else ''
+    return f'<section class="wrap"{f" id={chr(34)}{id}{chr(34)}" if id else ""}><div class="head">{h2(title)}{n}</div>{body}</section>'
+def boxes(items): return '<div class="grid">'+''.join(f'<article class="box rv"{dc(a)}><h3>{e(a)}</h3><p>{e(b)}</p></article>' for a,b in items)+'</div>'
+def tile(r,k,n,d): return f'<a class="tile" href="{r}contact-us/?service={quote(n)}"{dc(n,False)}><img class="ph" src="{r}assets/img/services/{svc_img(k)}" alt="" width="1200" height="660" decoding="async"><div><h3>{e(n)}</h3><p>{e(d)}</p></div></a>'
+def say(t): return f'<section class="wrap"><p class="say">{e(t)}</p></section>'
+def steps(items): return '<ol class="steps">'+''.join(f'<li class="rv"{dc(a)}><h3>{e(a)}</h3><p>{e(b)}</p></li>' for a,b in items)+'</ol>'
+def faqs(items): return ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in items)
+def stack():
+    cols=[('#fff','#0b0d16'),('#e6eeff','#0b0d16'),('linear-gradient(135deg,#2b4cff,#4aa3ff)','#fff'),('linear-gradient(160deg,#1c2a7a,#0b1030)','#fff')]
+    return '<div class="stack">'+''.join(f'<article class="card" style="--n:{i};--bg:{cols[i][0]};--fg:{cols[i][1]}"{dc(a)}><h3>{e(a)}</h3><p>{e(b)}</p></article>' for i,(a,b) in enumerate(WHY))+'</div>'
+def marquee():
+    row=lambda xs,d,c='': f'<div class="marq {c}" aria-hidden="true"><div class="track" data-dir="{d}">'+''.join(f'<span>{e(x)}</span>' for x in xs)+'</div></div>'
+    return f'<div aria-label="Tools: {", ".join(TOOLS)}">'+row(TOOLS[:4],-1)+row(TOOLS[4:],1,'alt')+'</div>'
+def orbit(): return sec('Our toolkit','<div class="orbit"><strong>Synexis</strong>'+''.join(f'<span>{e(t)}</span>' for t in TOOLS)+'</div>')
+def industries(): return sec('Industries we serve','<div class="chips">'+''.join(f'<button type="button" aria-pressed="false">{e(i)}</button>' for i in INDUSTRIES)+'</div>')
+def posts(items): return '<div class="posts">'+''.join(f'<a class="rv" href="{SITE}/{s}/" target="_blank" rel="noopener"><time>{d}</time><h3>{e(t)}</h3><span aria-hidden="true">↗</span></a>' for d,t,s in items)+'</div>'
+def cta(r): return f'<div class="flow"><div>{h2("Have a project in mind?")}<a class="btn mag" href="{r}contact-us/">Start a conversation</a></div></div>'
+def hero(title,intro): return f'<div class="wrap page-hero"><h1 class="split">{e(title)}</h1><p class="rv">{e(intro)}</p></div>'
+def project_gallery(r):
+    picks = SITES[:3]
+    cards = ''.join(f'<a href="{u}" target="_blank" rel="noopener"><img src="{r}assets/img/sites/{k}.webp" alt="{e(n)} website" loading="lazy" width="600" height="375"><span>{e(n)} <b aria-hidden="true">↗</b></span></a>' for k,n,_t,u in picks)
+    return f'<section class="wrap project-gallery"><div class="head"><p class="eyebrow">Recent work</p><h2 class="split">Real work for real businesses.</h2></div><div>{cards}</div></section>'
+
+def home(r):
+    return ascend_hero(r)+stats()+services5(r)+work_reels(r)+work_web(r)+work_apps(r)+toolbelt(r)+faq16(r)
+
+def about(r):
+    return hero('About Synexis','A digital marketing and web development agency based in Dehradun, serving businesses across Uttarakhand and India.')+\
+    say('We provide expert, cost-effective web development and digital marketing built to improve business performance, with a real commitment to customer service.')+\
+    project_gallery(r)+sec('Where we are headed',boxes([('Our vision',VISION),('Our mission',MISSION)]))+sec('Our strengths',boxes(STRENGTHS))+sec('How we work with you',stack())+orbit()+industries()+cta(r)
+
+def services(r):
+    return hero('Our services','From your first website to ongoing campaigns. Choose a card to start an enquiry.')+\
+    '<section class="wrap"><div class="grid">'+''.join(tile(r,*s) for s in SERVICES)+'</div></section>'+marquee()+industries()+cta(r)
+
+def our_work(r):
+    return hero('Our work','A selection of websites, apps, reels and digital experiences built to help businesses move forward.')+work_reels(r)+work_web(r)+work_apps(r)
+
+def webdev(r):
+    return hero('Web development','End-to-end work in Dehradun, from UI and UX design through development to support after launch.')+\
+    '<div class="wrap"><canvas class="art rv" data-art="web" style="height:380px;border-radius:28px" aria-hidden="true"></canvas></div>'+\
+    sec('What we build',boxes(WEB_OFFER))+sec('What goes into it',steps(WEB_STEPS))+sec('Questions',faqs([FAQ[1],FAQ[2],FAQ[8],FAQ[9]]))+cta(r)
+
+def dm(r):
+    return hero('Digital marketing','Packages for startups, small businesses and established enterprises, shaped around your goals and budget.')+\
+    '<div class="wrap"><canvas class="art rv" data-art="marketing" style="height:380px;border-radius:28px" aria-hidden="true"></canvas></div>'+\
+    sec('What is included',boxes(DM_OFFER))+say('You see how the work is performing, with transparent processes, tracking and regular reports.')+\
+    sec('Questions',faqs([FAQ[0],FAQ[3],FAQ[4],FAQ[5],FAQ[7]]))+cta(r)
+
+def blogs(r):
+    return hero('Blogs','Articles on digital marketing and web development. Each one opens on synexis.in.')+f'<section class="wrap">{posts(POSTS)}</section>'+cta(r)
+
+def contact(r):
+    tel=''.join(f'<a class="big" href="tel:{a}">{b}</a><br>' for a,b in PHONES)
+    opts=''.join(f'<option>{e(s[1])}</option>' for s in SERVICES)
+    return f'''<section class="contact"><div class="wrap"><h1 class="split" style="font-size:clamp(54px,12vw,190px)">Let's talk.</h1><p>Questions about our services or how we work? Contact us directly.</p><div class="cgrid"><div class="info"><div><small>Call us</small>{tel}</div><div><small>Email</small><a class="big" href="mailto:{EMAIL}">{EMAIL}</a></div><div><small>Visit</small><a href="{MAP}" target="_blank" rel="noopener">{ADDRESS} ↗</a></div></div>
+<form id="form"><label for="fn">Your name<input id="fn" required autocomplete="name"></label><label for="fe">Email<input id="fe" type="email" required autocomplete="email"></label><label for="fc">Country code<input id="fc" type="tel" inputmode="tel" placeholder="e.g. +91" autocomplete="tel-country-code" aria-describedby="country-help"></label><p id="country-help" class="form-help">Use +81 for Japanese or +86 for Chinese; all other country codes stay in English.</p><label for="fp">Phone<input id="fp" type="tel" autocomplete="tel-national"></label><label for="fs">Service<select id="fs">{opts}</select></label><label for="fm">How can we help?<textarea id="fm" rows="3" required></textarea></label><div class="row"><button class="btn" type="submit">Open email draft</button><button class="btn ghost" type="button" id="copy">Copy message</button></div><p id="status" role="status"></p></form></div></div></section>{project_gallery(r)}'''
+
+PAGES={ # path: (builder, title, description, extra scripts)
+'':(home,'Synexis Technologies - Digital Marketing Company in Dehradun','Web development and digital marketing agency in Dehradun: SEO, Google Ads, social media, websites and ecommerce.',['showcase','lean']),
+'about-us/':(about,'About Us | Synexis Technologies','About Synexis Technologies, a web and digital marketing agency in Dehradun.',[]),
+'our-services/':(services,'Our Services | Synexis Technologies','Web development, digital marketing, SEO, social media, design, apps and lead generation.',[]),
+'our-work/':(our_work,'Our Work | Synexis Technologies','A selection of Synexis websites, apps, reels and digital experiences.',[]),
+**{f'service/{SVC_SLUG[n]}/':((lambda n:(lambda r:svc_page(r,n)))(n),f'{n} Services in Dehradun | Synexis',DETAIL[n][2],['svc2']) for n in SVC_SLUG},
+'blogs/':(blogs,'Blogs | Synexis Technologies','Digital marketing and web development articles from Synexis Technologies.',[]),
+'contact-us/':(contact,'Contact Us | Synexis Technologies','Call, email or visit Synexis Technologies at Doon IT Park, Dehradun.',[]),
+}
+
+LOADER='<div class="loader" aria-hidden="true">'+''.join(f'<div class="half {c}"><div class="inner"><div class="lab"><i></i>Synexis Technologies</div><div class="words"><b>WEB</b><b>SEO</b><b>ADS</b><b>APP</b><b>SYNEXIS</b></div><p class="tag">Web development and digital marketing, Dehradun.</p><div class="count"><span class="n">0</span><small>%</small></div><div class="line"><i></i></div></div></div>' for c in ('top','bot'))+'</div>'
+
+def layout(path,r,body,title,desc,extra):
+    nav=''.join(f'<a href="{r}{h or "./"}"{" aria-current=page" if h==path else ""}>{t}</a>' for t,h in NAV)
+    dd=''.join(f'<a href="{r}service/{SVC_SLUG[n]}/"{" aria-current=page" if path=="service/"+SVC_SLUG[n]+"/" else ""}>{n}</a>' for n in SVC_SLUG)
+    nav=nav.replace(f'<a href="{r}our-services/">Our Service</a>',f'<div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-haspopup="true">Our Service <i aria-hidden="true">▾</i></button><div class="ddm">{dd}<a class="all" href="{r}our-services/">All services →</a></div></div>')
+    soc=''.join(f'<a href="{u}" target="_blank" rel="noopener">{t}</a>' for t,u in SOCIAL)
+    js=''.join(f'<script src="{r}assets/js/{s}.js"></script>\n' for s in extra+['art','motion','scroll','data','dialogs','footerdots','navdd'])
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{SITE}/{path}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="{r}assets/css/base.css">
+<link rel="stylesheet" href="{r}assets/css/site.css">
+<link rel="stylesheet" href="{r}assets/css/home.css">
+<link rel="stylesheet" href="{r}assets/css/theme.css">
+<link rel="stylesheet" href="{r}assets/css/lean.css">
+<link rel="stylesheet" href="{r}assets/css/ascend.css">
+<style>img{{max-width:100%}}[hidden]{{display:none!important}}</style>
+<script>try{{sessionStorage.getItem('syn-intro')&&document.documentElement.classList.add('seen')}}catch(e){{}}</script>
+</head>
+<body data-r="{r}">
+<div class="curtain" aria-hidden="true"></div><div class="progress" aria-hidden="true"></div>
+<header class="bar"><a class="brand" href="{r or './'}" aria-label="Synexis Technologies home"><img src="{r}assets/img/logo.webp" data-remote="{LOGO}" alt="Synexis Technologies"></a><button class="menu" type="button" aria-expanded="false" aria-label="Menu"><span class="mb" aria-hidden="true"><i></i><i></i><i></i></span></button><nav class="top">{nav}<a class="btn dcta" href="{r}contact-us/">Let's connect</a></nav><a class="btn mag" href="{r}contact-us/">Let's connect</a></header>
+<main>
+{body}
+</main>
+{lean_footer(r)}
+{js}{rail(r)}
+</body>
+</html>
+'''
+
+if __name__=='__main__':
+    shutil.rmtree(OUT,ignore_errors=True)
+    for d in ('css','js','img','video'): shutil.copytree(ROOT/'src'/d,OUT/'assets'/d)
+    (OUT/'assets'/'js'/'data.js').write_text('/* generated by build.py from details.py */\nwindow.SYN='+json.dumps(dict(cards=DETAILS,about=ABOUT,services=[dict(name=x[1],key=x[0],img=svc_img(x[0])) for x in SERVICES]),ensure_ascii=False)+';\n',encoding='utf-8')
+    for path,(fn,title,desc,extra) in PAGES.items():
+        r='../'*path.count('/')
+        (OUT/path).mkdir(parents=True,exist_ok=True)
+        (OUT/path/'index.html').write_text(extras(layout(path,r,fn(r),title,desc,extra),r,path,'',SITE),encoding='utf-8')
+        for code in LANGS:   # translated copies at /jp/, /ch/ ...
+            lp=f'{code}/{path}'; lr='../'*lp.count('/')
+            doc=relink(layout(path,lr,fn(lr),title,desc,extra),lr,code)
+            (OUT/lp).mkdir(parents=True,exist_ok=True)
+            (OUT/lp/'index.html').write_text(extras(translate(doc,code),lr,path,code,SITE),encoding='utf-8')
+    nf='<div class="wrap page-hero"><h1>Page not found</h1><p>That address does not exist.</p><a class="btn" href="/">Go to the homepage</a></div>'
+    (OUT/'404.html').write_text(layout('404.html','/',nf,'Page not found | Synexis Technologies','Page not found',[]),encoding='utf-8')
+    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{SITE}/{p}</loc></url>\n' for p in [q for c in ['']+list(LANGS) for q in [(c+'/' if c else '')+k for k in PAGES]])+'</urlset>\n')
+    (OUT/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
+    print('Built',len(PAGES),'pages into dist/')
+    if MISSING: print('WARNING: cards without pop-up content (add them to details.py):',sorted(MISSING))
