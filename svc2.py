@@ -152,6 +152,7 @@ def page(r, n):
     st = f'<section class="sp-stage"><div class="sp-in">{stage(n)}</div></section>'
     stats = '<section class="sp-stats"><div class="sp-in">' + ''.join(f'<div class="rv"><b data-n="{e(a)}">{e(a)}</b><span>{e(b)}</span></div>' for a, b in STATS[n]) + '</div></section>'
     stats = stats.replace('data-n="', 'data-t="')  # text stats animate only through data-n numbers in stage
+    visual = f'<section class="sp-s svc-visual"><div class="sp-in svc-visual-in"><div class="svc-visual-copy"><p class="sp-eb">In focus</p><h2>Designed around the work that matters.</h2><p>Every plan combines clear goals, practical creative work and measurable next steps—so your digital presence earns attention and turns it into action.</p></div><img src="{r}assets/img/services/{k}.webp" alt="{e(n)} service visual" loading="lazy" width="1200" height="660"></div></section>'
     fit = ''.join(f'<li>{e(t)}</li>' for t in x['fit'])
     ov = sec('ov', 'Overview', f'{n} that fits your business', f'<div class="ovg"><div>{"".join(f"<p class=rv>{e(t)}</p>" for t in x["ov"])}</div><aside class="side rv"><h3>Best for</h3><ul>{fit}</ul></aside></div>')
     ind = sec('ind', 'Industries', 'Who we work with', '<div class="schips">' + spans(INDUSTRIES) + '</div>')
@@ -164,5 +165,5 @@ def page(r, n):
     order = {'Digital Marketing': 'ov inc why proc tools plans ind faq', 'Web Development': 'ov inc tools proc why plans ind faq',
              'Social Media Marketing': 'ov why inc proc tools plans ind faq', 'Performance Marketing': 'ov why inc proc tools plans ind faq',
              'App Development': 'ov inc proc why tools plans ind faq'}[n].split()
-    body = ''.join(P[o] for o in order)
+    body = visual + ''.join(P[o] for o in order)
     return f'<div class="sp" data-svc="{k}"><div class="sp-prog"></div><div class="sp-bg" aria-hidden="true">{bgart(n)}</div>{hero}{st}{stats}{body}{cta}</div>'

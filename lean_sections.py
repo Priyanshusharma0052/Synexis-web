@@ -156,6 +156,7 @@ def ascend_hero(r):
 <h1 class="words" aria-label="{e(t)}">{_hl(t,2)}</h1>
 <p class="sub" data-rise>Driving business success through our web and digital solutions.</p>
 <div class="row" data-rise><a class="btn solid" href="{r}contact-us/">Start your project <span aria-hidden="true">→</span></a><a class="btn glass" href="#work">See our work</a></div></div>
+<div class="spatial-scene" aria-hidden="true"><div class="s-halo"></div><div class="s-orb"><i></i><i></i><i></i></div><div class="s-card s-card-a"><b>01</b><span>Strategy</span></div><div class="s-card s-card-b"><b>↗</b><span>Growth</span></div><div class="s-card s-card-c"><b>✦</b><span>Craft</span></div></div>
 <div class="ah-logos" data-rise><p>What we do</p><ul>{chips}</ul></div></header>'''
 
 def _lane(r, items, fn, rev=''):

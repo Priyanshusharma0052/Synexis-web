@@ -47,7 +47,7 @@ def project_gallery(r):
     return f'<section class="wrap project-gallery"><div class="head"><p class="eyebrow">Recent work</p><h2 class="split">Real work for real businesses.</h2></div><div>{cards}</div></section>'
 
 def home(r):
-    return ascend_hero(r)+stats()+services5(r)+work_reels(r)+work_web(r)+work_apps(r)+toolbelt(r)+faq16(r)
+    return ascend_hero(r)+stats()+services5(r)+sec('A digital foundation that holds up',bento(),"Clear design, solid technology and measurable marketing—built to work together.")+work_reels(r)+work_web(r)+work_apps(r)+toolbelt(r)+faq16(r)
 
 def about(r):
     return hero('About Synexis','A digital marketing and web development agency based in Dehradun, serving businesses across Uttarakhand and India.')+\
