@@ -103,7 +103,7 @@ def layout(path,r,body,title,desc,extra):
     nav=nav.replace(f'<a href="{r}our-services/">Our Service</a>',f'<div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-haspopup="true">Our Service <i aria-hidden="true">▾</i></button><div class="ddm">{dd}<a class="all" href="{r}our-services/">All services →</a></div></div>')
     soc=''.join(f'<a href="{u}" target="_blank" rel="noopener">{t}</a>' for t,u in SOCIAL)
     js=''.join(f'<script src="{r}assets/js/{s}.js"></script>\n' for s in extra+['art','motion','scroll','data','dialogs','footerdots','navdd'])
-    world='<div class="earth-field" aria-hidden="true"><i class="earth-grid"></i><i class="earth-globe"></i><i class="earth-ring ring-a"></i><i class="earth-ring ring-b"></i><i class="earth-trail trail-a"></i><i class="earth-trail trail-b"></i><i class="earth-star star-a"></i><i class="earth-star star-b"></i><i class="earth-node node-a"></i><i class="earth-node node-b"></i><i class="earth-node node-c"></i></div>' if path=='' else ''
+    world='<div class="ascend-field" aria-hidden="true"><i class="ascend-grid"></i><i class="ascend-aurora aurora-a"></i><i class="ascend-aurora aurora-b"></i><i class="ascend-beam beam-a"></i><i class="ascend-beam beam-b"></i><i class="ascend-path path-a"></i><i class="ascend-path path-b"></i><i class="ascend-star star-a"></i><i class="ascend-star star-b"></i><i class="ascend-node node-a"></i><i class="ascend-node node-b"></i><i class="ascend-node node-c"></i></div>' if path=='' else ''
     return f'''<!doctype html>
 <html lang="en">
 <head>
