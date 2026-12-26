@@ -26,6 +26,7 @@ def sec(title,body,note='',id=''):
     n=f'<p>{e(note)}</p>' if note else ''
     return f'<section class="wrap"{f" id={chr(34)}{id}{chr(34)}" if id else ""}><div class="head">{h2(title)}{n}</div>{body}</section>'
 def boxes(items): return '<div class="grid">'+''.join(f'<article class="box rv"{dc(a)}><h3>{e(a)}</h3><p>{e(b)}</p></article>' for a,b in items)+'</div>'
+def plain_boxes(items): return '<div class="grid">'+''.join(f'<article class="box"><h3>{e(a)}</h3><p>{e(b)}</p></article>' for a,b in items)+'</div>'
 def tile(r,k,n,d): return f'<a class="tile" href="{r}contact-us/?service={quote(n)}"{dc(n,False)}><img class="ph" src="{r}assets/img/services/{svc_img(k)}" alt="" width="1200" height="660" decoding="async"><div><h3>{e(n)}</h3><p>{e(d)}</p></div></a>'
 def say(t): return f'<section class="wrap"><p class="say">{e(t)}</p></section>'
 def steps(items): return '<ol class="steps">'+''.join(f'<li class="rv"{dc(a)}><h3>{e(a)}</h3><p>{e(b)}</p></li>' for a,b in items)+'</ol>'
@@ -45,24 +46,24 @@ def project_gallery(r):
     picks = SITES[:3]
     cards = ''.join(f'<a href="{u}" target="_blank" rel="noopener"><img src="{r}assets/img/sites/{k}.webp" alt="{e(n)} website" loading="lazy" width="600" height="375"><span>{e(n)} <b aria-hidden="true">↗</b></span></a>' for k,n,_t,u in picks)
     return f'<section class="wrap project-gallery"><div class="head"><p class="eyebrow">Recent work</p><h2 class="split">Real work for real businesses.</h2></div><div>{cards}</div></section>'
-def content_gallery(r, eyebrow, title, intro, items):
-    cards=''.join(f'<article><img src="{r}assets/img/services/{svc_img(k)}" alt="{e(h)}" loading="lazy" width="1200" height="660"><div><span>{i+1:02d}</span><h3>{e(h)}</h3><p>{e(t)}</p></div></article>' for i,(k,h,t) in enumerate(items))
-    return f'<section class="wrap content-gallery"><div class="head"><p class="eyebrow">{e(eyebrow)}</p><h2 class="split">{e(title)}</h2><p>{e(intro)}</p></div><div class="content-gallery-grid">{cards}</div></section>'
+def perspective(title, intro, items):
+    """A compact, content-led section for inner pages—no decorative image cards."""
+    return f'<section class="wrap perspective"><div class="head"><p class="eyebrow">How we think</p>{h2(title)}<p>{e(intro)}</p></div>{plain_boxes(items)}</section>'
 
 def home(r):
-    return ascend_hero(r)+stats()+services5(r)+sec('A digital foundation that holds up',bento(),"Clear design, solid technology and measurable marketing—built to work together.")+work_reels(r)+work_web(r)+work_apps(r)+toolbelt(r)+faq16(r)
+    return ascend_hero(r)+stats()+services5(r)+perspective('A digital foundation that holds up','Clear design, solid technology and measurable marketing—built to work together.',[('A clear website','Fast, responsive pages that make your business easier to understand and contact.'),('A discoverable presence','Search and local visibility work together to put you in front of the right people.'),('Measurable marketing','Campaigns are planned around useful actions, tracked clearly and improved regularly.')])+work_reels(r)+work_web(r)+work_apps(r)+toolbelt(r)+faq16(r)
 
 def about(r):
     return hero('About Synexis','A digital marketing and web development agency based in Dehradun, serving businesses across Uttarakhand and India.')+\
     say('We provide expert, cost-effective web development and digital marketing built to improve business performance, with a real commitment to customer service.')+\
-    project_gallery(r)+content_gallery(r,'What guides us','Useful work, thoughtfully made.','We combine a business-first mindset with design and technology that are built to last.',[('marketing','Start with the goal','Every recommendation begins with the result you need—not a predefined package.'),('web','Make the useful thing','Clear experiences, practical tools and fast sites earn attention over time.'),('leads','Keep improving','We measure what matters, share what we learn and make the next step smarter.')])+sec('Where we are headed',boxes([('Our vision',VISION),('Our mission',MISSION)]))+sec('Our strengths',boxes(STRENGTHS))+industries()+cta(r)
+    perspective('Useful work, thoughtfully made.','We combine a business-first mindset with design and technology that are built to last.',[('Start with the goal','Every recommendation begins with the result you need—not a predefined package.'),('Make the useful thing','Clear experiences, practical tools and fast sites earn attention over time.'),('Keep improving','We measure what matters, share what we learn and make the next step smarter.')])+project_gallery(r)+sec('Where we are headed',boxes([('Our vision',VISION),('Our mission',MISSION)]))+sec('Our strengths',boxes(STRENGTHS))+industries()+cta(r)
 
 def services(r):
     return hero('Our services','From your first website to ongoing campaigns. Choose a card to start an enquiry.')+\
     '<section class="wrap"><div class="grid">'+''.join(tile(r,*s) for s in SERVICES)+'</div></section>'+marquee()+industries()+cta(r)
 
 def our_work(r):
-    return hero('Our work','A selection of websites, apps, reels and digital experiences built to help businesses move forward.')+work_reels(r)+work_web(r)+work_apps(r)+content_gallery(r,'How we build','From a clear brief to a confident launch.','Every project is shaped around the audience, the desired action and the way your business actually works.',[('web','Plan the journey','We map the decisions a visitor needs to make before we design a screen.'),('design','Create the system','We turn the idea into a visual language that works across every touchpoint.'),('marketing','Launch with momentum','Tracking, content and campaigns make the work visible after it goes live.')])
+    return hero('Our work','A selection of websites, apps, reels and digital experiences built to help businesses move forward.')+perspective('From a clear brief to a confident launch.','Every project is shaped around the audience, the desired action and the way your business actually works.',[('Plan the journey','We map the decisions a visitor needs to make before we design a screen.'),('Create the system','We turn the idea into a visual language that works across every touchpoint.'),('Launch with momentum','Tracking, content and campaigns make the work visible after it goes live.')])+work_reels(r)+work_web(r)+work_apps(r)
 
 def webdev(r):
     return hero('Web development','End-to-end work in Dehradun, from UI and UX design through development to support after launch.')+\
@@ -76,7 +77,7 @@ def dm(r):
     sec('Questions',faqs([FAQ[0],FAQ[3],FAQ[4],FAQ[5],FAQ[7]]))+cta(r)
 
 def blogs(r):
-    return hero('Blogs','Articles on digital marketing and web development. Each one opens on synexis.in.')+content_gallery(r,'Explore by topic','Ideas for clearer digital growth.','Practical guidance on the work that turns a website, campaign or product into a better business tool.',[('seo','Search and visibility','How to become easier to find when customers are actively looking.'),('marketing','Campaign thinking','Ways to connect goals, creative work and measurement.'),('web','Web experiences','How clarity, speed and design make the next action easier.')])+f'<section class="wrap">{posts(POSTS)}</section>'+cta(r)
+    return hero('Blogs','Articles on digital marketing and web development. Each one opens on synexis.in.')+perspective('Ideas for clearer digital growth.','Practical guidance on the work that turns a website, campaign or product into a better business tool.',[('Search and visibility','How to become easier to find when customers are actively looking.'),('Campaign thinking','Ways to connect goals, creative work and measurement.'),('Web experiences','How clarity, speed and design make the next action easier.')])+f'<section class="wrap">{posts(POSTS)}</section>'+cta(r)
 
 def contact(r):
     tel=''.join(f'<a class="big" href="tel:{a}">{b}</a><br>' for a,b in PHONES)
@@ -102,6 +103,7 @@ def layout(path,r,body,title,desc,extra):
     nav=nav.replace(f'<a href="{r}our-services/">Our Service</a>',f'<div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-haspopup="true">Our Service <i aria-hidden="true">▾</i></button><div class="ddm">{dd}<a class="all" href="{r}our-services/">All services →</a></div></div>')
     soc=''.join(f'<a href="{u}" target="_blank" rel="noopener">{t}</a>' for t,u in SOCIAL)
     js=''.join(f'<script src="{r}assets/js/{s}.js"></script>\n' for s in extra+['art','motion','scroll','data','dialogs','footerdots','navdd'])
+    world='<div class="earth-field" aria-hidden="true"><i class="earth-globe"></i><i class="earth-ring ring-a"></i><i class="earth-ring ring-b"></i><i class="earth-star star-a"></i><i class="earth-star star-b"></i></div>' if path=='' else ''
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -122,6 +124,7 @@ def layout(path,r,body,title,desc,extra):
 </head>
 <body data-r="{r}">
 <div class="curtain" aria-hidden="true"></div><div class="progress" aria-hidden="true"></div>
+{world}
 <header class="bar"><a class="brand" href="{r or './'}" aria-label="Synexis Technologies home"><img src="{r}assets/img/logo.webp" data-remote="{LOGO}" alt="Synexis Technologies"></a><button class="menu" type="button" aria-expanded="false" aria-label="Menu"><span class="mb" aria-hidden="true"><i></i><i></i><i></i></span></button><nav class="top">{nav}<a class="btn dcta" href="{r}contact-us/">Let's connect</a></nav><a class="btn mag" href="{r}contact-us/">Let's connect</a></header>
 <main>
 {body}

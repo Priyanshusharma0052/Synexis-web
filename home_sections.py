@@ -115,7 +115,7 @@ def toolbelt(r):
     tile=lambda t:f'<div class="tl"><b style="background:{TOOL_ICON[t][1]};color:{TOOL_ICON[t][2]}">{TOOL_ICON[t][0]}</b><small>{e(t)}</small></div>'
     row=lambda xs,d:f'<div class="trow" aria-hidden="true"><div class="track" data-dir="{d}">'+''.join(tile(t) for t in xs)+'</div></div>'
     half=len(TOOLS)//2
-    return f'''<section class="wrap"><div class="belt rv" aria-label="Tools we work with: {", ".join(TOOLS)}"><div class="bglow"></div>
+    return f'''<section class="wrap"><div class="belt" aria-label="Tools we work with: {", ".join(TOOLS)}"><div class="bglow"></div>
 <div class="bcopy"><h2 class="split">Built with the tools you know</h2><p>Websites, ads, search and design, handled with the platforms your business already uses.</p><a class="btn mag" href="{r}our-services/">Explore our services <span aria-hidden="true">›</span></a></div>
 <div class="rows">{row(TOOLS[:half]+TOOLS[:half],-1)}{row(TOOLS[half:]+TOOLS[half:],1)}</div></div></section>'''
 
