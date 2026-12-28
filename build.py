@@ -49,6 +49,8 @@ def project_gallery(r):
 def perspective(title, intro, items):
     """A compact, content-led section for inner pages—no decorative image cards."""
     return f'<section class="wrap perspective"><div class="head"><p class="eyebrow">How we think</p>{h2(title)}<p>{e(intro)}</p></div>{plain_boxes(items)}</section>'
+def signal(items):
+    return '<section class="wrap signal"><div class="signal-grid">'+''.join(f'<article><b>{e(a)}</b><p>{e(b)}</p></article>' for a,b in items)+'</div></section>'
 def foundation():
     return '''<section class="wrap foundation"><div class="foundation-copy"><p class="eyebrow">The foundation</p><h2 class="split">A connected digital presence.</h2><p>Website, search and campaigns should make one clear journey for the people you want to reach.</p><a class="btn ghost" href="our-services/">Explore our services <span aria-hidden="true">→</span></a></div><div class="foundation-list"><article><b>01</b><div><h3>Clarity first</h3><p>Pages that explain what you do, why it matters and what a visitor should do next.</p></div></article><article><b>02</b><div><h3>Built to be found</h3><p>Search, local visibility and useful content working together from day one.</p></div></article><article><b>03</b><div><h3>Measured growth</h3><p>Campaigns and reports focused on enquiries, not vanity numbers.</p></div></article></div></section>'''
 def instagram_reels(r):
@@ -63,6 +65,7 @@ def home(r):
 
 def about(r):
     return hero('About Synexis','A digital marketing and web development agency based in Dehradun, serving businesses across Uttarakhand and India.')+\
+    signal([('Dehradun, India','A local team working with ambitious businesses across India.'),('One connected team','Strategy, creative, development and marketing in one place.'),('Built for progress','Clear work, practical decisions and support after launch.')])+\
     say('We provide expert, cost-effective web development and digital marketing built to improve business performance, with a real commitment to customer service.')+\
     perspective('Useful work, thoughtfully made.','We combine a business-first mindset with design and technology that are built to last.',[('Start with the goal','Every recommendation begins with the result you need—not a predefined package.'),('Make the useful thing','Clear experiences, practical tools and fast sites earn attention over time.'),('Keep improving','We measure what matters, share what we learn and make the next step smarter.')])+project_gallery(r)+sec('Where we are headed',boxes([('Our vision',VISION),('Our mission',MISSION)]))+sec('Our strengths',boxes(STRENGTHS))+industries()+cta(r)
 
@@ -71,7 +74,7 @@ def services(r):
     '<section class="wrap"><div class="grid">'+''.join(tile(r,*s) for s in SERVICES)+'</div></section>'+marquee()+industries()+cta(r)
 
 def our_work(r):
-    return hero('Our work','A selection of websites, apps, reels and digital experiences built to help businesses move forward.')+perspective('From a clear brief to a confident launch.','Every project is shaped around the audience, the desired action and the way your business actually works.',[('Plan the journey','We map the decisions a visitor needs to make before we design a screen.'),('Create the system','We turn the idea into a visual language that works across every touchpoint.'),('Launch with momentum','Tracking, content and campaigns make the work visible after it goes live.')])+instagram_reels(r)+work_web(r)+work_apps(r)
+    return hero('Our work','A selection of websites, apps, reels and digital experiences built to help businesses move forward.')+signal([('Websites','Fast, useful digital experiences designed around real customer journeys.'),('Reels','Short-form stories shaped for attention, recall and action.'),('Apps','Practical tools for booking, ordering, tracking and daily use.')])+perspective('From a clear brief to a confident launch.','Every project is shaped around the audience, the desired action and the way your business actually works.',[('Plan the journey','We map the decisions a visitor needs to make before we design a screen.'),('Create the system','We turn the idea into a visual language that works across every touchpoint.'),('Launch with momentum','Tracking, content and campaigns make the work visible after it goes live.')])+instagram_reels(r)+work_web(r)+work_apps(r)
 
 def webdev(r):
     return hero('Web development','End-to-end work in Dehradun, from UI and UX design through development to support after launch.')+\
@@ -85,7 +88,7 @@ def dm(r):
     sec('Questions',faqs([FAQ[0],FAQ[3],FAQ[4],FAQ[5],FAQ[7]]))+cta(r)
 
 def blogs(r):
-    return hero('Blogs','Articles on digital marketing and web development. Each one opens on synexis.in.')+perspective('Ideas for clearer digital growth.','Practical guidance on the work that turns a website, campaign or product into a better business tool.',[('Search and visibility','How to become easier to find when customers are actively looking.'),('Campaign thinking','Ways to connect goals, creative work and measurement.'),('Web experiences','How clarity, speed and design make the next action easier.')])+f'<section class="wrap">{posts(POSTS)}</section>'+cta(r)
+    return hero('Blogs','Practical thinking on websites, marketing and the digital decisions that help businesses grow.')+signal([('Search','Be easier to find when customers are actively looking.'),('Web','Turn clarity, speed and design into a better experience.'),('Growth','Connect campaigns, creative work and meaningful measurement.')])+perspective('Ideas for clearer digital growth.','Practical guidance for teams making their next website, campaign or product decision.',[('Search and visibility','How to become easier to find when customers are actively looking.'),('Campaign thinking','Ways to connect goals, creative work and measurement.'),('Web experiences','How clarity, speed and design make the next action easier.')])+f'<section class="wrap reading-list"><div class="head"><p class="eyebrow">Latest reading</p>{h2("Guides for better digital decisions.")}</div>{posts(POSTS)}</section>'+cta(r)
 
 def contact(r):
     tel=''.join(f'<a class="big" href="tel:{a}">{b}</a><br>' for a,b in PHONES)
