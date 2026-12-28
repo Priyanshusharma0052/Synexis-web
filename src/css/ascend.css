@@ -871,8 +871,9 @@ footer.foot{background-color:#0b1530!important;background-image:linear-gradient(
 .industry-grid article img{width:100%;height:96px;min-height:96px;object-fit:cover;filter:saturate(.82) contrast(1.02)}
 .industry-grid article div{display:flex;flex-direction:column;justify-content:center;padding:13px 15px 15px}
 .industry-grid article b{font-size:15px}.industry-grid article small{margin-top:4px;font-size:10.5px;line-height:1.4}
-.about-strengths .box{background:#dcd8cf!important;color:#17223a!important;box-shadow:0 10px 24px #0002!important}
-.about-strengths .box h3,.about-strengths .box p{color:#17223a!important}.about-strengths .box p{opacity:.72}
+.about-strengths .box{background:#101a32!important;color:#f2f0e8!important;box-shadow:0 10px 24px #0004!important}
+.about-strengths .box h3,.about-strengths .box p{color:#f2f0e8!important}.about-strengths .box p{opacity:.74}
+.industries .head{text-align:center!important;margin-inline:auto}.industries .head h2{font-size:clamp(36px,4vw,58px);letter-spacing:-.045em}.industries .head p{margin-inline:auto;max-width:52ch}.industry-grid article{text-align:center}.industry-grid article div{align-items:center}.industry-grid article b{font-size:16px;font-weight:800;letter-spacing:-.02em}.industry-grid article small{max-width:19ch;color:#cbd8eb}
 
 /* Homepage enquiry panel: a clear, usable contact point directly after the FAQ. */
 .home-contact{margin:clamp(26px,4vw,56px) 0 clamp(42px,6vw,82px);padding-block:clamp(28px,4vw,54px);background:linear-gradient(135deg,#0b1734,#071024);border-block:1px solid var(--line-strong)}
