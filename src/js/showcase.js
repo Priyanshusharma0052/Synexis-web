@@ -13,6 +13,13 @@ $$('.sc-reel .vid').forEach(box=>{const v=box.querySelector('video');
  box.addEventListener('click',()=>v.paused?play(v):stop(v))});
 if('IntersectionObserver'in window&&matchMedia('(pointer:coarse)').matches){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');e.isIntersecting?play(v):stop(v)}),{threshold:.7});$$('.sc-reel .vid').forEach(b=>io.observe(b))}
 
+/* Self-hosted reel strip: load video bytes only when a card approaches the viewport.
+   This keeps the page fast while each visible reel still starts silently on its own. */
+if('IntersectionObserver'in window){
+ const ig=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src){v.src=v.dataset.src;v.load()}v.play().catch(()=>{})}else v.pause()}),{rootMargin:'180px 0px',threshold:.35});
+ $$('.ig-reel video').forEach(v=>ig.observe(v));
+}
+
 /* ---- horizontal rows: move by themselves, and can be dragged / swiped / wheel-scrolled. Loop forever. ----
    Notes for phones: movement is time-based (same speed at 60 or 120 Hz), it is NOT switched off by "reduce motion"
    or battery-saver settings (it is slow and stops the moment you touch), and it resumes by itself ~2 s after

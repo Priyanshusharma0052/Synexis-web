@@ -79,7 +79,14 @@ if(form){const v=id=>$('#'+id).value,st=$('#status');
  form.addEventListener('submit',e=>{e.preventDefault();location.href=`mailto:synexistechnologies@gmail.com?subject=${encodeURIComponent('Enquiry: '+v('fs'))}&body=${encodeURIComponent(msg())}`;st.textContent='Send the draft from your email app. If nothing opened, use Copy message and email it to synexistechnologies@gmail.com.'});
  $('#copy').onclick=()=>{const fail=()=>{$('#fm').value=msg();$('#fm').select();st.textContent='Press Ctrl or Cmd + C to copy.'};navigator.clipboard?navigator.clipboard.writeText(msg()).then(()=>st.textContent='Message copied.',fail):fail()};
  const code=$('#fc');
- if(code){const languageFor=value=>({'+81':'jp','81':'jp','+86':'ch','86':'ch'})[value.replace(/[\\s()-]/g,'')];
-  code.addEventListener('change',()=>{const lang=languageFor(code.value);if(!lang)return;const root=document.documentElement.lang;const path=location.pathname.replace(/^\\/(jp|ch)(?=\\/|$)/,'');location.href=`/${lang}${path}${location.search}${location.hash}`;});}
+ if(code){
+  const languageFor=value=>({'+81':'jp','81':'jp','+86':'ch','86':'ch'})[value.replace(/[\\s()-]/g,'')];
+  let timer;
+  const setLanguage=()=>{const lang=languageFor(code.value);if(!lang)return;const path=location.pathname.replace(/^\\/(jp|ch)(?=\\/|$)/,'');if(document.documentElement.lang===lang)return;location.href=`/${lang}${path}${location.search}${location.hash}`};
+  // Switch as soon as a complete supported code is typed, while preserving the
+  // normal change event for mobile keyboards and pasted numbers.
+  code.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(setLanguage,180)});
+  code.addEventListener('change',setLanguage);
+ }
 }
 })();
