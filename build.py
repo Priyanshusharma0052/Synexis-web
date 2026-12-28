@@ -38,9 +38,18 @@ def marquee():
     row=lambda xs,d,c='': f'<div class="marq {c}" aria-hidden="true"><div class="track" data-dir="{d}">'+''.join(f'<span>{e(x)}</span>' for x in xs)+'</div></div>'
     return f'<div aria-label="Tools: {", ".join(TOOLS)}">'+row(TOOLS[:4],-1)+row(TOOLS[4:],1,'alt')+'</div>'
 def orbit(): return sec('Our toolkit','<div class="orbit"><strong>Synexis</strong>'+''.join(f'<span>{e(t)}</span>' for t in TOOLS)+'</div>')
-INDUSTRY_MARKS={'Logistics':'↗','Healthcare':'✚','Government':'⌂','E-Commerce':'▣','Energy':'ϟ','Education':'◒','Manufacturing':'◈','Technology':'⌘'}
+INDUSTRY_PHOTOS={
+    'Logistics':'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310?auto=format&fit=crop&w=800&q=78',
+    'Healthcare':'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=78',
+    'Government':'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=800&q=78',
+    'E-Commerce':'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=78',
+    'Energy':'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=800&q=78',
+    'Education':'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=78',
+    'Manufacturing':'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=800&q=78',
+    'Technology':'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=78',
+}
 def industries():
-    cards=''.join(f'<article><span aria-hidden="true">{INDUSTRY_MARKS.get(i,"✦")}</span><b>{e(i)}</b><small>Digital solutions tailored to your sector.</small></article>' for i in INDUSTRIES)
+    cards=''.join(f'<article><img src="{INDUSTRY_PHOTOS[i]}" alt="{e(i)} workplace" loading="lazy" decoding="async" width="800" height="520"><div><b>{e(i)}</b><small>Digital solutions tailored to your sector.</small></div></article>' for i in INDUSTRIES)
     return f'<section class="wrap industries"><div class="head cen"><p class="eyebrow">Sectors</p>{h2("Industries we serve.")}<p>Focused digital support for businesses with different customers, journeys and goals.</p></div><div class="industry-grid">{cards}</div></section>'
 def posts(items): return '<div class="posts">'+''.join(f'<a class="rv" href="{SITE}/{s}/" target="_blank" rel="noopener"><time>{d}</time><h3>{e(t)}</h3><span aria-hidden="true">↗</span></a>' for d,t,s in items)+'</div>'
 def cta(r): return f'<div class="flow"><div>{h2("Have a project in mind?")}<a class="btn mag" href="{r}contact-us/">Start a conversation</a></div></div>'
@@ -56,6 +65,9 @@ def signal(items):
     return '<section class="wrap signal"><div class="signal-grid">'+''.join(f'<article><b>{e(a)}</b><p>{e(b)}</p></article>' for a,b in items)+'</div></section>'
 def foundation():
     return '''<section class="wrap foundation"><div class="foundation-copy"><p class="eyebrow">The foundation</p><h2 class="split">A connected digital presence.</h2><p>Website, search and campaigns should make one clear journey for the people you want to reach.</p><a class="btn ghost" href="our-services/">Explore our services <span aria-hidden="true">→</span></a></div><div class="foundation-list"><article><b>01</b><div><h3>Clarity first</h3><p>Pages that explain what you do, why it matters and what a visitor should do next.</p></div></article><article><b>02</b><div><h3>Built to be found</h3><p>Search, local visibility and useful content working together from day one.</p></div></article><article><b>03</b><div><h3>Measured growth</h3><p>Campaigns and reports focused on enquiries, not vanity numbers.</p></div></article></div></section>'''
+def home_contact(r):
+    opts=''.join(f'<option>{e(s[1])}</option>' for s in SERVICES)
+    return f'''<section class="home-contact"><div class="wrap home-contact-grid"><div class="home-contact-copy"><p class="eyebrow">Contact us</p><h2>Any query? Let’s talk.</h2><p>Tell us what you are planning. Our team will help you find the best next step.</p><a href="tel:{PHONES[0][0]}">{PHONES[0][1]}</a><a href="mailto:{EMAIL}">{EMAIL}</a></div><form class="home-contact-form" action="mailto:{EMAIL}" method="post" enctype="text/plain"><label>Your name<input name="Name" required autocomplete="name"></label><label>Email<input name="Email" type="email" required autocomplete="email"></label><label>Phone<input name="Phone" type="tel" autocomplete="tel"></label><label>Service<select name="Service">{opts}</select></label><label class="home-message">How can we help?<textarea name="Message" rows="3" required></textarea></label><button class="btn solid" type="submit">Start a conversation <span aria-hidden="true">→</span></button></form></div></section>'''
 def instagram_reels(r):
     reels=(('instagram-01','Digital marketing'),('instagram-02','Web development'),('instagram-03','Social media marketing'),('instagram-04','Performance campaigns'),('instagram-05','Brand storytelling'),('instagram-06','Product launch'),('instagram-07','Growth strategy'),('instagram-08','Creative design'),('instagram-09','Business solutions'))
     cards=''.join(f'<figure class="ig-reel"><video data-src="{r}assets/video/reels/{name}.mp4" muted loop playsinline preload="none" aria-label="Synexis {title} reel"></video></figure>' for name,title in reels)
@@ -64,12 +76,12 @@ def instagram_reels(r):
     return f'<section class="instagram-reels"><div class="wrap head cen"><p class="eyebrow">Latest reels</p>{h2("Creative work in motion.")}<p>Original short-form videos created by Synexis Technologies.</p></div><div class="ig-lane lane"><div class="ig-track ltrack">{repeated}</div></div></section>'
 
 def home(r):
-    return ascend_hero(r)+stats()+services5(r)+foundation()+instagram_reels(r)+work_web(r)+work_apps(r)+toolbelt(r)+faq16(r)
+    return ascend_hero(r)+stats()+services5(r)+foundation()+instagram_reels(r)+work_web(r)+work_apps(r)+toolbelt(r)+faq16(r)+home_contact(r)
 
 def about(r):
     return hero('About Synexis','A connected web and digital marketing team for businesses ready to move forward.')+\
     signal([('Based in Dehradun','Working with ambitious businesses across India.'),('One connected team','Strategy, creative, development and marketing together.'),('Built for progress','Clear work and practical decisions that support growth.')])+\
-    perspective('Useful work, thoughtfully made.','We start with the business goal, then make the digital work clear and useful.',[('Start with the goal','No predefined package—just the work that fits the outcome.'),('Make it useful','Clear, fast experiences that earn attention over time.'),('Keep improving','Measure what matters and make the next step smarter.')])+project_gallery(r)+sec('Where we are headed',boxes([('Our vision',VISION),('Our mission',MISSION)]))+sec('Our strengths',boxes(STRENGTHS))+industries()+cta(r)
+    perspective('Useful work, thoughtfully made.','We start with the business goal, then make the digital work clear and useful.',[('Start with the goal','No predefined package—just the work that fits the outcome.'),('Make it useful','Clear, fast experiences that earn attention over time.'),('Keep improving','Measure what matters and make the next step smarter.')])+sec('Where we are headed',boxes([('Our vision',VISION),('Our mission',MISSION)]))+'<section class="wrap about-strengths"><div class="head cen"><p class="eyebrow">Our strengths</p>'+h2('The people and practices behind the work.')+'</div>'+boxes(STRENGTHS)+'</section>'+industries()+cta(r)
 
 def services(r):
     return hero('Our services','From your first website to ongoing campaigns. Choose a card to start an enquiry.')+\
