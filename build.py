@@ -58,10 +58,10 @@ def foundation():
     return '''<section class="wrap foundation"><div class="foundation-copy"><p class="eyebrow">The foundation</p><h2 class="split">A connected digital presence.</h2><p>Website, search and campaigns should make one clear journey for the people you want to reach.</p><a class="btn ghost" href="our-services/">Explore our services <span aria-hidden="true">→</span></a></div><div class="foundation-list"><article><b>01</b><div><h3>Clarity first</h3><p>Pages that explain what you do, why it matters and what a visitor should do next.</p></div></article><article><b>02</b><div><h3>Built to be found</h3><p>Search, local visibility and useful content working together from day one.</p></div></article><article><b>03</b><div><h3>Measured growth</h3><p>Campaigns and reports focused on enquiries, not vanity numbers.</p></div></article></div></section>'''
 def instagram_reels(r):
     reels=(('instagram-01','Digital marketing'),('instagram-02','Web development'),('instagram-03','Social media marketing'),('instagram-04','Performance campaigns'),('instagram-05','Brand storytelling'),('instagram-06','Product launch'),('instagram-07','Growth strategy'),('instagram-08','Creative design'),('instagram-09','Business solutions'))
-    cards=''.join(f'<figure class="ig-reel"><video data-src="{r}assets/video/reels/{name}.mp4" muted loop playsinline preload="none" aria-label="Synexis {title} reel"></video><figcaption><b>{title}</b><span>Synexis original reel</span></figcaption></figure>' for name,title in reels)
+    cards=''.join(f'<figure class="ig-reel"><video data-src="{r}assets/video/reels/{name}.mp4" muted loop playsinline preload="none" aria-label="Synexis {title} reel"></video></figure>' for name,title in reels)
     hidden=cards.replace('<figure','<figure aria-hidden="true"')
     repeated=cards+hidden+hidden.replace('aria-hidden="true"','data-x="true"')
-    return f'<section class="instagram-reels"><div class="ig-lane lane"><div class="ig-track ltrack">{repeated}</div></div></section>'
+    return f'<section class="instagram-reels"><div class="wrap head cen"><p class="eyebrow">Latest reels</p>{h2("Creative work in motion.")}<p>Original short-form videos created by Synexis Technologies.</p></div><div class="ig-lane lane"><div class="ig-track ltrack">{repeated}</div></div></section>'
 
 def home(r):
     return ascend_hero(r)+stats()+services5(r)+foundation()+instagram_reels(r)+work_web(r)+work_apps(r)+toolbelt(r)+faq16(r)
