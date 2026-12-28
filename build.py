@@ -51,13 +51,15 @@ def perspective(title, intro, items):
     return f'<section class="wrap perspective"><div class="head"><p class="eyebrow">How we think</p>{h2(title)}<p>{e(intro)}</p></div>{plain_boxes(items)}</section>'
 def foundation():
     return '''<section class="wrap foundation"><div class="foundation-copy"><p class="eyebrow">The foundation</p><h2 class="split">A connected digital presence.</h2><p>Website, search and campaigns should make one clear journey for the people you want to reach.</p><a class="btn ghost" href="our-services/">Explore our services <span aria-hidden="true">→</span></a></div><div class="foundation-list"><article><b>01</b><div><h3>Clarity first</h3><p>Pages that explain what you do, why it matters and what a visitor should do next.</p></div></article><article><b>02</b><div><h3>Built to be found</h3><p>Search, local visibility and useful content working together from day one.</p></div></article><article><b>03</b><div><h3>Measured growth</h3><p>Campaigns and reports focused on enquiries, not vanity numbers.</p></div></article></div></section>'''
-def instagram_reels():
-    reels=('Dc-qsSBSvre','DgPdMxnyimS','Dft3G_MBWtf','Dcsb1MfpcFq','DaQA5s_prf-','DVQw7dcCVC2','DghInPATCqV')
-    cards=''.join(f'<article class="ig-reel"><iframe src="https://www.instagram.com/reel/{code}/embed/captioned/" title="Synexis Instagram reel" loading="lazy" allowfullscreen></iframe><a href="https://www.instagram.com/reel/{code}/" target="_blank" rel="noopener">View on Instagram ↗</a></article>' for code in reels)
-    return f'<section class="wrap instagram-reels"><div class="head"><p class="eyebrow">Instagram reels</p>{h2("Our latest Instagram reels.")}<p>Original short-form work, campaign ideas and creative updates from Synexis Technologies.</p></div><div class="ig-reel-grid">{cards}</div></section>'
+def instagram_reels(r):
+    reels=tuple(f'instagram-{i:02d}' for i in range(1,10))
+    cards=''.join(f'<figure class="ig-reel"><video src="{r}assets/video/reels/{name}.mp4" muted loop autoplay playsinline preload="metadata" aria-label="Synexis original reel {i}"></video><figcaption><b>Synexis reel {i:02d}</b><span>Creative work in motion</span></figcaption></figure>' for i,name in enumerate(reels,1))
+    hidden=cards.replace('<figure','<figure aria-hidden="true"')
+    repeated=cards+hidden+hidden.replace('aria-hidden="true"','data-x="true"')
+    return f'<section class="instagram-reels"><div class="wrap head cen"><p class="eyebrow">Latest reels</p>{h2("Creative work in motion.")}<p>Original short-form videos created by Synexis Technologies.</p></div><div class="ig-lane lane"><div class="ig-track ltrack">{repeated}</div></div></section>'
 
 def home(r):
-    return ascend_hero(r)+stats()+services5(r)+foundation()+instagram_reels()+work_web(r)+work_apps(r)+toolbelt(r)+faq16(r)
+    return ascend_hero(r)+stats()+services5(r)+foundation()+instagram_reels(r)+work_web(r)+work_apps(r)+toolbelt(r)+faq16(r)
 
 def about(r):
     return hero('About Synexis','A digital marketing and web development agency based in Dehradun, serving businesses across Uttarakhand and India.')+\
@@ -69,7 +71,7 @@ def services(r):
     '<section class="wrap"><div class="grid">'+''.join(tile(r,*s) for s in SERVICES)+'</div></section>'+marquee()+industries()+cta(r)
 
 def our_work(r):
-    return hero('Our work','A selection of websites, apps, reels and digital experiences built to help businesses move forward.')+perspective('From a clear brief to a confident launch.','Every project is shaped around the audience, the desired action and the way your business actually works.',[('Plan the journey','We map the decisions a visitor needs to make before we design a screen.'),('Create the system','We turn the idea into a visual language that works across every touchpoint.'),('Launch with momentum','Tracking, content and campaigns make the work visible after it goes live.')])+instagram_reels()+work_web(r)+work_apps(r)
+    return hero('Our work','A selection of websites, apps, reels and digital experiences built to help businesses move forward.')+perspective('From a clear brief to a confident launch.','Every project is shaped around the audience, the desired action and the way your business actually works.',[('Plan the journey','We map the decisions a visitor needs to make before we design a screen.'),('Create the system','We turn the idea into a visual language that works across every touchpoint.'),('Launch with momentum','Tracking, content and campaigns make the work visible after it goes live.')])+instagram_reels(r)+work_web(r)+work_apps(r)
 
 def webdev(r):
     return hero('Web development','End-to-end work in Dehradun, from UI and UX design through development to support after launch.')+\
@@ -95,7 +97,7 @@ PAGES={ # path: (builder, title, description, extra scripts)
 '':(home,'Synexis Technologies - Digital Marketing Company in Dehradun','Web development and digital marketing agency in Dehradun: SEO, Google Ads, social media, websites and ecommerce.',['showcase','lean']),
 'about-us/':(about,'About Us | Synexis Technologies','About Synexis Technologies, a web and digital marketing agency in Dehradun.',[]),
 'our-services/':(services,'Our Services | Synexis Technologies','Web development, digital marketing, SEO, social media, design, apps and lead generation.',[]),
-'our-work/':(our_work,'Our Work | Synexis Technologies','A selection of Synexis websites, apps, reels and digital experiences.',[]),
+'our-work/':(our_work,'Our Work | Synexis Technologies','A selection of Synexis websites, apps, reels and digital experiences.',['showcase']),
 **{f'service/{SVC_SLUG[n]}/':((lambda n:(lambda r:svc_page(r,n)))(n),f'{n} Services in Dehradun | Synexis',DETAIL[n][2],['svc2']) for n in SVC_SLUG},
 'blogs/':(blogs,'Blogs | Synexis Technologies','Digital marketing and web development articles from Synexis Technologies.',[]),
 'contact-us/':(contact,'Contact Us | Synexis Technologies','Call, email or visit Synexis Technologies at Doon IT Park, Dehradun.',[]),
