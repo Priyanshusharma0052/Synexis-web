@@ -867,12 +867,12 @@ footer.foot{background-color:#0b1530!important;background-image:linear-gradient(
 .sp-s.sp-lt .hint{color:var(--ltink)}
 
 /* Editorial photo cards for the About page sectors. */
-.industry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.industry-grid article{display:grid;grid-template-columns:46% 1fr;align-items:stretch;min-height:178px;padding:0;overflow:hidden;text-align:left}
-.industry-grid article img{width:100%;height:100%;min-height:178px;object-fit:cover;filter:saturate(.88) contrast(1.04)}
-.industry-grid article div{display:flex;flex-direction:column;justify-content:center;padding:22px}
-.industry-grid article b{font-size:18px}.industry-grid article small{font-size:12px;line-height:1.5}
-.about-strengths .box{background:#f4f0e8!important;color:#15213d!important;box-shadow:0 14px 34px #0003!important}
-.about-strengths .box h3,.about-strengths .box p{color:#15213d!important}.about-strengths .box p{opacity:.76}
+.industry-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.industry-grid article{display:grid;grid-template-columns:1fr;align-items:stretch;min-height:0;padding:0;overflow:hidden;text-align:left}
+.industry-grid article img{width:100%;height:96px;min-height:96px;object-fit:cover;filter:saturate(.82) contrast(1.02)}
+.industry-grid article div{display:flex;flex-direction:column;justify-content:center;padding:13px 15px 15px}
+.industry-grid article b{font-size:15px}.industry-grid article small{margin-top:4px;font-size:10.5px;line-height:1.4}
+.about-strengths .box{background:#dcd8cf!important;color:#17223a!important;box-shadow:0 10px 24px #0002!important}
+.about-strengths .box h3,.about-strengths .box p{color:#17223a!important}.about-strengths .box p{opacity:.72}
 
 /* Homepage enquiry panel: a clear, usable contact point directly after the FAQ. */
 .home-contact{margin:clamp(26px,4vw,56px) 0 clamp(42px,6vw,82px);padding-block:clamp(28px,4vw,54px);background:linear-gradient(135deg,#0b1734,#071024);border-block:1px solid var(--line-strong)}
@@ -880,4 +880,4 @@ footer.foot{background-color:#0b1530!important;background-image:linear-gradient(
 .home-contact-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:clamp(20px,3vw,34px);border:1px solid var(--line-strong);border-radius:22px;background:#ffffff08;box-shadow:var(--shadow)}.home-contact-form label{display:grid;gap:7px;color:var(--ink);font-size:13px;font-weight:700}.home-contact-form input,.home-contact-form select,.home-contact-form textarea{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid #d8fff026;border-radius:10px;background:#020614a8;color:var(--ink);font:inherit}.home-contact-form textarea{resize:vertical}.home-contact-form .home-message,.home-contact-form button{grid-column:1/-1}.home-contact-form .btn{justify-self:start;border:0}
 /* The CTA now has a deliberate visual gap before the footer. */
 main>.flow:last-of-type{margin-bottom:clamp(38px,5vw,76px)!important}
-@media(max-width:760px){.industry-grid{grid-template-columns:1fr}.industry-grid article{grid-template-columns:1fr;min-height:0}.industry-grid article img{height:150px;min-height:150px}.industry-grid article div{padding:17px}.home-contact-grid,.home-contact-form{grid-template-columns:1fr}.home-contact-form{padding:18px}.home-contact-form .home-message,.home-contact-form button{grid-column:auto}}
+@media(max-width:760px){.industry-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.industry-grid article{grid-template-columns:1fr;min-height:0}.industry-grid article img{height:88px;min-height:88px}.industry-grid article div{padding:12px}.home-contact-grid,.home-contact-form{grid-template-columns:1fr}.home-contact-form{padding:18px}.home-contact-form .home-message,.home-contact-form button{grid-column:auto}}

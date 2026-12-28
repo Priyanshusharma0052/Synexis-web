@@ -96,7 +96,7 @@ def _app(r, n, t, c):
     photos={
         'a-orders':'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=700&q=80',
         'a-clinic':'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=700&q=80',
-        'a-fleet':'https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=700&q=80',
+        'a-fleet':'https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=700&q=80',
         'a-fit':'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=80',
     }
     return (f'<figure class="sc-app real-app"><img src="{photos[n]}" alt="{e(t)} app used in everyday life" loading="lazy" decoding="async" width="700" height="700">'
