@@ -52,10 +52,10 @@ def perspective(title, intro, items):
 def instagram_reels():
     reels=('Dc-qsSBSvre','DgPdMxnyimS','Dft3G_MBWtf','Dcsb1MfpcFq','DaQA5s_prf-','DVQw7dcCVC2','DghInPATCqV')
     cards=''.join(f'<article class="ig-reel"><iframe src="https://www.instagram.com/reel/{code}/embed/captioned/" title="Synexis Instagram reel" loading="lazy" allowfullscreen></iframe><a href="https://www.instagram.com/reel/{code}/" target="_blank" rel="noopener">View on Instagram ↗</a></article>' for code in reels)
-    return f'<section class="wrap instagram-reels"><div class="head"><p class="eyebrow">Instagram reels</p>{h2("Recent ideas, in motion.")}<p>Short-form work and creative updates from Synexis Technologies.</p></div><div class="ig-reel-grid">{cards}</div></section>'
+    return f'<section class="wrap instagram-reels"><div class="head"><p class="eyebrow">Instagram reels</p>{h2("Our latest Instagram reels.")}<p>Original short-form work, campaign ideas and creative updates from Synexis Technologies.</p></div><div class="ig-reel-grid">{cards}</div></section>'
 
 def home(r):
-    return ascend_hero(r)+stats()+services5(r)+perspective('A digital foundation that holds up','Clear design, solid technology and measurable marketing—built to work together.',[('A clear website','Fast, responsive pages that make your business easier to understand and contact.'),('A discoverable presence','Search and local visibility work together to put you in front of the right people.'),('Measurable marketing','Campaigns are planned around useful actions, tracked clearly and improved regularly.')])+work_reels(r)+work_web(r)+work_apps(r)+toolbelt(r)+faq16(r)
+    return ascend_hero(r)+stats()+services5(r)+perspective('A digital foundation that holds up','Clear design, solid technology and measurable marketing—built to work together.',[('A clear website','Fast, responsive pages that make your business easier to understand and contact.'),('A discoverable presence','Search and local visibility work together to put you in front of the right people.'),('Measurable marketing','Campaigns are planned around useful actions, tracked clearly and improved regularly.')])+instagram_reels()+work_web(r)+work_apps(r)+toolbelt(r)+faq16(r)
 
 def about(r):
     return hero('About Synexis','A digital marketing and web development agency based in Dehradun, serving businesses across Uttarakhand and India.')+\
