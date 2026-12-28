@@ -39,7 +39,7 @@ def marquee():
     return f'<div aria-label="Tools: {", ".join(TOOLS)}">'+row(TOOLS[:4],-1)+row(TOOLS[4:],1,'alt')+'</div>'
 def orbit(): return sec('Our toolkit','<div class="orbit"><strong>Synexis</strong>'+''.join(f'<span>{e(t)}</span>' for t in TOOLS)+'</div>')
 INDUSTRY_PHOTOS={
-    'Logistics':'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310?auto=format&fit=crop&w=800&q=78',
+    'Logistics':'https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=800&q=78',
     'Healthcare':'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=78',
     'Government':'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=800&q=78',
     'E-Commerce':'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=78',
