@@ -33,26 +33,16 @@ function build(){
 function draw(now){
  ctx.clearRect(0,0,W,H);
  const t=t0==null?0:(now-t0)/1000,full=calm||t>2.4;
- const sweep=((t*.16)%1.6-.3)*W;         /* a light band crossing the word */
- const base=new Path2D(),hot=new Path2D();
+ const base=new Path2D();
  for(const p of dots){
   let k=calm?1:t0==null?0:back(clamp((t-p.d)/.6));if(k<=0.001)continue;
-  let r=R*k,x=p.x,y=p.y,lit=false;
-  if(full&&!calm){
-   r*=1+.11*Math.sin(t*1.7+p.x*.011+p.y*.007+p.s*.2);
-   const hs=1-Math.abs(p.x-sweep)/170;if(hs>0){r+=R*.5*hs;if(hs>.45)lit=true}
-  }
-  if(!calm){
-   const dx=p.x-mx,dy=p.y-my,dd=dx*dx+dy*dy;
-   if(dd<24000){const f=1-Math.sqrt(dd)/155;r+=R*1.1*f;const n=Math.sqrt(dd)||1;x+=dx/n*7*f;y+=dy/n*7*f;if(f>.25)lit=true}
-  }
-  const path=lit?hot:base;path.moveTo(x+r,y);path.arc(x,y,Math.max(r,.1),0,6.2832);
+  let r=R*k,x=p.x,y=p.y;
+  base.moveTo(x+r,y);base.arc(x,y,Math.max(r,.1),0,6.2832);
  }
- ctx.fillStyle='#7d869c';ctx.fill(base);
- ctx.fillStyle='#c9d2ea';ctx.fill(hot);
+ ctx.fillStyle='#aebbd4';ctx.fill(base);
 }
 
-function loop(now){if(!visible){raf=0;return}draw(now);raf=requestAnimationFrame(loop)}
+function loop(now){if(!visible){raf=0;return}draw(now);if(t0==null||now-t0<2600)raf=requestAnimationFrame(loop);else raf=0}
 function start(){if(calm||raf)return;raf=requestAnimationFrame(loop)}
 
 function init(){

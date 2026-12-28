@@ -49,13 +49,15 @@ def project_gallery(r):
 def perspective(title, intro, items):
     """A compact, content-led section for inner pages—no decorative image cards."""
     return f'<section class="wrap perspective"><div class="head"><p class="eyebrow">How we think</p>{h2(title)}<p>{e(intro)}</p></div>{plain_boxes(items)}</section>'
+def foundation():
+    return '''<section class="wrap foundation"><div class="foundation-copy"><p class="eyebrow">The foundation</p><h2 class="split">A connected digital presence.</h2><p>Website, search and campaigns should make one clear journey for the people you want to reach.</p><a class="btn ghost" href="our-services/">Explore our services <span aria-hidden="true">→</span></a></div><div class="foundation-list"><article><b>01</b><div><h3>Clarity first</h3><p>Pages that explain what you do, why it matters and what a visitor should do next.</p></div></article><article><b>02</b><div><h3>Built to be found</h3><p>Search, local visibility and useful content working together from day one.</p></div></article><article><b>03</b><div><h3>Measured growth</h3><p>Campaigns and reports focused on enquiries, not vanity numbers.</p></div></article></div></section>'''
 def instagram_reels():
     reels=('Dc-qsSBSvre','DgPdMxnyimS','Dft3G_MBWtf','Dcsb1MfpcFq','DaQA5s_prf-','DVQw7dcCVC2','DghInPATCqV')
     cards=''.join(f'<article class="ig-reel"><iframe src="https://www.instagram.com/reel/{code}/embed/captioned/" title="Synexis Instagram reel" loading="lazy" allowfullscreen></iframe><a href="https://www.instagram.com/reel/{code}/" target="_blank" rel="noopener">View on Instagram ↗</a></article>' for code in reels)
     return f'<section class="wrap instagram-reels"><div class="head"><p class="eyebrow">Instagram reels</p>{h2("Our latest Instagram reels.")}<p>Original short-form work, campaign ideas and creative updates from Synexis Technologies.</p></div><div class="ig-reel-grid">{cards}</div></section>'
 
 def home(r):
-    return ascend_hero(r)+stats()+services5(r)+perspective('A digital foundation that holds up','Clear design, solid technology and measurable marketing—built to work together.',[('A clear website','Fast, responsive pages that make your business easier to understand and contact.'),('A discoverable presence','Search and local visibility work together to put you in front of the right people.'),('Measurable marketing','Campaigns are planned around useful actions, tracked clearly and improved regularly.')])+instagram_reels()+work_web(r)+work_apps(r)+toolbelt(r)+faq16(r)
+    return ascend_hero(r)+stats()+services5(r)+foundation()+instagram_reels()+work_web(r)+work_apps(r)+toolbelt(r)+faq16(r)
 
 def about(r):
     return hero('About Synexis','A digital marketing and web development agency based in Dehradun, serving businesses across Uttarakhand and India.')+\
