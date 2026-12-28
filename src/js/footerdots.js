@@ -37,12 +37,18 @@ function draw(now){
  for(const p of dots){
   let k=calm?1:t0==null?0:back(clamp((t-p.d)/.6));if(k<=0.001)continue;
   let r=R*k,x=p.x,y=p.y;
+  /* The word remains still until the pointer comes near it: dots gently juggle
+     around the cursor, without the old light sweep or moving glass effect. */
+  if(!calm){
+   const dx=p.x-mx,dy=p.y-my,dd=dx*dx+dy*dy;
+   if(dd<24000){const f=1-Math.sqrt(dd)/155;r+=R*1.1*f;const n=Math.sqrt(dd)||1;x+=dx/n*7*f;y+=dy/n*7*f}
+  }
   base.moveTo(x+r,y);base.arc(x,y,Math.max(r,.1),0,6.2832);
  }
  ctx.fillStyle='#aebbd4';ctx.fill(base);
 }
 
-function loop(now){if(!visible){raf=0;return}draw(now);if(t0==null||now-t0<2600)raf=requestAnimationFrame(loop);else raf=0}
+function loop(now){if(!visible){raf=0;return}draw(now);if(t0==null||now-t0<2600||mx>-900)raf=requestAnimationFrame(loop);else raf=0}
 function start(){if(calm||raf)return;raf=requestAnimationFrame(loop)}
 
 function init(){
@@ -52,8 +58,8 @@ function init(){
   visible=e.isIntersecting;
   if(visible){if(t0==null)t0=performance.now();if(calm)draw(performance.now());else start()}
  }),{threshold:.25}).observe(wrap);
- wrap.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
- wrap.addEventListener('pointerleave',()=>{mx=my=-999});
+ wrap.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;start()});
+ wrap.addEventListener('pointerleave',()=>{mx=my=-999;draw(performance.now())});
  let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{if(Math.round(wrap.clientWidth)!==lastW)build()},150)}).observe(wrap);
 }
 /* wait for the web font so the dots follow the real letter shapes */
