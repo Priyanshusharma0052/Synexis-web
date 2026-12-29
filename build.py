@@ -86,9 +86,9 @@ def home(r):
     return ascend_hero(r)+stats()+services5(r)+foundation()+instagram_reels(r)+work_web(r)+work_apps(r)+toolbelt(r)+faq16(r)+home_contact(r)
 
 def about(r):
-    return '<div class="about-page">'+hero('About Synexis','A connected web and digital marketing team for businesses ready to move forward.')+about_intro()+\
-    signal([('Based in Dehradun','Working with ambitious businesses across India.'),('One connected team','Strategy, creative, development and marketing together.'),('Built for progress','Clear work and practical decisions that support growth.')])+\
-    perspective('Useful work, thoughtfully made.','We start with the business goal, then make the digital work clear and useful.',[('Start with the goal','No predefined package—just the work that fits the outcome.'),('Make it useful','Clear, fast experiences that earn attention over time.'),('Keep improving','Measure what matters and make the next step smarter.')])+about_values()+'<section class="wrap about-strengths"><div class="head cen"><p class="eyebrow">Our strengths</p>'+h2('The people and practices behind the work.')+'</div>'+boxes(STRENGTHS)+'</section>'+industries()+cta(r)+'</div>'
+    return '<div class="about-page">'+hero('About Synexis','A connected web and digital marketing team for businesses ready to move forward.')+\
+    signal([('Based in Dehradun','Working with ambitious businesses across India.'),('One connected team','Strategy, creative, development and marketing together.'),('Built for progress','Clear work and practical decisions that support growth.')])+about_intro()+about_values()+\
+    perspective('Useful work, thoughtfully made.','We start with the business goal, then make the digital work clear and useful.',[('Start with the goal','No predefined package—just the work that fits the outcome.'),('Make it useful','Clear, fast experiences that earn attention over time.'),('Keep improving','Measure what matters and make the next step smarter.')])+'<section class="wrap about-strengths"><div class="head cen"><p class="eyebrow">Our strengths</p>'+h2('The people and practices behind the work.')+'</div>'+boxes(STRENGTHS)+'</section>'+industries()+cta(r)+'</div>'
 
 def services(r):
     return hero('Our services','From your first website to ongoing campaigns. Choose a card to start an enquiry.')+\
