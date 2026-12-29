@@ -68,6 +68,9 @@ def foundation():
 def home_contact(r):
     opts=''.join(f'<option>{e(s[1])}</option>' for s in SERVICES)
     return f'''<section class="home-contact"><div class="wrap home-contact-grid"><div class="home-contact-copy"><p class="eyebrow">Contact us</p><h2>Any query? Let’s talk.</h2><p>Tell us what you are planning. Our team will help you find the best next step.</p><a href="tel:{PHONES[0][0]}">{PHONES[0][1]}</a><a href="mailto:{EMAIL}">{EMAIL}</a></div><form class="home-contact-form" action="mailto:{EMAIL}" method="post" enctype="text/plain"><label>Your name<input name="Name" required autocomplete="name"></label><label>Email<input name="Email" type="email" required autocomplete="email"></label><label>Phone<input name="Phone" type="tel" autocomplete="tel"></label><label>Service<select name="Service">{opts}</select></label><label class="home-message">How can we help?<textarea name="Message" rows="3" required></textarea></label><button class="btn solid" type="submit">Start a conversation <span aria-hidden="true">→</span></button></form></div></section>'''
+
+def about_values():
+    return f'''<section class="about-values"><div class="wrap about-value-grid"><article><p class="eyebrow">Our vision</p><h2>Digital progress for every ambitious business.</h2><p>{e(VISION)}</p></article><article><p class="eyebrow">Our mission</p><h2>Make digital work clear, useful and measurable.</h2><p>{e(MISSION)}</p></article></div></section>'''
 def instagram_reels(r):
     reels=(('instagram-01','Digital marketing'),('instagram-02','Web development'),('instagram-03','Social media marketing'),('instagram-04','Performance campaigns'),('instagram-05','Brand storytelling'),('instagram-06','Product launch'),('instagram-07','Growth strategy'),('instagram-08','Creative design'),('instagram-09','Business solutions'))
     cards=''.join(f'<figure class="ig-reel"><video data-src="{r}assets/video/reels/{name}.mp4" muted loop playsinline preload="none" aria-label="Synexis {title} reel"></video></figure>' for name,title in reels)
@@ -79,9 +82,9 @@ def home(r):
     return ascend_hero(r)+stats()+services5(r)+foundation()+instagram_reels(r)+work_web(r)+work_apps(r)+toolbelt(r)+faq16(r)+home_contact(r)
 
 def about(r):
-    return hero('About Synexis','A connected web and digital marketing team for businesses ready to move forward.')+\
+    return '<div class="about-page">'+hero('About Synexis','A connected web and digital marketing team for businesses ready to move forward.')+about_values()+\
     signal([('Based in Dehradun','Working with ambitious businesses across India.'),('One connected team','Strategy, creative, development and marketing together.'),('Built for progress','Clear work and practical decisions that support growth.')])+\
-    perspective('Useful work, thoughtfully made.','We start with the business goal, then make the digital work clear and useful.',[('Start with the goal','No predefined package—just the work that fits the outcome.'),('Make it useful','Clear, fast experiences that earn attention over time.'),('Keep improving','Measure what matters and make the next step smarter.')])+sec('Where we are headed',boxes([('Our vision',VISION),('Our mission',MISSION)]))+'<section class="wrap about-strengths"><div class="head cen"><p class="eyebrow">Our strengths</p>'+h2('The people and practices behind the work.')+'</div>'+boxes(STRENGTHS)+'</section>'+industries()+cta(r)
+    perspective('Useful work, thoughtfully made.','We start with the business goal, then make the digital work clear and useful.',[('Start with the goal','No predefined package—just the work that fits the outcome.'),('Make it useful','Clear, fast experiences that earn attention over time.'),('Keep improving','Measure what matters and make the next step smarter.')])+'<section class="wrap about-strengths"><div class="head cen"><p class="eyebrow">Our strengths</p>'+h2('The people and practices behind the work.')+'</div>'+boxes(STRENGTHS)+'</section>'+industries()+cta(r)+'</div>'
 
 def services(r):
     return hero('Our services','From your first website to ongoing campaigns. Choose a card to start an enquiry.')+\
