@@ -138,7 +138,7 @@ def footer(r):
  <nav class="fcol" aria-label="Our Services"><h4>Our Services</h4><ul>{svc}</ul></nav>
  <div class="fcol"><h4>Contact</h4><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="tel:{PHONES[0][0]}">{PHONES[0][1]}</a></li><li><a href="tel:{PHONES[1][0]}">{PHONES[1][1]}</a></li></ul><a class="fbook" href="{r}contact-us/">Book a free call <i aria-hidden="true">→</i></a></div>
 </div>
-<div class="flegal"><span>Synexis · Web &amp; Digital Marketing Studio · ©2026 · Dehradun / India</span><a href="{r}sitemap.xml">Sitemap</a><a class="ftop" href="#">Back to top <i aria-hidden="true">↑</i></a></div>
+<div class="flegal"><span>Copyright © 2027 Synexis Technologies. All rights reserved.</span><a href="{r}sitemap.xml">Sitemap</a><a class="ftop" href="#">Back to top <i aria-hidden="true">↑</i></a></div>
 </div><div class="fword" role="img" aria-label="Synexis"><canvas aria-hidden="true"></canvas><span aria-hidden="true">synexis</span></div></footer>'''
 
 

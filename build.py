@@ -53,7 +53,7 @@ def industries():
     dup=cards.replace('<article','<article aria-hidden="true"')
     return f'<section class="wrap industries"><div class="head cen"><p class="eyebrow">Sectors</p>{h2("Industries we serve.")}<p>Focused digital support for businesses with different customers, journeys and goals.</p></div><div class="industry-lane lane"><div class="industry-track ltrack">{cards}{dup}{dup.replace("aria-hidden","data-x")}</div></div></section>'
 def posts(items): return '<div class="posts">'+''.join(f'<a class="rv" href="{SITE}/{s}/" target="_blank" rel="noopener"><time>{d}</time><h3>{e(t)}</h3><span aria-hidden="true">↗</span></a>' for d,t,s in items)+'</div>'
-def cta(r): return f'<div class="flow"><div>{h2("Have a project in mind?")}<a class="btn mag" href="{r}contact-us/">Start a conversation</a></div></div>'
+def cta(r): return f'<div class="flow"><div class="flow-copy">{h2("Have a project in mind?")}<a class="btn mag" href="{r}contact-us/">Start a conversation</a></div><div class="cta-companion" aria-hidden="true"><i class="companion-orbit"></i><i class="companion-body"><b></b><em></em></i><i class="companion-star star-a">✦</i><i class="companion-star star-b">✦</i></div></div>'
 def hero(title,intro): return f'<div class="wrap page-hero"><h1 class="split">{e(title)}</h1><p class="rv">{e(intro)}</p></div>'
 def project_gallery(r):
     picks = SITES[:3]
