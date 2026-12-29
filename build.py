@@ -10,7 +10,7 @@ from new_sections import hero_strip,stats,features,showcase,service_grid,audienc
 from i18n import LANGS, translate, relink, extras
 from svc2 import page as svc_page
 from svc_pages import SLUG as SVC_SLUG
-from lean_sections import services5, reels_section, video_hero, ticker, ascend_hero, hero_collage, work_reels, work_web, work_apps, footer as lean_footer, DETAIL
+from lean_sections import services5, reels_section, video_hero, ticker, ascend_hero, work_reels, work_web, work_apps, footer as lean_footer, DETAIL
 from home_sections import home_hero, concepts, compare, playground, healthcheck, bento, JOURNEY, phone_story, toolbelt, showreel
 from sites import SITES
 ROOT=pathlib.Path(__file__).parent; OUT=ROOT/'dist'
@@ -83,7 +83,7 @@ def instagram_reels(r):
     return f'<section class="instagram-reels"><div class="wrap head cen"><p class="eyebrow">Latest reels</p>{h2("Creative work in motion.")}<p>Original short-form videos created by Synexis Technologies.</p></div><div class="ig-lane lane"><div class="ig-track ltrack">{repeated}</div></div></section>'
 
 def home(r):
-    return ascend_hero(r)+hero_collage(r)+stats()+services5(r)+foundation()+instagram_reels(r)+work_web(r)+work_apps(r)+toolbelt(r)+faq16(r)+home_contact(r)
+    return ascend_hero(r)+stats()+services5(r)+foundation()+instagram_reels(r)+work_web(r)+work_apps(r)+toolbelt(r)+faq16(r)+home_contact(r)
 
 def about(r):
     return '<div class="about-page">'+hero('About Synexis','A connected web and digital marketing team for businesses ready to move forward.')+\
