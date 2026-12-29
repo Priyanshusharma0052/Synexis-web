@@ -157,7 +157,8 @@ def _hl(text, accent):
 def ascend_hero(r):
     t="We help your business get chosen, get found and win leads."
     chips=''.join(f'<li>{e(x)}</li>' for x in ["Websites","SEO","Social media","Google Ads","Apps"])
-    return f'''<header class="ahero" id="xhero" aria-label="Introduction"><div class="ah-in">
+    visuals=''.join(f'<img src="{r}assets/img/showcase/{n}.webp" alt="" loading="eager" width="600" height="400">' for n in ['w-clinic','a-orders','r-launch','w-shop','a-clinic','w-logi','r-social','a-fit'])
+    return f'''<header class="ahero" id="xhero" aria-label="Introduction"><div class="ahero-wall" aria-hidden="true">{visuals}</div><div class="ah-in">
 <p class="kick" data-rise><b aria-hidden="true">▲</b> Web development &amp; digital marketing agency in Dehradun</p>
 <h1 class="words" aria-label="{e(t)}">{_hl(t,2)}</h1>
 <p class="sub" data-rise>Driving business success through our web and digital solutions.</p>
