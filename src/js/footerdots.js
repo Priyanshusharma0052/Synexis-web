@@ -33,7 +33,7 @@ function build(){
 function draw(now){
  ctx.clearRect(0,0,W,H);
  const t=t0==null?0:(now-t0)/1000,full=calm||t>2.4;
- const base=new Path2D();
+ const base=new Path2D(),hot=new Path2D();
  for(const p of dots){
   let k=calm?1:t0==null?0:back(clamp((t-p.d)/.6));if(k<=0.001)continue;
   let r=R*k,x=p.x,y=p.y;
@@ -41,11 +41,13 @@ function draw(now){
      around the cursor, without the old light sweep or moving glass effect. */
   if(!calm){
    const dx=p.x-mx,dy=p.y-my,dd=dx*dx+dy*dy;
-   if(dd<24000){const f=1-Math.sqrt(dd)/155;r+=R*1.1*f;const n=Math.sqrt(dd)||1;x+=dx/n*7*f;y+=dy/n*7*f}
+   let isHot=false;
+   if(dd<36000){const f=1-Math.sqrt(dd)/190;r+=R*1.25*f;const n=Math.sqrt(dd)||1;x+=dx/n*13*f;y+=dy/n*13*f;isHot=f>.34}
+   if(isHot){hot.moveTo(x+r,y);hot.arc(x,y,Math.max(r,.1),0,6.2832);continue}
   }
   base.moveTo(x+r,y);base.arc(x,y,Math.max(r,.1),0,6.2832);
  }
- ctx.fillStyle='#aebbd4';ctx.fill(base);
+ ctx.fillStyle='#aebbd4';ctx.fill(base);ctx.fillStyle='#ffffff';ctx.fill(hot);
 }
 
 function loop(now){if(!visible){raf=0;return}draw(now);if(t0==null||now-t0<2600||mx>-900)raf=requestAnimationFrame(loop);else raf=0}

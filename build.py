@@ -50,7 +50,8 @@ INDUSTRY_PHOTOS={
 }
 def industries():
     cards=''.join(f'<article><img src="{INDUSTRY_PHOTOS[i]}" alt="{e(i)} workplace" loading="lazy" decoding="async" width="800" height="520"><div><b>{e(i)}</b><small>Digital solutions tailored to your sector.</small></div></article>' for i in INDUSTRIES)
-    return f'<section class="wrap industries"><div class="head cen"><p class="eyebrow">Sectors</p>{h2("Industries we serve.")}<p>Focused digital support for businesses with different customers, journeys and goals.</p></div><div class="industry-grid">{cards}</div></section>'
+    dup=cards.replace('<article','<article aria-hidden="true"')
+    return f'<section class="wrap industries"><div class="head cen"><p class="eyebrow">Sectors</p>{h2("Industries we serve.")}<p>Focused digital support for businesses with different customers, journeys and goals.</p></div><div class="industry-lane lane"><div class="industry-track ltrack">{cards}{dup}{dup.replace("aria-hidden","data-x")}</div></div></section>'
 def posts(items): return '<div class="posts">'+''.join(f'<a class="rv" href="{SITE}/{s}/" target="_blank" rel="noopener"><time>{d}</time><h3>{e(t)}</h3><span aria-hidden="true">↗</span></a>' for d,t,s in items)+'</div>'
 def cta(r): return f'<div class="flow"><div>{h2("Have a project in mind?")}<a class="btn mag" href="{r}contact-us/">Start a conversation</a></div></div>'
 def hero(title,intro): return f'<div class="wrap page-hero"><h1 class="split">{e(title)}</h1><p class="rv">{e(intro)}</p></div>'
@@ -115,7 +116,7 @@ def contact(r):
 
 PAGES={ # path: (builder, title, description, extra scripts)
 '':(home,'Synexis Technologies - Digital Marketing Company in Dehradun','Web development and digital marketing agency in Dehradun: SEO, Google Ads, social media, websites and ecommerce.',['showcase','lean']),
-'about-us/':(about,'About Us | Synexis Technologies','About Synexis Technologies, a web and digital marketing agency in Dehradun.',[]),
+'about-us/':(about,'About Us | Synexis Technologies','About Synexis Technologies, a web and digital marketing agency in Dehradun.',['showcase']),
 'our-services/':(services,'Our Services | Synexis Technologies','Web development, digital marketing, SEO, social media, design, apps and lead generation.',[]),
 'our-work/':(our_work,'Our Work | Synexis Technologies','A selection of Synexis websites, apps, reels and digital experiences.',['showcase']),
 **{f'service/{SVC_SLUG[n]}/':((lambda n:(lambda r:svc_page(r,n)))(n),f'{n} Services in Dehradun | Synexis',DETAIL[n][2],['svc2']) for n in SVC_SLUG},

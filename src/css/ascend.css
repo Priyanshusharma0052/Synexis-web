@@ -867,7 +867,7 @@ footer.foot{background-color:#0b1530!important;background-image:linear-gradient(
 .sp-s.sp-lt .hint{color:var(--ltink)}
 
 /* Editorial photo cards for the About page sectors. */
-.industry-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.industry-grid article{display:grid;grid-template-columns:1fr;align-items:stretch;min-height:0;padding:0;overflow:hidden;text-align:left}
+.industry-lane{overflow:hidden;padding:8px 0 18px;touch-action:pan-x pan-y;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}.industry-track{display:flex;gap:14px;width:max-content}.industry-grid{display:flex;gap:12px}.industry-grid article{display:grid;grid-template-columns:1fr;align-items:stretch;width:clamp(180px,19vw,236px);aspect-ratio:1/1;min-height:0;padding:0;overflow:hidden;text-align:left;flex:none}
 .industry-grid article img{width:100%;height:96px;min-height:96px;object-fit:cover;filter:saturate(.82) contrast(1.02)}
 .industry-grid article div{display:flex;flex-direction:column;justify-content:center;padding:13px 15px 15px}
 .industry-grid article b{font-size:15px}.industry-grid article small{margin-top:4px;font-size:10.5px;line-height:1.4}
@@ -883,5 +883,5 @@ footer.foot{background-color:#0b1530!important;background-image:linear-gradient(
 .home-contact-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:clamp(20px,3vw,34px);border:1px solid var(--line-strong);border-radius:22px;background:#ffffff08;box-shadow:var(--shadow)}.home-contact-form label{display:grid;gap:7px;color:var(--ink);font-size:13px;font-weight:700}.home-contact-form input,.home-contact-form select,.home-contact-form textarea{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid #d8fff026;border-radius:10px;background:#020614a8;color:var(--ink);font:inherit}.home-contact-form textarea{resize:vertical}.home-contact-form .home-message,.home-contact-form button{grid-column:1/-1}.home-contact-form .btn{justify-self:start;border:0}
 /* The CTA now has a deliberate visual gap before the footer. */
 main>.flow:last-of-type{margin-bottom:clamp(38px,5vw,76px)!important}
-@media(max-width:760px){.industry-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.industry-grid article{grid-template-columns:1fr;min-height:0}.industry-grid article img{height:88px;min-height:88px}.industry-grid article div{padding:12px}.home-contact-grid,.home-contact-form{grid-template-columns:1fr}.home-contact-form{padding:18px}.home-contact-form .home-message,.home-contact-form button{grid-column:auto}}
+@media(max-width:760px){.industry-track{gap:10px}.industry-grid article{width:180px}.industry-grid article img{height:92px;min-height:92px}.industry-grid article div{padding:12px}.home-contact-grid,.home-contact-form{grid-template-columns:1fr}.home-contact-form{padding:18px}.home-contact-form .home-message,.home-contact-form button{grid-column:auto}}
 @media(max-width:700px){.about-value-grid{grid-template-columns:1fr}.about-value-grid article h2{max-width:18ch}}
