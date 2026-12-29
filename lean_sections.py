@@ -158,12 +158,16 @@ def ascend_hero(r):
     t="We help your business get chosen, get found and win leads."
     chips=''.join(f'<li>{e(x)}</li>' for x in ["Websites","SEO","Social media","Google Ads","Apps"])
     visuals=''.join(f'<img src="{r}assets/img/showcase/{n}.webp" alt="" loading="eager" width="600" height="400">' for n in ['w-clinic','a-orders','r-launch','w-shop','a-clinic','w-logi','r-social','a-fit'])
-    return f'''<header class="ahero" id="xhero" aria-label="Introduction"><div class="ahero-wall" aria-hidden="true">{visuals}</div><div class="ah-in">
+    return f'''<header class="ahero" id="xhero" aria-label="Introduction"><div class="ah-in">
 <p class="kick" data-rise><b aria-hidden="true">▲</b> Web development &amp; digital marketing agency in Dehradun</p>
 <h1 class="words" aria-label="{e(t)}">{_hl(t,2)}</h1>
 <p class="sub" data-rise>Driving business success through our web and digital solutions.</p>
 <div class="row" data-rise><a class="btn solid" href="{r}contact-us/">Start your project <span aria-hidden="true">→</span></a><a class="btn glass" href="#work">See our work</a></div></div>
 <div class="ah-logos" data-rise><p>What we do</p><ul>{chips}</ul></div></header>'''
+
+def hero_collage(r):
+    visuals=''.join(f'<img src="{r}assets/img/showcase/{n}.webp" alt="" loading="lazy" width="600" height="400">' for n in ['w-clinic','a-orders','r-launch','w-shop','a-clinic','w-logi','r-social','a-fit'])
+    return f'<section class="hero-collage" aria-label="Synexis work preview"><div class="ahero-wall">{visuals}</div><p>Concept designs by Synexis. Brands shown are made up.</p></section>'
 
 def _lane(r, items, fn, rev=''):
     one=''.join(fn(r,*x) for x in items)
