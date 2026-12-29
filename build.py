@@ -72,6 +72,9 @@ def home_contact(r):
 
 def about_values():
     return f'''<section class="about-values"><div class="wrap about-value-grid"><article><p class="eyebrow">Our vision</p><h2>Digital progress for every ambitious business.</h2><p>{e(VISION)}</p></article><article><p class="eyebrow">Our mission</p><h2>Make digital work clear, useful and measurable.</h2><p>{e(MISSION)}</p></article></div></section>'''
+
+def about_intro():
+    return '''<section class="about-intro"><div class="wrap about-intro-grid"><div><p class="eyebrow">About Synexis Technologies</p><h2>Partner with us to elevate your online presence and drive measurable success.</h2><p>At Synexis Technologies, we provide expert, cost-effective web development and digital marketing solutions designed to improve your business performance and align with your goals.</p><p><b>Innovative solutions.</b> We stay ahead with practical technology and creative ideas tailored to your needs.</p><p><b>Transparent communication.</b> We maintain clear, regular communication throughout every project.</p></div><img src="https://synexis.in/wp-content/uploads/2026/06/synexis-technologies-about-1024x1024.webp" alt="Synexis Technologies digital services" loading="lazy" decoding="async" width="1024" height="1024"></div></section>'''
 def instagram_reels(r):
     reels=(('instagram-01','Digital marketing'),('instagram-02','Web development'),('instagram-03','Social media marketing'),('instagram-04','Performance campaigns'),('instagram-05','Brand storytelling'),('instagram-06','Product launch'),('instagram-07','Growth strategy'),('instagram-08','Creative design'),('instagram-09','Business solutions'))
     cards=''.join(f'<figure class="ig-reel"><video data-src="{r}assets/video/reels/{name}.mp4" muted loop playsinline preload="none" aria-label="Synexis {title} reel"></video></figure>' for name,title in reels)
@@ -83,7 +86,7 @@ def home(r):
     return ascend_hero(r)+stats()+services5(r)+foundation()+instagram_reels(r)+work_web(r)+work_apps(r)+toolbelt(r)+faq16(r)+home_contact(r)
 
 def about(r):
-    return '<div class="about-page">'+hero('About Synexis','A connected web and digital marketing team for businesses ready to move forward.')+\
+    return '<div class="about-page">'+hero('About Synexis','A connected web and digital marketing team for businesses ready to move forward.')+about_intro()+\
     signal([('Based in Dehradun','Working with ambitious businesses across India.'),('One connected team','Strategy, creative, development and marketing together.'),('Built for progress','Clear work and practical decisions that support growth.')])+\
     perspective('Useful work, thoughtfully made.','We start with the business goal, then make the digital work clear and useful.',[('Start with the goal','No predefined package—just the work that fits the outcome.'),('Make it useful','Clear, fast experiences that earn attention over time.'),('Keep improving','Measure what matters and make the next step smarter.')])+about_values()+'<section class="wrap about-strengths"><div class="head cen"><p class="eyebrow">Our strengths</p>'+h2('The people and practices behind the work.')+'</div>'+boxes(STRENGTHS)+'</section>'+industries()+cta(r)+'</div>'
 
